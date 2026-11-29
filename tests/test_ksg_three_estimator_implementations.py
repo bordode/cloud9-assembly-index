@@ -1,7 +1,11 @@
 """Unit tests for the three-estimator KSG implementation module."""
+import ast
+from pathlib import Path
 import unittest
 
 import numpy as np
+from scipy.spatial import cKDTree
+from scipy.special import digamma
 
 from research.validation.ksg_three_estimator_implementations import (
     brute_force_references,
@@ -9,6 +13,22 @@ from research.validation.ksg_three_estimator_implementations import (
     ksg_type_i,
     ksg_type_ii,
 )
+
+
+def load_untouched_historical_function():
+    """Load only the original function AST, avoiding unrelated module imports."""
+    source = (
+        Path(__file__).resolve().parents[1]
+        / "research" / "null-ensemble" / "cloud9_null_ensemble_v3.py"
+    )
+    tree = ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
+    function = next(
+        node for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "ksg_mi_2d"
+    )
+    namespace = {"np": np, "digamma": digamma, "cKDTree": cKDTree}
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), namespace)
+    return namespace["ksg_mi_2d"]
 
 
 class ThreeEstimatorKSGTests(unittest.TestCase):
@@ -37,8 +57,6 @@ class ThreeEstimatorKSGTests(unittest.TestCase):
         np.testing.assert_allclose(actual["eps_y"], reference["eps_y"], rtol=0, atol=1e-12)
 
     def test_type_ii_uses_separate_projection_maxima(self):
-        # The seed is frozen. For anchor 0 and k=2, the maximum X projection
-        # and maximum Y projection are supplied by different joint neighbours.
         rng = np.random.default_rng(55)
         z = rng.normal(size=(12, 2))
         actual = ksg_type_ii(z[:, 0], z[:, 1], k=2)
@@ -81,27 +99,24 @@ class ThreeEstimatorKSGTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ksg_type_ii(x, y, k=1)
 
-    def test_historical_diagnostic_preserves_early_return_and_clipping(self):
-        early = historical_h_raw_diagnostic(
-            np.array([0.0, 1.0, 2.0, 3.0]), np.array([1.0, 0.0, 2.0, 4.0]), k=3
-        )
+    def test_historical_diagnostic_matches_untouched_function(self):
+        original = load_untouched_historical_function()
+        for x, y, k in (
+            (self.x, self.y, 3),
+            (self.x[:4], self.y[:4], 3),
+        ):
+            diagnostic = historical_h_raw_diagnostic(x, y, k=k)
+            self.assertAlmostEqual(diagnostic["bits"], original(x, y, k=k), places=14)
+            self.assertAlmostEqual(
+                diagnostic["bits"] * np.log(2.0),
+                diagnostic["clipped_nats"],
+                places=14,
+            )
+        early = historical_h_raw_diagnostic(self.x[:4], self.y[:4], k=3)
         self.assertTrue(early["early_return"])
         self.assertEqual(early["raw_nats"], 0.0)
         self.assertEqual(early["clipped_nats"], 0.0)
         self.assertEqual(early["bits"], 0.0)
-
-        result = historical_h_raw_diagnostic(self.x, self.y, k=3)
-        self.assertFalse(result["early_return"])
-        self.assertGreaterEqual(result["clipped_nats"], 0.0)
-        self.assertAlmostEqual(
-            result["bits"], result["clipped_nats"] / np.log(2.0), places=14
-        )
-
-    def test_historical_diagnostic_returns_bits_not_nats(self):
-        result = historical_h_raw_diagnostic(self.x, self.y, k=3)
-        self.assertAlmostEqual(
-            result["bits"] * np.log(2.0), result["clipped_nats"], places=14
-        )
 
 
 if __name__ == "__main__":
