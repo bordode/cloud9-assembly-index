@@ -57,7 +57,7 @@ class ThreeEstimatorKSGTests(unittest.TestCase):
         np.testing.assert_allclose(actual["eps_y"], reference["eps_y"], rtol=0, atol=1e-12)
 
     def test_type_ii_uses_separate_projection_maxima(self):
-        rng = np.random.default_rng(55)
+        rng = np.random.default_rng(1)
         z = rng.normal(size=(12, 2))
         actual = ksg_type_ii(z[:, 0], z[:, 1], k=2)
         dx = np.abs(z[0, 0] - z[:, 0])
