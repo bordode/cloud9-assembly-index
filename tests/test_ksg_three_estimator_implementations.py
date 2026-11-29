@@ -86,8 +86,8 @@ class ThreeEstimatorKSGTests(unittest.TestCase):
         )
 
     def test_type_ii_rejects_ambiguous_kth_boundary_ties_without_jitter(self):
-        x = np.array([0.0, 1.0, 0.0, 2.0, -2.0])
-        y = np.array([0.0, 0.0, 1.0, 2.0, -2.0])
+        x = np.array([0.0, 1.0, 0.0, -1.0, 2.0, -2.0])
+        y = np.array([0.0, 0.0, 1.0, 0.0, 2.0, -2.0])
         with self.assertRaisesRegex(ValueError, "ambiguous kth-neighbour tie"):
             ksg_type_ii(x, y, k=2)
 
