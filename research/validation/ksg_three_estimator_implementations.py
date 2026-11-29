@@ -40,12 +40,7 @@ def historical_h_raw_diagnostic(x, y, k=3):
     y = np.asarray(y, dtype=np.float64)
     n = len(x)
     if n < k + 2:
-        return {
-            "raw_nats": 0.0,
-            "clipped_nats": 0.0,
-            "bits": 0.0,
-            "early_return": True,
-        }
+        return {"raw_nats": 0.0, "clipped_nats": 0.0, "bits": 0.0, "early_return": True}
 
     data = np.column_stack([x, y])
     joint = cKDTree(data)
@@ -85,8 +80,6 @@ def ksg_type_i(x, y, k=3):
     kth = distances[:, k]
     if np.any(kth <= 0):
         raise ValueError("zero kth radius: duplicate/tied data require an explicit stress policy")
-    # The largest representable float below kth implements the strict < kth
-    # predicate with query_ball_point's inclusive radius API.
     strict_r = np.nextafter(kth, -np.inf)
     tx, ty = cKDTree(x[:, None]), cKDTree(y[:, None])
     nx_other = np.fromiter(
@@ -123,12 +116,10 @@ def ksg_type_ii(x, y, k=3):
     distances, indices = cKDTree(joint).query(joint, k=k + 1, p=np.inf)
     if not np.array_equal(indices[:, 0], np.arange(n)):
         raise ValueError("joint-neighbour ordering does not place each anchor first")
-    if np.any(distances[:, k] == distances[:, k - 1]):
-        raise ValueError("ambiguous kth-neighbour tie: Type-II selected set is not unique")
-    if k + 1 < n and np.any(distances[:, k] == cKDTree(joint).query(
-        joint, k=k + 2, p=np.inf
-    )[0][:, k + 1]):
-        raise ValueError("ambiguous kth-neighbour tie: Type-II selected set is not unique")
+    if k + 1 < n:
+        next_distance = cKDTree(joint).query(joint, k=k + 2, p=np.inf)[0][:, k + 1]
+        if np.any(distances[:, k] == next_distance):
+            raise ValueError("ambiguous kth-neighbour tie: Type-II selected set is not unique")
 
     neighbours = indices[:, 1:k + 1]
     eps_x = np.max(np.abs(x[:, None] - x[neighbours]), axis=1)
