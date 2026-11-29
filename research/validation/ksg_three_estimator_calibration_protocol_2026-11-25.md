@@ -155,4 +155,27 @@ The status may be changed from “draft protocol” to “preregistered” only 
 
 ## 12. Current status
 
-Draft protocol only. No estimator implementation, calibration run, new statistical result, or change to the historical v3 estimator has been made in this branch. The prior Type-II cKDTree-versus-pairwise cross-check remains a computational agreement result on its tested continuous Gaussian inputs; it is not a replacement for this three-estimator calibration study.
+Draft protocol with an initial implementation-and-test scaffold added on 2026-11-29. The new module research/validation/ksg_three_estimator_implementations.py contains a separate historical-H raw/clipped diagnostic, complete Type-I and Type-II cKDTree implementations, and independent O(N^2) pairwise references. The new unittest file tests/test_ksg_three_estimator_implementations.py covers estimator/reference agreement on frozen continuous samples, Type-II separate projection maxima, permutation invariance, explicit tie rejection without jitter, historical early return, and units. These files have been added but their tests have not yet been executed in GitHub Actions or independently verified in this session. No statistical calibration run or new statistical result has been produced. The historical v3 source, archived ensemble, and archived scores remain unchanged. The prior Type-II cKDTree-versus-pairwise cross-check remains a computational agreement result on its tested continuous Gaussian inputs; it is not a replacement for this three-estimator calibration study.
+
+## 13. Implementation checkpoint — 2026-11-29
+
+The first implementation scaffold is committed on the PR branch:
+
+- research/validation/ksg_three_estimator_implementations.py
+- tests/test_ksg_three_estimator_implementations.py
+
+The module exposes:
+- H: a separate diagnostic transcription of the historical v3 calculation, preserving its k+2 early-return, +1e-12 radius expansion, inclusive marginal ball counts, Type-I-style digamma terms, non-negative clipping, and bits output. It separately reports raw nats, clipped nats, and bits.
+- I: complete Algorithm 1, strict marginal inequality, anchor-excluded counts, psi(nx+1) / psi(ny+1), no clipping, and raw nats.
+- II: complete Algorithm 2, separate X/Y projection maxima across the k selected joint neighbours, inclusive marginal counts including the anchor, the -1/k correction, no clipping, and raw nats.
+- Independent O(N^2) pairwise reference implementations for Type I and Type II that do not call cKDTree.
+
+Tie policy in the new scaffold: no random jitter is applied. Type II rejects a sample if the kth joint-neighbour boundary is tied with the next neighbour, because the selected k-neighbour set is then not unique under the continuous-data definition. The deterministic tie-heavy fixtures test explicit rejection; they are not treated as ordinary continuous calibration samples. Type I uses the strict < predicate directly through the largest representable radius below the kth distance. Duplicate/zero-radius samples are rejected by the continuous estimator implementation and remain a separately labelled stress case.
+
+The Type-II tie check is specifically between the kth and (k+1)th neighbours; ties among neighbours already inside the selected k-set do not by themselves make that set ambiguous.
+
+**Verification status:** code and tests are committed, but no test result is claimed yet. The repository's existing Python test workflow currently targets pull requests into master; PR #46 targets audit/null-ensemble-v3-provenance, so its presence alone does not trigger that workflow. Before preregistration or calibration, the new tests must be executed and their results recorded. The prior Type-II 36-case independent cross-check remains a separate, limited computational agreement result, not a substitute for running this new suite.
+
+## 14. Primary-paper erratum note
+
+The 2011 erratum to Kraskov et al. (2004), Physical Review E 83, 019903, corrects the proof of Appendix Eq. (A5) concerning a covariance-matrix variational lower-bound statement. The erratum explicitly states that it has no effect on the other results of the paper. It therefore does not change the Type-I and Type-II estimator equations (8) and (9) used here. Record the erratum in the bibliography, but do not imply that it modifies the KSG estimator definitions.
