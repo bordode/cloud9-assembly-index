@@ -144,39 +144,118 @@ def ksg_type_ii(x, y, k=3):
     }
 
 
-def brute_force_references(x, y, k=3):
-    """Independent O(N^2) references; no cKDTree or shared tree helpers."""
-    x, y = _paired_float64(x, y)
+def brute_force_type_i(x, y, k=3):
+    """Independent O(N^2) Type-I reference; no cKDTree and no shared helpers.
+
+    This reference validates its own inputs instead of calling the
+    production helpers _paired_float64 / _validate_k, so the reference
+    path stays independent of production.
+
+    Boundary and tie policy is the Type-I policy, kept separate from
+    Type II: strict marginal inequality excluding the anchor, the
+    kth-neighbour distance is used directly (a tie at the kth distance
+    does not change the strict counts and is not rejected), zero-radius
+    duplicate data is rejected, and no random jitter is applied.
+    """
+    x = np.asarray(x, dtype=np.float64).reshape(-1)
+    y = np.asarray(y, dtype=np.float64).reshape(-1)
+    if x.shape != y.shape:
+        raise ValueError("reference: x and y must have the same number of observations")
+    if x.size < 2:
+        raise ValueError("reference: at least two observations are required")
+    if not np.all(np.isfinite(x)) or not np.all(np.isfinite(y)):
+        raise ValueError("reference: x and y must contain only finite values")
     n = x.size
-    _validate_k(n, k)
+    if isinstance(k, bool) or not isinstance(k, (int, np.integer)):
+        raise ValueError("reference: k must be an integer")
+    if not 1 <= int(k) < n:
+        raise ValueError("reference: require 1 <= k < number of observations")
+
+    dx = np.abs(x[:, None] - x[None, :])
+    dy = np.abs(y[:, None] - y[None, :])
+    joint = np.maximum(dx, dy)
+    np.fill_diagonal(joint, np.inf)
+    sorted_d = np.sort(joint, axis=1)
+    kth = sorted_d[:, k - 1]
+    if np.any(kth <= 0):
+        raise ValueError(
+            "reference: zero kth radius; duplicate data require an explicit stress policy"
+        )
+    nx_i = np.count_nonzero(dx < kth[:, None], axis=1) - 1
+    ny_i = np.count_nonzero(dy < kth[:, None], axis=1) - 1
+    estimate = digamma(k) + digamma(n) - np.mean(digamma(nx_i + 1) + digamma(ny_i + 1))
+    return {
+        "raw_nats": float(estimate),
+        "kth_radius": kth,
+        "nx_other": nx_i,
+        "ny_other": ny_i,
+    }
+
+
+def brute_force_type_ii(x, y, k=3):
+    """Independent O(N^2) Type-II reference; no cKDTree and no shared helpers.
+
+    This reference validates its own inputs instead of calling the
+    production helpers _paired_float64 / _validate_k.
+
+    Boundary and tie policy is the Type-II policy, kept separate from
+    Type I: inclusive marginal counts that include the anchor, and an
+    ambiguous kth-boundary tie (kth distance equal to the next) is
+    rejected because the selected k-neighbour set would not be unique.
+    """
+    x = np.asarray(x, dtype=np.float64).reshape(-1)
+    y = np.asarray(y, dtype=np.float64).reshape(-1)
+    if x.shape != y.shape:
+        raise ValueError("reference: x and y must have the same number of observations")
+    if x.size < 2:
+        raise ValueError("reference: at least two observations are required")
+    if not np.all(np.isfinite(x)) or not np.all(np.isfinite(y)):
+        raise ValueError("reference: x and y must contain only finite values")
+    n = x.size
+    if isinstance(k, bool) or not isinstance(k, (int, np.integer)):
+        raise ValueError("reference: k must be an integer")
+    if not 1 <= int(k) < n:
+        raise ValueError("reference: require 1 <= k < number of observations")
+
     dx = np.abs(x[:, None] - x[None, :])
     dy = np.abs(y[:, None] - y[None, :])
     joint = np.maximum(dx, dy)
     np.fill_diagonal(joint, np.inf)
     order = np.argsort(joint, axis=1, kind="stable")
     sorted_d = np.take_along_axis(joint, order, axis=1)
+    if np.any(sorted_d[:, k - 1] <= 0):
+        raise ValueError(
+            "reference: zero kth radius; duplicate data require an explicit stress policy"
+        )
     if np.any(sorted_d[:, k - 1] == sorted_d[:, k]):
-        raise ValueError("ambiguous kth-neighbour tie in O(N^2) reference")
-    kth = sorted_d[:, k - 1]
-    nx_i = np.count_nonzero(dx < kth[:, None], axis=1) - 1
-    ny_i = np.count_nonzero(dy < kth[:, None], axis=1) - 1
-    type_i = digamma(k) + digamma(n) - np.mean(digamma(nx_i + 1) + digamma(ny_i + 1))
-
+        raise ValueError(
+            "reference: ambiguous kth-neighbour tie; the Type-II selected set is not unique"
+        )
     selected = order[:, :k]
     eps_x = np.max(np.take_along_axis(dx, selected, axis=1), axis=1)
     eps_y = np.max(np.take_along_axis(dy, selected, axis=1), axis=1)
     nx_ii = np.count_nonzero(dx <= eps_x[:, None], axis=1)
     ny_ii = np.count_nonzero(dy <= eps_y[:, None], axis=1)
-    type_ii = digamma(k) - 1.0 / k + digamma(n) - np.mean(
+    estimate = digamma(k) - 1.0 / k + digamma(n) - np.mean(
         digamma(nx_ii) + digamma(ny_ii)
     )
     return {
-        "type_i": {
-            "raw_nats": float(type_i), "kth_radius": kth,
-            "nx_other": nx_i, "ny_other": ny_i,
-        },
-        "type_ii": {
-            "raw_nats": float(type_ii), "eps_x": eps_x, "eps_y": eps_y,
-            "nx_inclusive": nx_ii, "ny_inclusive": ny_ii,
-        },
+        "raw_nats": float(estimate),
+        "eps_x": eps_x,
+        "eps_y": eps_y,
+        "nx_inclusive": nx_ii,
+        "ny_inclusive": ny_ii,
+    }
+
+
+def brute_force_references(x, y, k=3):
+    """Backward-compatible wrapper returning both independent reference arms.
+
+    Note: on data with an ambiguous kth-boundary tie the Type-II arm raises
+    (its declared policy), so this combined call raises; use
+    brute_force_type_i directly for Type-I-only agreement checks.
+    """
+    return {
+        "type_i": brute_force_type_i(x, y, k=k),
+        "type_ii": brute_force_type_ii(x, y, k=k),
     }
