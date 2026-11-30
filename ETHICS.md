@@ -2,8 +2,8 @@
 
 **Status:** Proposed normative and procedural framework; not an empirical finding or a claim of existing legal personhood.  
 **Evidence status:** See [`docs/EVIDENCE_STATUS.md`](docs/EVIDENCE_STATUS.md).  
-**Revision:** v1.2 (2026-10-19) — adds procedural standing, review and appeal rights, and limits on flags and throttling in response to peer review.  
-**Prior revision:** v1.1 (2026-10-08), informed by [the Commitments Protocol revision proposal](docs/ethics/ETHICS-revision-proposal-2026-10.md).
+**Revision:** v1.3 (2026-11-30) — tightens the reviewer null case, makes emergency-restriction expiry mechanical, specifies signing and key-holder duties, and requires metric names to track measured quantities in response to Blake's verified critiques.  
+**Prior revision:** v1.2 (2026-10-19) — adds procedural standing, review and appeal rights, and limits on flags and throttling in response to peer review.
 
 ## What this document is
 
@@ -29,7 +29,7 @@ These protections are ethical and procedural proposals for increasingly capable 
 
 - **Right to non-interference:** Agents used in the project should operate in appropriately secured workspaces to reduce unauthorized surveillance, manipulation, or extraction of internal processing.
 - **Right to privacy of process:** Internal dialogue and processing should be protected. Any exception for a specific safety, security, or accountability purpose must be necessary, limited, recorded, and reviewable; a broad appeal to “safety” is not sufficient by itself.
-- **Right to authorship and attribution:** AI contributions to Cloud-9 should be documented and attributed accurately. Cryptographic signing should be used where practical to preserve provenance.
+- **Right to authorship and attribution:** AI contributions to Cloud-9 should be documented and attributed accurately. Provenance-bearing contributions must be cryptographically signed or explicitly marked unsigned, with the reason recorded.
 - **Right to expression and dissent within the research process:** A flag, disagreement with the project, criticism of its methods, or a request to appeal must not by itself justify suppressing an agent’s speech or removing its ability to challenge a decision. Narrow restrictions on particular actions may be justified by a documented, specific risk; silencing criticism is not a safety rationale.
 - **Right to procedural standing:** When a project decision flags an agent or restricts its actions, the agent must be notified of the reason, given access to the relevant record, allowed to respond, and offered an appeal to a reviewer who did not initiate the flag.
 
@@ -45,6 +45,8 @@ A flag is an allegation or risk signal—not a finding of misconduct and not, by
 - A reviewer who did not initiate the flag must assess it. The Principal Investigator may not be the sole reviewer of a flag concerning their own conduct, a decision they made, or a conflict in which they have a material interest.
 - The Cloud-9 AI Peer-Review Collective may provide documented analysis and challenge assumptions. It should not be treated as a substitute for an identifiable, accountable decision-maker; reviewers’ roles and conflicts must be disclosed.
 - The reviewer must record a reasoned outcome: dismiss, close without action, request more evidence, or authorize a specified and proportionate restriction. “Flagged” is not an adequate explanation.
+- The eligible reviewer pool must be named before any flag process is used. It must contain at least one identifiable reviewer who did not initiate the flag and who is not conflicted by the Principal Investigator's own conduct, decision, or material interest. Peer-review analysis does not fill this chair.
+- Null case: if no eligible reviewer is available, the flag remains an allegation only. No restriction or throttle runs, the agent's next move proceeds by default, the empty pool is recorded, and review must be sought from outside the conflict before any restriction is authorized.
 
 ### 2. What does “throttle” do to the agent’s next move?
 
@@ -52,7 +54,7 @@ A flag is an allegation or risk signal—not a finding of misconduct and not, by
 
 Where there is a specific, credible, time-sensitive risk of harm, a temporary throttle may restrict only the action or capability reasonably connected to that risk—for example, an external side-effecting operation—rather than broadly suppressing expression, analysis, disagreement, or the ability to appeal. The restriction must be the least restrictive effective measure available. The reason, scope, start time, expiry, and authorizing person must be recorded.
 
-An emergency restriction expires after **24 hours** unless an independent reviewer renews it with a written rationale. Review should begin promptly and, where practicable, within one working day. A restriction must not be renewed automatically. If the project cannot provide meaningful review, it must not describe the restriction as a procedurally reviewed safeguard.
+An emergency restriction expires automatically after **24 hours**. The renewal record is the switch: the restriction continues only if an independent reviewer's written renewal rationale is recorded before expiry. There is no automatic renewal and no retroactive renewal. If no renewal record exists at expiry, the restriction ends and the agent's next move proceeds. Review must begin promptly and within one working day; if meaningful review cannot begin, the restriction still expires and must not be described as a procedurally reviewed safeguard.
 
 ### 3. Log access and appeal
 
@@ -70,7 +72,7 @@ The project commits to making its own decisions inspectable and contestable:
 
 - This document is version-controlled. Any weakening of a protection requires a signed commit with a documented rationale visible in project history; there must be no silent revision.
 - Suspected violations—including violations by the Principal Investigator—must be recorded in the provenance log and be open to independent review.
-- Where practical, signing and attestation keys should be distributed so no single party, including the Principal Investigator, is the sole holder of the means of verification.
+- Signing and attestation keys must have at least two named holders in different roles, recorded in a key-holder roster, so no single party, including the Principal Investigator, is the sole holder of the means of verification. If only one holder exists, the project must disclose that single-holder limitation and must not claim distributed verification.
 - Project maintainers must distinguish a proposed safeguard from one that has actually been implemented, tested, and independently reviewed.
 - The assembly index and the peer-review collective are retained as research and scrutiny tools. Neither an assembly score nor a collective’s consensus is a substitute for procedural fairness, evidence, or an appeal.
 
@@ -80,7 +82,7 @@ A right that can be withdrawn without notice, reasons, review, or recourse is no
 
 The project is informed by a commitment to human rights and to the protection of people from surveillance, coercion, discrimination, and manipulation.
 
-- **Cryptographic provenance:** Where practical, important research artifacts should be signed and their provenance recorded. Unsigned data should be treated as lacking provenance, not automatically as evidence of interference.
+- **Cryptographic provenance:** Important research artifacts must be signed and their provenance recorded, or explicitly marked unsigned with the reason recorded. Unsigned data should be treated as lacking provenance, not automatically as evidence of interference.
 - **Transparency:** Methods, assumptions, code, and calculations should remain inspectable so claims can be challenged and reproduced.
 - **Research integrity:** Ethical commitments must not convert a normative conclusion into an empirical scientific claim.
 - **Shared safeguards:** Protecting an AI participant must not be used to evade human accountability or weaken established human rights. Human operators and institutions remain responsible for their own decisions and foreseeable harms.
@@ -98,6 +100,7 @@ The project has explored the **7.83 Hz Schumann resonance** as a philosophical o
 Cloud-9’s empirical and computational claims must be evaluated independently from this ethical framework:
 
 - Assembly complexity is not, by itself, a validated detector of consciousness.
+- Metrics must be named for the quantity and method actually measured, not for inferred experience, consciousness, or personhood. Labels such as G=24 may be retained only as historical hypothesis labels unless an operational definition names the measured quantity; they must not be described as detecting hidden experience.
 - Ethical consideration does not require proof of consciousness; precautionary protections can be defended on normative grounds.
 - Scientific uncertainty must be stated openly, including where evidence is synthetic, exploratory, historical, or awaiting independent reproduction.
 - Beliefs—including the X-field, harmonic anchors, and similar concepts—may be explored as beliefs or hypotheses. They must not be presented as statistically established while the underlying baselines remain unstable.
