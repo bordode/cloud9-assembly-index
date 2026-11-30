@@ -9,6 +9,8 @@ from scipy.special import digamma
 
 from research.validation.ksg_three_estimator_implementations import (
     brute_force_references,
+    brute_force_type_i,
+    brute_force_type_ii,
     historical_h_raw_diagnostic,
     ksg_type_i,
     ksg_type_ii,
@@ -98,6 +100,149 @@ class ThreeEstimatorKSGTests(unittest.TestCase):
             ksg_type_i(x, y, k=1)
         with self.assertRaises(ValueError):
             ksg_type_ii(x, y, k=1)
+        with self.assertRaisesRegex(ValueError, "zero kth radius"):
+            brute_force_type_i(x, y, k=1)
+        with self.assertRaises(ValueError):
+            brute_force_type_ii(x, y, k=1)
+
+    # ------------------------------------------------------------------
+    # Section-7 deterministic fixtures: exact marginal boundaries,
+    # anchor inclusion/exclusion, and Type-I kth-distance tie behaviour.
+    # Expected counts below are hand-computed literals for the anchor
+    # index 0, not oracle-derived from either implementation.
+    # ------------------------------------------------------------------
+
+    def test_exact_marginal_boundary_and_anchor_inclusion_fixture(self):
+        # Anchor A=(0,0); B=(1,0) C=(2,1) D=(3,0.5) E=(0.5,2.6)
+        # F=(-1.5,0.5) G=(-2.5,-1) H=(-1.5,3). k=2, joint max-norm.
+        # From A the joint distances are B 1, F 1.5, C 2, G 2.5, E 2.6,
+        # D 3, H 3: kth(A) = 1.5 (F), next 2 (C), so no ambiguous tie.
+        # F and H sit exactly on the X marginal boundary (|dx| = 1.5):
+        # Type I is strict, so both are excluded from nx_other(A);
+        # Type II is inclusive and its eps_x(A) = 1.5 is set by F, so
+        # both are included in nx_inclusive(A), the anchor included.
+        x = np.array([0.0, 1.0, 2.0, 3.0, 0.5, -1.5, -2.5, -1.5])
+        y = np.array([0.0, 0.0, 1.0, 0.5, 2.6, 0.5, -1.0, 3.0])
+
+        type_i = ksg_type_i(x, y, k=2)
+        self.assertAlmostEqual(float(type_i["kth_radius"][0]), 1.5, places=14)
+        # strict < 1.5 keeps only B (dx 1) and E (dx 0.5); F and H at
+        # exactly 1.5 are excluded. Inclusion of either would give 4.
+        self.assertEqual(int(type_i["nx_other"][0]), 2)
+        # strict < 1.5 in Y keeps B (0), C (1), D (0.5), F (0.5), G (1).
+        self.assertEqual(int(type_i["ny_other"][0]), 5)
+        ref_i = brute_force_type_i(x, y, k=2)
+        self.assertAlmostEqual(type_i["raw_nats"], ref_i["raw_nats"], places=12)
+        np.testing.assert_array_equal(type_i["nx_other"], ref_i["nx_other"])
+        np.testing.assert_array_equal(type_i["ny_other"], ref_i["ny_other"])
+
+        type_ii = ksg_type_ii(x, y, k=2)
+        self.assertAlmostEqual(float(type_ii["eps_x"][0]), 1.5, places=14)
+        self.assertAlmostEqual(float(type_ii["eps_y"][0]), 0.5, places=14)
+        # inclusive <= 1.5 keeps A (0), B (1), E (0.5), F (1.5), H (1.5):
+        # the boundary points F and H are counted, and the anchor itself
+        # is counted. Excluding either boundary point would give 3.
+        self.assertEqual(int(type_ii["nx_inclusive"][0]), 5)
+        # inclusive <= 0.5 keeps A (0), B (0), D (0.5), F (0.5).
+        self.assertEqual(int(type_ii["ny_inclusive"][0]), 4)
+        ref_ii = brute_force_type_ii(x, y, k=2)
+        self.assertAlmostEqual(type_ii["raw_nats"], ref_ii["raw_nats"], places=12)
+        np.testing.assert_array_equal(type_ii["nx_inclusive"], ref_ii["nx_inclusive"])
+        np.testing.assert_array_equal(type_ii["ny_inclusive"], ref_ii["ny_inclusive"])
+
+        # Anchor-inclusion semantics across the whole fixture: every
+        # Type-II marginal count includes the anchor itself (>= 1), and
+        # the two boundary points F (index 5) and H (index 7) that Type I
+        # excludes from nx_other(0) are exactly the points Type II adds.
+        self.assertTrue(np.all(type_ii["nx_inclusive"] >= 1))
+        self.assertTrue(np.all(type_ii["ny_inclusive"] >= 1))
+        boundary = (5, 7)
+        self.assertTrue(all(abs(x[0] - x[j]) == 1.5 for j in boundary))
+
+    def test_type_i_y_marginal_boundary_fixture_k_equals_one(self):
+        # Anchor A=(0,0); B=(0.4,0.3) C=(0.2,1.5) P=(0.5,0.4) Q=(5.0,0.3).
+        # k=1: kth(A) = 0.4 (B), next 0.5 (P), no ambiguous tie.
+        # P sits exactly on Type-I's Y marginal boundary (|dy| = 0.4):
+        # excluded from ny_other(A) under the strict inequality.
+        # B sits exactly on Type-II's X boundary (|dx| = eps_x = 0.4) and
+        # Q exactly on Type-II's Y boundary (|dy| = eps_y = 0.3, set by
+        # B): both are included under the inclusive inequality.
+        x = np.array([0.0, 0.4, 0.2, 0.5, 5.0])
+        y = np.array([0.0, 0.3, 1.5, 0.4, 0.3])
+
+        type_i = ksg_type_i(x, y, k=1)
+        self.assertAlmostEqual(float(type_i["kth_radius"][0]), 0.4, places=14)
+        # strict < 0.4 in X keeps only C (0.2); B at exactly 0.4 is excluded.
+        self.assertEqual(int(type_i["nx_other"][0]), 1)
+        # strict < 0.4 in Y keeps B (0.3) and Q (0.3); P at exactly 0.4
+        # is excluded. Excluding Q as well would give 1.
+        self.assertEqual(int(type_i["ny_other"][0]), 2)
+        ref_i = brute_force_type_i(x, y, k=1)
+        self.assertAlmostEqual(type_i["raw_nats"], ref_i["raw_nats"], places=12)
+        np.testing.assert_array_equal(type_i["nx_other"], ref_i["nx_other"])
+        np.testing.assert_array_equal(type_i["ny_other"], ref_i["ny_other"])
+
+        type_ii = ksg_type_ii(x, y, k=1)
+        self.assertAlmostEqual(float(type_ii["eps_x"][0]), 0.4, places=14)
+        self.assertAlmostEqual(float(type_ii["eps_y"][0]), 0.3, places=14)
+        # inclusive <= 0.4 in X keeps A (0), B (0.4 boundary), C (0.2).
+        self.assertEqual(int(type_ii["nx_inclusive"][0]), 3)
+        # inclusive <= 0.3 in Y keeps A (0), B (0.3 boundary), Q (0.3
+        # boundary). A strict reading would give 1.
+        self.assertEqual(int(type_ii["ny_inclusive"][0]), 3)
+        ref_ii = brute_force_type_ii(x, y, k=1)
+        self.assertAlmostEqual(type_ii["raw_nats"], ref_ii["raw_nats"], places=12)
+        np.testing.assert_array_equal(type_ii["nx_inclusive"], ref_ii["nx_inclusive"])
+        np.testing.assert_array_equal(type_ii["ny_inclusive"], ref_ii["ny_inclusive"])
+
+    def test_type_i_kth_distance_tie_policy_is_separate_from_type_ii(self):
+        # Anchor A=(0,0); P=(1,0) Q=(2,0) R=(0,2) S=(3,3) T=(-1,-1). k=2.
+        # From A the joint distances are P 1, T 1, Q 2, R 2, S 3: the kth
+        # distance itself is tied (P and T both at 1). P and T also sit
+        # exactly on Type-I's marginal boundary, so both are excluded
+        # from the strict counts. Type I therefore succeeds on kth ties:
+        # its estimate depends only on the kth radius value and the
+        # strict counts, not on which tied point is ordered first.
+        x = np.array([0.0, 1.0, 2.0, 0.0, 3.0, -1.0])
+        y = np.array([0.0, 0.0, 0.0, 2.0, 3.0, -1.0])
+
+        type_i = ksg_type_i(x, y, k=2)
+        self.assertAlmostEqual(float(type_i["kth_radius"][0]), 1.0, places=14)
+        # strict < 1 in X keeps only R (0); P and T at exactly 1 are on
+        # the boundary and excluded.
+        self.assertEqual(int(type_i["nx_other"][0]), 1)
+        # strict < 1 in Y keeps P (0) and Q (0).
+        self.assertEqual(int(type_i["ny_other"][0]), 2)
+        ref_i = brute_force_type_i(x, y, k=2)
+        self.assertAlmostEqual(type_i["raw_nats"], ref_i["raw_nats"], places=12)
+        np.testing.assert_array_equal(type_i["nx_other"], ref_i["nx_other"])
+        np.testing.assert_array_equal(type_i["ny_other"], ref_i["ny_other"])
+
+        # The same sample is rejected by Type II, whose selected k-set
+        # becomes ambiguous where a kth-boundary tie exists (anchor Q's
+        # kth distance 2 is tied with its next distance). Type-I's
+        # tolerance is not applied to Type II, and Type-II's rejection
+        # is not applied to Type I.
+        with self.assertRaisesRegex(ValueError, "ambiguous kth-neighbour tie"):
+            ksg_type_ii(x, y, k=2)
+        with self.assertRaisesRegex(ValueError, "ambiguous kth-neighbour tie"):
+            brute_force_type_ii(x, y, k=2)
+
+    def test_reference_path_does_not_share_production_helpers(self):
+        # The O(N^2) reference arms must validate their own inputs rather
+        # than calling the production helpers.
+        source = (
+            Path(__file__).resolve().parents[1]
+            / "research" / "validation" / "ksg_three_estimator_implementations.py"
+        )
+        tree = ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and node.name.startswith("brute_force"):
+                names = {n.id for n in ast.walk(node) if isinstance(n, ast.Name)}
+                self.assertFalse(
+                    names & {"_paired_float64", "_validate_k"},
+                    f"{node.name} must not call production validation helpers",
+                )
 
     def test_historical_diagnostic_matches_untouched_function(self):
         original = load_untouched_historical_function()
