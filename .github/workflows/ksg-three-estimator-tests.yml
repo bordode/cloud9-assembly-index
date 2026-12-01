@@ -7,6 +7,7 @@ on:
   pull_request:
     branches:
       - audit/null-ensemble-v3-provenance
+    types: [opened, synchronize, reopened, edited]
 
 jobs:
   test:
@@ -31,7 +32,7 @@ jobs:
         run: python -m unittest tests.test_ksg_three_estimator_calibration_runner -v
 
   pilot:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.action == 'edited'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
