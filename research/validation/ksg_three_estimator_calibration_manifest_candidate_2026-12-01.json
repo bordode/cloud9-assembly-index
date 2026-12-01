@@ -617,7 +617,7 @@
   "execution": {
     "calibration_command": "python -m research.validation.run_ksg_three_estimator_calibration --manifest research/validation/ksg_three_estimator_calibration_manifest_candidate_2026-12-01.json --phase pilot",
     "data_generation_code_path": "research/validation/run_ksg_three_estimator_calibration.py",
-    "data_generation_code_sha256": "82d55f2fd2ab79bfcfbb3ff5a51154d5b17d531c",
+    "data_generation_code_sha256": "d04bc02584f66b042d415bdbed654b8d22a109379ba5685b261dc50a8f9a36bf",
     "resolved_environment_lock_path": "research/validation/ksg_calibration_environment.lock",
     "resolved_environment_lock_sha256": "4b81b6b6a549771115529e6900b9589835cdbfff0c6acf179aef53d283b744d5",
     "historical_source_sha256": "9b88bef15c21b39999d0bbd0d649ce0eb022ba8d409e4718374260e1d2ec8cfd",
@@ -638,8 +638,8 @@
     ],
     "note": "The command above is a target interface, not yet implemented. Confirmatory mode must remain disabled until the manifest is frozen.",
     "calibration_command_implemented": true,
-    "output_schema_sha256": "PENDING_SCHEMA_HASH",
-    "code_hash_note": "data_generation_code_sha256 is the Git SHA-256 of the runner source as committed at the freeze-candidate checkpoint; the runner also emits runtime SHA-256 values for itself, the exact manifest bytes, the environment lock and the historical source in every output."
+    "output_schema_sha256": "aa7d309004574725539654705723e8e93d3cbb041f2674f9a83e25ae014e8fb2",
+    "code_hash_note": "SHA-256 values are computed over the exact UTF-8 repository file bytes. The runner emits runtime SHA-256 values for itself, the exact manifest bytes, the environment lock, output schema and historical source in every result."
   },
   "preregistration_gate": {
     "required_before_freeze": [
