@@ -21,7 +21,11 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Compile estimator module and tests
-        run: python -m py_compile research/validation/ksg_three_estimator_implementations.py tests/test_ksg_three_estimator_implementations.py
-      - name: Run three-estimator KSG unit tests
+      - name: Install pinned calibration environment
+        run: python -m pip install -r research/validation/ksg_calibration_environment.lock
+      - name: Compile estimator, runner and tests
+        run: python -m py_compile research/validation/ksg_three_estimator_implementations.py research/validation/run_ksg_three_estimator_calibration.py tests/test_ksg_three_estimator_implementations.py tests/test_ksg_three_estimator_calibration_runner.py
+      - name: Run three-estimator KSG implementation tests
         run: python -m unittest tests.test_ksg_three_estimator_implementations -v
+      - name: Run KSG calibration runner tests
+        run: python -m unittest tests.test_ksg_three_estimator_calibration_runner -v
