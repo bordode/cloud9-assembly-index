@@ -115,6 +115,10 @@ def _summarize(rows, truth):
         "rmse_nonnegative_diagnostic_bits": float(
             np.sqrt(np.mean(clipped_errors ** 2))
         ),
+        "clipping_change_in_bias_bits": float(np.mean(clipped_errors) - np.mean(errors)),
+        "clipping_change_in_rmse_bits": float(
+            np.sqrt(np.mean(clipped_errors ** 2)) - np.sqrt(np.mean(errors ** 2))
+        ),
     }
 
 
