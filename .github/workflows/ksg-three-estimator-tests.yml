@@ -32,7 +32,7 @@ jobs:
         run: python -m unittest tests.test_ksg_three_estimator_calibration_runner -v
 
   pilot:
-    if: github.event_name == 'pull_request' && github.event.action == 'edited'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
