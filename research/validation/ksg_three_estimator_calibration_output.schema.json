@@ -123,6 +123,12 @@
           },
           "zero_radius_rejection": {
             "type": "boolean"
+          },
+          "clipping_change_in_bias_bits": {
+            "type": "number"
+          },
+          "clipping_change_in_rmse_bits": {
+            "type": "number"
           }
         },
         "additionalProperties": true
