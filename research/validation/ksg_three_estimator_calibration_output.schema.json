@@ -106,17 +106,20 @@
           "x_tie_fraction": {
             "type": "number",
             "minimum": 0,
-            "maximum": 1
+            "maximum": 1,
+            "description": "1 - number of unique quantized X values divided by N; duplicate observations beyond the first occurrence, not a pairwise-comparison rate."
           },
           "y_tie_fraction": {
             "type": "number",
             "minimum": 0,
-            "maximum": 1
+            "maximum": 1,
+            "description": "1 - number of unique quantized Y values divided by N; duplicate observations beyond the first occurrence, not a pairwise-comparison rate."
           },
           "joint_duplicate_fraction": {
             "type": "number",
             "minimum": 0,
-            "maximum": 1
+            "maximum": 1,
+            "description": "1 - number of unique quantized (X,Y) pairs divided by N; duplicate joint observations beyond the first occurrence."
           },
           "type_ii_ambiguous_boundary_rejection": {
             "type": "boolean"
