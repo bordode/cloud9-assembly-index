@@ -112,6 +112,34 @@
     },
     "paired_bootstrap": {
       "type": "array"
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "manifest_sha256",
+        "runner_sha256",
+        "environment_lock_sha256",
+        "historical_source_sha256"
+      ],
+      "properties": {
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "runner_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "environment_lock_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "historical_source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": true
