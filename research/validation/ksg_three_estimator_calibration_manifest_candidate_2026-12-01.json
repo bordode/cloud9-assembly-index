@@ -638,7 +638,7 @@
     ],
     "note": "The command above is a target interface, not yet implemented. Confirmatory mode must remain disabled until the manifest is frozen.",
     "calibration_command_implemented": true,
-    "output_schema_sha256": "8ca0471294d073b846b6621c3a06395f57cb3ac74c909edd76f426b9d78f3b74",
+    "output_schema_sha256": "adb0606d5b8e3a4a0910de8d7cae15e236728ae45309b3dc24a20cce9a9e9242",
     "code_hash_note": "SHA-256 values are computed over the exact UTF-8 repository file bytes. The runner emits runtime SHA-256 values for itself, the exact manifest bytes, the environment lock, output schema and historical source in every result.",
     "platform": "ubuntu-24.04 x86_64"
   },
