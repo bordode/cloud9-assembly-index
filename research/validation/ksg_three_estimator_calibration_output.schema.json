@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bordode/cloud9-assembly-index/blob/research/ksg-three-estimator-calibration/research/validation/ksg_three_estimator_calibration_output.schema.json",
+  "title": "KSG three-estimator calibration output",
+  "type": "object",
+  "required": [
+    "phase",
+    "manifest_status",
+    "rows"
+  ],
+  "properties": {
+    "phase": {
+      "enum": [
+        "pilot",
+        "confirmatory",
+        "stress"
+      ]
+    },
+    "manifest_status": {
+      "type": "string"
+    },
+    "manifest_path": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "python": {
+          "type": "string"
+        },
+        "numpy": {
+          "type": "string"
+        },
+        "scipy": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "estimator",
+          "status",
+          "sample_size",
+          "k"
+        ],
+        "properties": {
+          "distribution_id": {
+            "type": "integer"
+          },
+          "distribution": {
+            "type": "string"
+          },
+          "sample_size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "k": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "replicate_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "estimator": {
+            "enum": [
+              "H",
+              "I",
+              "II"
+            ]
+          },
+          "truth_bits": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "failed"
+            ]
+          },
+          "raw_nats": {
+            "type": "number"
+          },
+          "raw_bits": {
+            "type": "number"
+          },
+          "nonnegative_diagnostic_bits": {
+            "type": "number"
+          },
+          "failure": {
+            "type": "string"
+          },
+          "rounding_step": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "summaries": {
+      "type": "array"
+    },
+    "paired_bootstrap": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}
