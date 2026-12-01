@@ -9,6 +9,7 @@ import numpy as np
 
 from research.validation.run_ksg_three_estimator_calibration import (
     _bootstrap_pair,
+    _evaluate,
     _generate_continuous,
     _rng,
 )
@@ -42,6 +43,23 @@ class KSGCalibrationRunnerTests(unittest.TestCase):
         self.assertTrue(np.all(np.isfinite(y)))
         self.assertTrue(np.all(x > 0.0))
         self.assertTrue(np.all((y > 0.0) & (y < 1.0)))
+
+    def test_evaluator_runs_all_three_estimators_and_keeps_units(self):
+        rng = _rng([98765, 3, 48])
+        z = rng.standard_normal((48, 2), dtype=np.float64)
+        x = z[:, 0]
+        y = 0.45 * z[:, 0] + np.sqrt(1.0 - 0.45 ** 2) * z[:, 1]
+        result = _evaluate(x, y, 3)
+        self.assertEqual(set(result), {"H", "I", "II"})
+        for estimator in ("H", "I", "II"):
+            self.assertEqual(result[estimator]["status"], "ok")
+            self.assertTrue(np.isfinite(result[estimator]["raw_nats"]))
+            self.assertTrue(np.isfinite(result[estimator]["raw_bits"]))
+            self.assertAlmostEqual(
+                result[estimator]["raw_bits"],
+                result[estimator]["raw_nats"] / np.log(2.0),
+                places=13,
+            )
 
     def test_bootstrap_is_reproducible(self):
         values = [-0.2, 0.1, 0.4, -0.1, 0.05]
