@@ -20,7 +20,7 @@
       "source_path": "research/null-ensemble/cloud9_null_ensemble_v3.py",
       "function": "ksg_mi_2d",
       "historical_git_blob_sha": "32e4b0c97659367470e82512c1571d2a67b478d2",
-      "sha256": null,
+      "sha256": "9b88bef15c21b39999d0bbd0d649ce0eb022ba8d409e4718374260e1d2ec8cfd",
       "conventions": "Unchanged historical hybrid; joint L-infinity kth radius plus 1e-12; inclusive marginal ball counts minus anchor; psi(nx+1), psi(ny+1); clipping at zero; output bits; early return 0 for N < k+2.",
       "reporting": [
         "raw_nats",
@@ -617,10 +617,10 @@
   "execution": {
     "calibration_command": "python -m research.validation.run_ksg_three_estimator_calibration --manifest research/validation/ksg_three_estimator_calibration_manifest_candidate_2026-12-01.json --phase pilot",
     "data_generation_code_path": "research/validation/run_ksg_three_estimator_calibration.py",
-    "data_generation_code_sha256": null,
+    "data_generation_code_sha256": "82d55f2fd2ab79bfcfbb3ff5a51154d5b17d531c",
     "resolved_environment_lock_path": "research/validation/ksg_calibration_environment.lock",
-    "resolved_environment_lock_sha256": null,
-    "historical_source_sha256": null,
+    "resolved_environment_lock_sha256": "4b81b6b6a549771115529e6900b9589835cdbfff0c6acf179aef53d283b744d5",
+    "historical_source_sha256": "9b88bef15c21b39999d0bbd0d649ce0eb022ba8d409e4718374260e1d2ec8cfd",
     "output_schema_path": "research/validation/ksg_three_estimator_calibration_output.schema.json",
     "software": {
       "python": "3.12",
@@ -637,7 +637,9 @@
       "source and environment hashes"
     ],
     "note": "The command above is a target interface, not yet implemented. Confirmatory mode must remain disabled until the manifest is frozen.",
-    "calibration_command_implemented": false
+    "calibration_command_implemented": true,
+    "output_schema_sha256": "PENDING_SCHEMA_HASH",
+    "code_hash_note": "data_generation_code_sha256 is the Git SHA-256 of the runner source as committed at the freeze-candidate checkpoint; the runner also emits runtime SHA-256 values for itself, the exact manifest bytes, the environment lock and the historical source in every output."
   },
   "preregistration_gate": {
     "required_before_freeze": [
