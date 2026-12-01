@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 import numpy as np
@@ -66,6 +67,47 @@ class KSGCalibrationRunnerTests(unittest.TestCase):
         a = _bootstrap_pair(values, [2026122001, 1, 1200, 3, 1, 1], 500, 0.95)
         b = _bootstrap_pair(values, [2026122001, 1, 1200, 3, 1, 1], 500, 0.95)
         self.assertEqual(a, b)
+
+    def test_end_to_end_one_cell_pilot_dry_run_writes_provenance(self):
+        candidate = json.loads(json.dumps(self.manifest))
+        candidate["continuous_design"]["distributions"] = [
+            candidate["continuous_design"]["distributions"][0]
+        ]
+        candidate["continuous_design"]["sample_sizes"] = [48]
+        candidate["continuous_design"]["k_values"] = [3]
+        candidate["continuous_design"]["pilot_seeds"] = [2026120101]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            manifest_path = temp / "smoke_manifest.json"
+            output_path = temp / "smoke_output.json"
+            manifest_path.write_text(json.dumps(candidate), encoding="utf-8")
+            result = subprocess.run(
+                [
+                    sys.executable, "-m",
+                    "research.validation.run_ksg_three_estimator_calibration",
+                    "--manifest", str(manifest_path),
+                    "--phase", "pilot",
+                    "--output", str(output_path),
+                ],
+                cwd=ROOT, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 0, msg=result.stderr)
+            payload = json.loads(output_path.read_text(encoding="utf-8"))
+            self.assertEqual(payload["phase"], "pilot")
+            self.assertEqual(len(payload["rows"]), 3)
+            self.assertEqual(len(payload["summaries"]), 3)
+            self.assertEqual(payload["paired_bootstrap"], [])
+            self.assertEqual(
+                set(payload["integrity"]),
+                {
+                    "manifest_sha256", "runner_sha256",
+                    "environment_lock_sha256", "historical_source_sha256",
+                    "output_schema_sha256",
+                },
+            )
+            self.assertTrue(
+                all(len(value) == 64 for value in payload["integrity"].values())
+            )
 
     def test_confirmatory_phase_is_blocked_for_unfrozen_candidate(self):
         result = subprocess.run(
