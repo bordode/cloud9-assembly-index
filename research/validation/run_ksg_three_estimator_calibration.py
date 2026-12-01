@@ -7,6 +7,7 @@ opened. This script does not alter historical v3 files or archived results.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import platform
@@ -182,8 +183,6 @@ def run_continuous(manifest, phase):
     bootstrap = []
     if phase == "confirmatory":
         settings = manifest["paired_analysis"]
-        for did, n, k, estimator_seed_map in []:
-            pass
         keys = sorted({(key[0], key[1], key[2]) for key in paired_values})
         for did, n, k in keys:
             dist = next(d for d in design["distributions"] if d["id"] == did)
@@ -278,6 +277,15 @@ def main():
             "summaries": summaries,
             "paired_bootstrap": bootstrap,
         }
+    repo_root = Path(__file__).resolve().parents[2]
+    historical_path = repo_root / "research" / "null-ensemble" / "cloud9_null_ensemble_v3.py"
+    lock_path = repo_root / manifest["execution"]["resolved_environment_lock_path"]
+    payload["integrity"] = {
+        "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+        "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "environment_lock_sha256": hashlib.sha256(lock_path.read_bytes()).hexdigest(),
+        "historical_source_sha256": hashlib.sha256(historical_path.read_bytes()).hexdigest(),
+    }
     output = Path(args.output) if args.output else Path(
         f"ksg_three_estimator_calibration_{args.phase}.json"
     )
