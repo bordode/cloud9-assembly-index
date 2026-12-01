@@ -1,0 +1,74 @@
+"""Tests for deterministic KSG calibration orchestration and preregistration gates."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+import numpy as np
+
+from research.validation.run_ksg_three_estimator_calibration import (
+    _bootstrap_pair,
+    _generate_continuous,
+    _rng,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "research" / "validation" / "ksg_three_estimator_calibration_manifest_candidate_2026-12-01.json"
+
+
+class KSGCalibrationRunnerTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+
+    def test_seed_lists_are_disjoint_and_have_frozen_lengths(self):
+        pilot = self.manifest["continuous_design"]["pilot_seeds"]
+        confirmatory = self.manifest["continuous_design"]["confirmatory_seeds"]
+        self.assertEqual(len(pilot), 20)
+        self.assertEqual(len(confirmatory), 100)
+        self.assertTrue(set(pilot).isdisjoint(confirmatory))
+
+    def test_continuous_generation_is_deterministic(self):
+        distribution = self.manifest["continuous_design"]["distributions"][2]
+        x1, y1 = _generate_continuous(_rng([12345, 3, 1200]), distribution, 1200)
+        x2, y2 = _generate_continuous(_rng([12345, 3, 1200]), distribution, 1200)
+        np.testing.assert_array_equal(x1, x2)
+        np.testing.assert_array_equal(y1, y2)
+
+    def test_monotone_control_is_finite_and_strictly_inside_logistic_range(self):
+        distribution = self.manifest["continuous_design"]["distributions"][5]
+        x, y = _generate_continuous(_rng([54321, 6, 1200]), distribution, 1200)
+        self.assertTrue(np.all(np.isfinite(x)))
+        self.assertTrue(np.all(np.isfinite(y)))
+        self.assertTrue(np.all(x > 0.0))
+        self.assertTrue(np.all((y > 0.0) & (y < 1.0)))
+
+    def test_bootstrap_is_reproducible(self):
+        values = [-0.2, 0.1, 0.4, -0.1, 0.05]
+        a = _bootstrap_pair(values, [2026122001, 1, 1200, 3, 1, 1], 500, 0.95)
+        b = _bootstrap_pair(values, [2026122001, 1, 1200, 3, 1, 1], 500, 0.95)
+        self.assertEqual(a, b)
+
+    def test_confirmatory_phase_is_blocked_for_unfrozen_candidate(self):
+        result = subprocess.run(
+            [
+                sys.executable, "-m",
+                "research.validation.run_ksg_three_estimator_calibration",
+                "--manifest", str(MANIFEST),
+                "--phase", "confirmatory",
+            ],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("BLOCKED: confirmatory execution", result.stderr)
+
+    def test_output_schema_is_valid_json_and_has_required_output_fields(self):
+        schema_path = ROOT / "research" / "validation" / "ksg_three_estimator_calibration_output.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        self.assertEqual(schema["type"], "object")
+        self.assertIn("rows", schema["required"])
+        self.assertIn("summaries", schema["properties"])
+
+
+if __name__ == "__main__":
+    unittest.main()
