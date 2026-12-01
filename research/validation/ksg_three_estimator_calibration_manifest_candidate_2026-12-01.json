@@ -197,7 +197,7 @@
       "seed_sequence": "numpy.random.SeedSequence",
       "numpy_version": "2.2.6",
       "scipy_version": "1.15.3",
-      "python_version": "3.12"
+      "python_version": "3.12.12"
     },
     "distributions": [
       {
@@ -617,13 +617,13 @@
   "execution": {
     "calibration_command": "python -m research.validation.run_ksg_three_estimator_calibration --manifest research/validation/ksg_three_estimator_calibration_manifest_candidate_2026-12-01.json --phase pilot",
     "data_generation_code_path": "research/validation/run_ksg_three_estimator_calibration.py",
-    "data_generation_code_sha256": "31167bd2652620e936efe3f3066e64a6c4ebed96160a40a36dc146599a722cfc",
+    "data_generation_code_sha256": "b6dd2ac5dd35e908319a6c36ee13a1a8b433ed3602d7a36730ff95327a09d765",
     "resolved_environment_lock_path": "research/validation/ksg_calibration_environment.lock",
-    "resolved_environment_lock_sha256": "4b81b6b6a549771115529e6900b9589835cdbfff0c6acf179aef53d283b744d5",
+    "resolved_environment_lock_sha256": "57fef249452435addc27fcef4ec53ea2bfdf8e13d72adf8ee09a16bd9e298f7f",
     "historical_source_sha256": "9b88bef15c21b39999d0bbd0d649ce0eb022ba8d409e4718374260e1d2ec8cfd",
     "output_schema_path": "research/validation/ksg_three_estimator_calibration_output.schema.json",
     "software": {
-      "python": "3.12",
+      "python": "3.12.12",
       "numpy": "2.2.6",
       "scipy": "1.15.3"
     },
@@ -638,8 +638,9 @@
     ],
     "note": "The command above is a target interface, not yet implemented. Confirmatory mode must remain disabled until the manifest is frozen.",
     "calibration_command_implemented": true,
-    "output_schema_sha256": "914ffe82622b0fc5ffac77b773cdefb9b6ad046de98e64f6843a90aa9aee7339",
-    "code_hash_note": "SHA-256 values are computed over the exact UTF-8 repository file bytes. The runner emits runtime SHA-256 values for itself, the exact manifest bytes, the environment lock, output schema and historical source in every result."
+    "output_schema_sha256": "8ca0471294d073b846b6621c3a06395f57cb3ac74c909edd76f426b9d78f3b74",
+    "code_hash_note": "SHA-256 values are computed over the exact UTF-8 repository file bytes. The runner emits runtime SHA-256 values for itself, the exact manifest bytes, the environment lock, output schema and historical source in every result.",
+    "platform": "ubuntu-24.04 x86_64"
   },
   "preregistration_gate": {
     "required_before_freeze": [
