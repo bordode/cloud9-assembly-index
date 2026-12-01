@@ -280,11 +280,13 @@ def main():
     repo_root = Path(__file__).resolve().parents[2]
     historical_path = repo_root / "research" / "null-ensemble" / "cloud9_null_ensemble_v3.py"
     lock_path = repo_root / manifest["execution"]["resolved_environment_lock_path"]
+    schema_path = repo_root / manifest["execution"]["output_schema_path"]
     payload["integrity"] = {
         "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
         "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "environment_lock_sha256": hashlib.sha256(lock_path.read_bytes()).hexdigest(),
         "historical_source_sha256": hashlib.sha256(historical_path.read_bytes()).hexdigest(),
+        "output_schema_sha256": hashlib.sha256(schema_path.read_bytes()).hexdigest(),
     }
     output = Path(args.output) if args.output else Path(
         f"ksg_three_estimator_calibration_{args.phase}.json"
