@@ -1,4 +1,5 @@
 """Tests for deterministic KSG calibration orchestration and preregistration gates."""
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -22,6 +23,20 @@ MANIFEST = ROOT / "research" / "validation" / "ksg_three_estimator_calibration_m
 class KSGCalibrationRunnerTests(unittest.TestCase):
     def setUp(self):
         self.manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+
+    def test_manifest_hashes_match_exact_repository_file_bytes(self):
+        execution = self.manifest["execution"]
+        estimator = self.manifest["estimators"]["H"]
+        files = {
+            "data_generation_code_sha256": ROOT / execution["data_generation_code_path"],
+            "resolved_environment_lock_sha256": ROOT / execution["resolved_environment_lock_path"],
+            "output_schema_sha256": ROOT / execution["output_schema_path"],
+            "historical_source_sha256": ROOT / estimator["source_path"],
+        }
+        for field, path in files.items():
+            self.assertTrue(path.is_file(), msg=str(path))
+            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+            self.assertEqual(execution.get(field), actual, msg=field)
 
     def test_seed_lists_are_disjoint_and_have_frozen_lengths(self):
         pilot = self.manifest["continuous_design"]["pilot_seeds"]
