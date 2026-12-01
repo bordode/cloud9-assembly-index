@@ -226,14 +226,23 @@ def run_stress(manifest):
                 y = 0.5 * z[:, 0] + math.sqrt(0.75) * z[:, 1]
                 xq = step * np.rint(x / step)
                 yq = step * np.rint(y / step)
+                tie_metrics = {
+                    "x_tie_fraction": float(1.0 - np.unique(xq).size / n),
+                    "y_tie_fraction": float(1.0 - np.unique(yq).size / n),
+                    "joint_duplicate_fraction": float(1.0 - np.unique(np.column_stack((xq, yq)), axis=0).shape[0] / n),
+                }
                 for k in manifest["continuous_design"]["k_values"]:
                     evaluated = _evaluate(xq, yq, k)
                     for estimator in ESTIMATORS:
+                        result = evaluated[estimator]
                         rows.append({
                             "sample_size": n, "rounding_step": step, "k": k,
                             "replicate_index": replicate_index, "seed": seed,
                             "estimator": estimator, "truth_bits": None,
-                            **evaluated[estimator],
+                            **tie_metrics,
+                            "type_ii_ambiguous_boundary_rejection": bool(estimator == "II" and result.get("status") == "failed" and "ambiguous kth-neighbour tie" in result.get("failure", "")),
+                            "zero_radius_rejection": bool(result.get("status") == "failed" and "zero kth radius" in result.get("failure", "")),
+                            **result,
                         })
     return rows
 
