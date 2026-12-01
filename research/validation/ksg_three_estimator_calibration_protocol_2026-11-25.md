@@ -191,3 +191,24 @@ Response to the 2026-11-30 review note on this PR (verification and documentatio
 ## 14. Primary-paper erratum note
 
 The 2011 erratum to Kraskov et al. (2004), Physical Review E 83, 019903, corrects the proof of Appendix Eq. (A5) concerning a covariance-matrix variational lower-bound statement. The erratum explicitly states that it has no effect on the other results of the paper. It therefore does not change the Type-I and Type-II estimator equations (8) and (9) used here. Record the erratum in the bibliography, but do not imply that it modifies the KSG estimator definitions.
+
+
+## 15. Manifest freeze candidate — 2026-12-01
+
+A machine-readable candidate has been added at
+`research/validation/ksg_three_estimator_calibration_manifest_candidate_2026-12-01.json`.
+It records the following design decisions for review:
+
+- Continuous-data grid: independent standard Gaussian; correlated standard Gaussian at rho 0.25, 0.50 and 0.75; and coordinate-wise strictly monotone transformed-Gaussian controls using exp(X) and expit(Y) at the same three correlations.
+- Sample sizes N={1,200, 3,000}; k={3, 10, 25, 50}; 20 pilot and 100 confirmatory replicates per distribution/sample-size cell.
+- Explicit, disjoint pilot and confirmatory seed lists; PCG64DXSM with NumPy SeedSequence; one generated paired dataset is shared across H, I, II and all k values.
+- Quantized stress-only arm at rho=0.50, rounding steps 0.25 and 0.50, 100 replicates per sample-size/step cell. It is not ranked against continuous Gaussian MI and makes no discrete-MI accuracy claim.
+- Paired replicate-level absolute-error and squared-error contrasts, 10,000 percentile-bootstrap resamples, 95% intervals, and explicit missing-pair reporting.
+- Exact pinned NumPy/SciPy environment, output schema, source hashes, and runtime provenance hashes.
+
+The deterministic runner is
+`research/validation/run_ksg_three_estimator_calibration.py`. It permits pilot execution but blocks confirmatory execution unless the manifest status is explicitly `frozen` and the preregistration gate is opened. It records raw and non-negative-diagnostic estimates separately, estimator failures, clipping-induced changes in bias/RMSE, and quantization tie/rejection diagnostics.
+
+**Status remains candidate_not_frozen.** The runner and tests have been added to the dedicated workflow. Workflow run #33 (run id `46746630658`) passed compilation, the existing estimator/reference tests, and the new runner/gate tests on the earlier candidate checkpoint. Subsequent additions to stress diagnostics and clipping-effect reporting require the latest workflow run to complete before they are treated as verified.
+
+The pilot has not been run; no calibration results exist from this candidate. Confirmatory execution remains blocked. The manifest is not preregistered, and this section does not change the status in Sections 11–13. Before freeze, the final code and schema hashes must be refreshed and verified against the exact branch contents, the pilot runner must complete a controlled dry run, and an independent review must be recorded. Historical v3 source, ensemble and scores remain protected.
