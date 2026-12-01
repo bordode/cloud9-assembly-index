@@ -264,9 +264,9 @@ def main():
         gate = manifest["preregistration_gate"]
         if manifest["status"] != "frozen" or not gate["confirmatory_runs_allowed"]:
             raise SystemExit("BLOCKED: confirmatory execution requires an explicitly frozen manifest and open gate.")
-    if args.phase in ("pilot", "confirmatory"):
-        if platform.python_version().split(".")[:2] != ["3", "12"]:
-            raise SystemExit("Environment mismatch: Python 3.12 is required.")
+    if args.phase in ("pilot", "confirmatory", "stress"):
+        if platform.python_version() != manifest["continuous_design"]["rng"]["python_version"]:
+            raise SystemExit("Environment mismatch: exact Python version does not match manifest.")
         if np.__version__ != manifest["continuous_design"]["rng"]["numpy_version"]:
             raise SystemExit("Environment mismatch: NumPy version does not match manifest.")
         if scipy.__version__ != manifest["continuous_design"]["rng"]["scipy_version"]:
