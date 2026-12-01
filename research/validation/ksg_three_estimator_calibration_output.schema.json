@@ -102,6 +102,27 @@
           },
           "rounding_step": {
             "type": "number"
+          },
+          "x_tie_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "y_tie_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "joint_duplicate_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "type_ii_ambiguous_boundary_rejection": {
+            "type": "boolean"
+          },
+          "zero_radius_rejection": {
+            "type": "boolean"
           }
         },
         "additionalProperties": true
