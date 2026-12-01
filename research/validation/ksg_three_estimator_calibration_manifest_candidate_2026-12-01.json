@@ -639,7 +639,7 @@
     "note": "The command above is a target interface, not yet implemented. Confirmatory mode must remain disabled until the manifest is frozen.",
     "calibration_command_implemented": true,
     "output_schema_sha256": "9e74133a68beb4ddfeca28a3cc2b5e9bcacf0482f4732ea4114d93ac9693b543",
-    "code_hash_note": "SHA-256 values were verified against the exact repository file bytes using the Python hashlib test in CI; the runner also emits runtime SHA-256 values for itself, the exact manifest bytes, the environment lock, output schema and historical source in every result.",
+    "code_hash_note": "SHA-256 values were recomputed using a validated SHA-256 implementation after an earlier candidate hash check failed; the Python hashlib CI test must pass on this exact candidate before the hashes are treated as verified. The runner emits runtime SHA-256 values for itself, the exact manifest bytes, the environment lock, output schema and historical source in every result.",
     "platform": "ubuntu-24.04 x86_64"
   },
   "preregistration_gate": {
