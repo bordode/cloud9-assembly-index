@@ -119,7 +119,8 @@
         "manifest_sha256",
         "runner_sha256",
         "environment_lock_sha256",
-        "historical_source_sha256"
+        "historical_source_sha256",
+        "output_schema_sha256"
       ],
       "properties": {
         "manifest_sha256": {
@@ -135,6 +136,10 @@
           "pattern": "^[a-f0-9]{64}$"
         },
         "historical_source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "output_schema_sha256": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
         }
