@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 import numpy as np
+from jsonschema import Draft202012Validator
 
 from research.validation.run_ksg_three_estimator_calibration import (
     _bootstrap_pair,
@@ -163,6 +164,9 @@ class KSGCalibrationRunnerTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, msg=result.stderr)
             payload = json.loads(output_path.read_text(encoding="utf-8"))
+            schema_path = ROOT / "research" / "validation" / "ksg_three_estimator_calibration_output.schema.json"
+            schema = json.loads(schema_path.read_text(encoding="utf-8"))
+            Draft202012Validator(schema).validate(payload)
             self.assertEqual(payload["phase"], "pilot")
             self.assertEqual(len(payload["rows"]), 3)
             self.assertEqual(len(payload["summaries"]), 3)
@@ -195,6 +199,7 @@ class KSGCalibrationRunnerTests(unittest.TestCase):
     def test_output_schema_is_valid_json_and_has_required_output_fields(self):
         schema_path = ROOT / "research" / "validation" / "ksg_three_estimator_calibration_output.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
         self.assertEqual(schema["type"], "object")
         self.assertIn("rows", schema["required"])
         self.assertIn("summaries", schema["properties"])
