@@ -636,7 +636,7 @@
       "manifest hash",
       "source and environment hashes"
     ],
-    "note": "The command above is a target interface, not yet implemented. Confirmatory mode must remain disabled until the manifest is frozen.",
+    "note": "The deterministic pilot and confirmatory runner is implemented at research/validation/run_ksg_three_estimator_calibration.py and covered by runner tests. Confirmatory mode remains disabled until the candidate is frozen and the preregistration gate is explicitly opened.",
     "calibration_command_implemented": true,
     "output_schema_sha256": "9e74133a68beb4ddfeca28a3cc2b5e9bcacf0482f4732ea4114d93ac9693b543",
     "code_hash_note": "SHA-256 values are verified against the exact repository file bytes by tests/test_ksg_three_estimator_calibration_runner.py using Python hashlib. The runner also emits runtime SHA-256 values for itself, the exact manifest bytes, the environment lock, output schema and historical source in every result.",
@@ -644,7 +644,7 @@
   },
   "preregistration_gate": {
     "required_before_freeze": [
-      "Implement and review the deterministic data-generation and calibration runner.",
+      "Complete independent review of the implemented deterministic data-generation and calibration runner.",
       "Commit the resolved exact environment lock and verify its hashes.",
       "Compute and record SHA-256 for historical source and data-generation code.",
       "Serialize and validate fixture arrays and expected outputs against the existing tests and independent references.",
