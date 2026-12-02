@@ -236,3 +236,16 @@ A runner test now loads each deterministic fixture directly from the machine-rea
 The change is test-only and does not alter estimator code, fixture values, pilot outcomes, seed lists, the candidate manifest, or historical files. Commit: `66e662e7e9ec9ba2ac94893318865973af42aeac`.
 
 **Verification:** the new manifest-linked fixture test passed in push run #97 (run ID `46998257210`) and pull-request run #98 (run ID `46998266318`) on commit `ba6304d645b419a738e5094b0e7cc73dd6892ca2`. Both runs completed the pinned environment installation, compilation, estimator/reference tests and runner tests successfully. The runner suite now includes the manifest-linked fixture test. The output-schema test still checks schema structure rather than validating a complete generated output instance against the JSON Schema. Full transitive dependency locking also remains a separate freeze-package review item. The manifest remains `candidate_not_frozen`; confirmatory execution remains blocked.
+
+
+## 18. Output-schema validation and isolated test environment — 2026-12-02
+
+The runner smoke test now validates its complete generated pilot payload against the declared Draft 2020-12 JSON Schema using `jsonschema.Draft202012Validator`. The schema test also calls `Draft202012Validator.check_schema`, so malformed schema definitions fail the suite rather than passing a JSON-syntax-only check.
+
+The calibration environment lock now pins the scientific runtime and the JSON Schema validator dependency chain by version: NumPy 2.2.6, SciPy 1.15.3, attrs 25.3.0, jsonschema 4.25.1, jsonschema-specifications 2025.9.1, referencing 0.36.2 and rpds-py 0.27.1. The candidate manifest's environment-lock SHA-256 was updated to match the exact lock-file bytes. The existing hash-verification test checks that value.
+
+The schema-validation changes passed push run #107 (run ID `46998626459`) and pull-request run #108 (run ID `46998631917`) on commit `cdf08791c99d8a39490cc7ef342c54142f21e8f4`.
+
+The KSG workflow was then simplified to install only the dedicated calibration lock, rather than first installing the repository-wide application requirements (which include unrelated Flask/Gunicorn dependencies and broad NumPy/SciPy ranges). This isolates the test environment to the pinned calibration stack. The dedicated-workflow verification runs #109 (push, run ID `46998773289`) and #110 (pull request, run ID `46998783913`) are pending at the time of this note.
+
+**Remaining reproducibility qualification:** package versions are pinned, including the Python-level dependency chain used by these tests, but wheel/artifact hashes are not pinned. The workflow uses the specified Ubuntu runner image and exact CPython patch version; this is not a hermetic, container-digest-pinned build. Independent review must decide whether artifact-hash and runner-image pinning are necessary before freeze. Manifest status remains `candidate_not_frozen`; confirmatory execution remains blocked.
