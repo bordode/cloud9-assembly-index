@@ -38,6 +38,61 @@ class KSGCalibrationRunnerTests(unittest.TestCase):
             actual = hashlib.sha256(path.read_bytes()).hexdigest()
             self.assertEqual(execution.get(field), actual, msg=field)
 
+
+    def test_manifest_fixtures_are_executed_against_declared_estimators(self):
+        # The machine-readable manifest is the source of fixture arrays and
+        # expected values; this prevents the JSON fixtures and unit tests
+        # from silently drifting into separate, unverified copies.
+        from research.validation.ksg_three_estimator_implementations import (
+            ksg_type_i,
+            ksg_type_ii,
+        )
+
+        fixtures = self.manifest["fixtures"]
+        self.assertGreaterEqual(len(fixtures), 3)
+        for fixture in fixtures:
+            with self.subTest(fixture=fixture["id"]):
+                x = np.asarray(fixture["x"], dtype=np.float64)
+                y = np.asarray(fixture["y"], dtype=np.float64)
+                k = fixture["k"]
+                anchor = fixture["anchor_index"]
+
+                expected_i = fixture["expected_type_i"]
+                actual_i = ksg_type_i(x, y, k=k)
+                self.assertAlmostEqual(
+                    float(actual_i["kth_radius"][anchor]),
+                    float(expected_i["kth_radius"]),
+                    places=12,
+                )
+                self.assertEqual(
+                    int(actual_i["nx_other"][anchor]),
+                    int(expected_i["nx_other"]),
+                )
+                self.assertEqual(
+                    int(actual_i["ny_other"][anchor]),
+                    int(expected_i["ny_other"]),
+                )
+
+                expected_ii = fixture["expected_type_ii"]
+                if isinstance(expected_ii, dict):
+                    actual_ii = ksg_type_ii(x, y, k=k)
+                    for field in ("eps_x", "eps_y"):
+                        self.assertAlmostEqual(
+                            float(actual_ii[field][anchor]),
+                            float(expected_ii[field]),
+                            places=12,
+                        )
+                    for field in ("nx_inclusive", "ny_inclusive"):
+                        self.assertEqual(
+                            int(actual_ii[field][anchor]),
+                            int(expected_ii[field]),
+                        )
+                else:
+                    with self.assertRaisesRegex(
+                        ValueError, "ambiguous kth-neighbour tie"
+                    ):
+                        ksg_type_ii(x, y, k=k)
+
     def test_seed_lists_are_disjoint_and_have_frozen_lengths(self):
         pilot = self.manifest["continuous_design"]["pilot_seeds"]
         confirmatory = self.manifest["continuous_design"]["confirmatory_seeds"]
