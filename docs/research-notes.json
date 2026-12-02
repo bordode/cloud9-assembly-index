@@ -446,7 +446,58 @@
         "communication",
         "collective assembly"
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "file": "docs/cellgemma-cell-sentence-signal.md",
+      "sources": [
+        "Azizi & Barral, Google DeepMind (2026), blog.google"
+      ],
+      "status": "company launch post read directly; preprint not peer-reviewed; lab proof of concept in cell lines; interpretive reading included",
+      "title": "CellGemma: a cell read as a sentence, response read as a departure",
+      "topics": [
+        "virtual cell",
+        "perturbation prediction",
+        "cell sentence",
+        "residual prediction",
+        "gene tokens",
+        "biological assembly"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "file": "docs/living-3d-neural-network-signal.md",
+      "sources": [
+        "Mritunjay, Sturm & Fu (2026), Nature Electronics, DOI 10.1038/s41928-026-01608-1"
+      ],
+      "status": "peer-reviewed paper as reported by Princeton, read directly; simple pattern distinction; energy framing is motivation; interpretive reading included",
+      "title": "A living network, instrumented from inside",
+      "topics": [
+        "biological neural network",
+        "wetware computing",
+        "3D-MIND",
+        "living neurons",
+        "pattern recognition",
+        "embodied assembly"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "file": "docs/mirix-provenance-memory-signal.md",
+      "sources": [
+        "Huang et al. (2026), arXiv:2611.12068"
+      ],
+      "status": "preprint read directly; author-reported benchmarks; interpretive reading included",
+      "title": "MIRIX-2.0: memory that keeps its records whole",
+      "topics": [
+        "agent memory",
+        "provenance hypergraph",
+        "multi-agent memory",
+        "record integrity",
+        "consolidation",
+        "information assembly"
+      ]
     }
   ],
-  "updated": "2026-12-01"
+  "updated": "2026-12-02"
 }
