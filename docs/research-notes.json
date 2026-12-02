@@ -396,7 +396,57 @@
         "early galaxies",
         "contested measurement"
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "file": "docs/neuron-basis-interpretability-signal.md",
+      "sources": [
+        "Goodfire (2026), Neurons as an Interpretable Basis"
+      ],
+      "status": "company-reported research article read directly; single-model scope; interpretive reading included",
+      "title": "Neurons as an interpretable basis: strong firings carry the causal load",
+      "topics": [
+        "interpretability",
+        "neurons",
+        "mixture of experts",
+        "functional sparsity",
+        "causal modes",
+        "assembly units"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "file": "docs/weight-space-programming-signal.md",
+      "sources": [
+        "Takehi, Teoh, Zhang & Khattab, MIT CSAIL (2026), Sparks of Weight-Space Programming (blog report)"
+      ],
+      "status": "early blog report read directly; not peer reviewed; failures and limits retained; interpretive reading included",
+      "title": "Weight-space programming: weights read and edited like a program",
+      "topics": [
+        "weight-space programming",
+        "interpretability",
+        "model editing",
+        "neural network weights",
+        "assembly repair"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "file": "docs/swarm-coordination-s3-signal.md",
+      "sources": [
+        "Jha et al. (2026), arXiv:2611.08615"
+      ],
+      "status": "preprint read directly; two tasks, small models, one training run per condition; interpretive reading included",
+      "title": "s3 swarms: organization emerges from a shared goal",
+      "topics": [
+        "multi-agent RL",
+        "swarm coordination",
+        "emergent organization",
+        "shared reward",
+        "communication",
+        "collective assembly"
+      ]
     }
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }
