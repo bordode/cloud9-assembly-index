@@ -557,6 +557,22 @@
         "order parameter",
         "language models"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "file": "docs/matter1-crystal-generation-signal.md",
+      "sources": [
+        "Betala et al., npj Computational Materials 2026, DOI 10.1038/s41524-026-02342-0",
+        "Matterstack matter-1 announcement, 2026-12-02"
+      ],
+      "status": "peer-reviewed benchmark summarized from primary abstract; model figures company-reported, not independently verified; interpretive Cloud-9 reading included",
+      "title": "Generative crystal design: a benchmark, and a company claim against it",
+      "topics": [
+        "crystal generation",
+        "materials discovery",
+        "generative assembly",
+        "benchmarks"
+      ]
     }
   ],
   "updated": "2026-12-03"
