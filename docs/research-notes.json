@@ -512,7 +512,22 @@
         "perceptual distance",
         "molecular structure"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "file": "docs/consciousness-theories-distinguishability-signal.md",
+      "sources": [
+        "Seth & Bayne, Nature Reviews Neuroscience 2022, DOI 10.1038/s41583-022-00587-4"
+      ],
+      "status": "peer-reviewed review summarized from primary text; no new empirical data; interpretive Cloud-9 reading included",
+      "title": "Theories of consciousness: four families, distinguishability unproven",
+      "topics": [
+        "consciousness theories",
+        "integrated information",
+        "theory testing",
+        "measurement problem"
+      ]
     }
   ],
-  "updated": "2026-12-02"
+  "updated": "2026-12-03"
 }
