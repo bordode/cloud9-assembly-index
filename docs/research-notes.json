@@ -527,6 +527,36 @@
         "theory testing",
         "measurement problem"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "file": "docs/evo-bacteriophage-genome-design-signal.md",
+      "sources": [
+        "King et al., Science, DOI 10.1126/science.aec2657"
+      ],
+      "status": "peer-reviewed paper summarized from primary text; interpretive Cloud-9 reading included; biosecurity caution retained",
+      "title": "Generative genome design: sixteen viable phages from a language model",
+      "topics": [
+        "genome language models",
+        "bacteriophage design",
+        "generative assembly",
+        "biosecurity"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "file": "docs/radio-head-attention-synchronization-signal.md",
+      "sources": [
+        "Arola-Fernández et al., arXiv:2611.13146"
+      ],
+      "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
+      "title": "Attention as synchronization: the radio head",
+      "topics": [
+        "attention mechanism",
+        "Kuramoto synchronization",
+        "order parameter",
+        "language models"
+      ]
     }
   ],
   "updated": "2026-12-03"
