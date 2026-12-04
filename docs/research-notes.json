@@ -547,7 +547,7 @@
    "date": "2026-12-03",
    "file": "docs/radio-head-attention-synchronization-signal.md",
    "sources": [
-    "Arola-Fernández et al., arXiv:2611.13146"
+    "Arola-Fern\u00e1ndez et al., arXiv:2611.13146"
    ],
    "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
    "title": "Attention as synchronization: the radio head",
@@ -662,6 +662,21 @@
     "temporal interference stimulation",
     "reward learning",
     "frontostriatal circuit",
+    "brain stimulation"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "file": "docs/memory-prosthesis-signal.md",
+   "sources": [
+    "Hampson et al., Journal of Neural Engineering 15(3):036014 (2018)"
+   ],
+   "status": "peer-reviewed proof-of-concept result read directly; eight stimulated epilepsy patients with clinically implanted electrodes; treatment reading held at proof of concept; interpretive Cloud-9 reading included",
+   "title": "Memory prosthesis: playing back the brain's own code aids recall",
+   "topics": [
+    "hippocampal memory prosthesis",
+    "memory encoding",
+    "neural codes",
     "brain stimulation"
    ]
   }
