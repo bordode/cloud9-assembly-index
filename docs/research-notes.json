@@ -547,7 +547,7 @@
       "date": "2026-12-03",
       "file": "docs/radio-head-attention-synchronization-signal.md",
       "sources": [
-        "Arola-Fernández et al., arXiv:2611.13146"
+        "Arola-Fern\u00e1ndez et al., arXiv:2611.13146"
       ],
       "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
       "title": "Attention as synchronization: the radio head",
@@ -573,7 +573,53 @@
         "generative assembly",
         "benchmarks"
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/moriarty-assembly-time-signal.md",
+      "sources": [
+        "Moriarty, arXiv:2611.31339",
+        "Cronin and Walker, arXiv:2601.00515"
+      ],
+      "status": "Comment on preprint assessed from primary text; critique scope retained; interpretive Cloud-9 reading included",
+      "title": "Moriarty's time objection: it hits the step-to-clock bridge, not descriptive assembly work",
+      "topics": [
+        "assembly theory",
+        "dimensional analysis",
+        "causation",
+        "clock time"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/polycube-assembly-complexity-signal.md",
+      "sources": [
+        "Agrawal, Bohlin and Louis, arXiv:2611.05301"
+      ],
+      "status": "preprint summarized from primary abstract; unrefereed; model limits retained; interpretive Cloud-9 reading included",
+      "title": "Polycube assembly complexity: symmetry lowers information cost, but does not settle it",
+      "topics": [
+        "polycubes",
+        "self-assembly",
+        "assembly complexity",
+        "symmetry"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/wormhole-no-go-signal.md",
+      "sources": [
+        "Batic, Dutykh and Sukaiti, The European Physical Journal Plus, 2026-11-09"
+      ],
+      "status": "published paper summarized; narrow scope retained; interpretive Cloud-9 reading included",
+      "title": "A narrow wormhole no-go result in one gravity model",
+      "topics": [
+        "wormholes",
+        "Morris-Thorne",
+        "f(R,T) gravity",
+        "no-go result"
+      ]
     }
   ],
-  "updated": "2026-12-03"
+  "updated": "2026-12-04"
 }
