@@ -619,6 +619,21 @@
         "f(R,T) gravity",
         "no-go result"
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/reprogramming-protein-design-signal.md",
+      "sources": [
+        "OpenAI and Retro Bio, Accelerating life sciences research (2025)"
+      ],
+      "status": "company research report summarized from primary report read directly; not peer-reviewed; in vitro results company-reported; interpretive Cloud-9 reading included",
+      "title": "Designed reprogramming factors: stronger markers in lab cells",
+      "topics": [
+        "protein design",
+        "cell reprogramming",
+        "Yamanaka factors",
+        "generative assembly"
+      ]
     }
   ],
   "updated": "2026-12-04"
