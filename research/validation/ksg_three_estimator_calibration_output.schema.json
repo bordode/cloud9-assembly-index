@@ -6,7 +6,8 @@
   "required": [
     "phase",
     "manifest_status",
-    "rows"
+    "rows",
+    "paired_bootstrap"
   ],
   "properties": {
     "phase": {
@@ -141,7 +142,123 @@
       "type": "array"
     },
     "paired_bootstrap": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "distribution_id",
+          "sample_size",
+          "k",
+          "first_estimator",
+          "second_estimator",
+          "estimand",
+          "n_paired",
+          "mean_difference",
+          "ci_low",
+          "ci_high",
+          "n_total_pairs",
+          "n_complete_pairs",
+          "n_unpaired",
+          "n_first_only_failures",
+          "n_second_only_failures",
+          "n_both_failed",
+          "failure_reasons"
+        ],
+        "properties": {
+          "distribution_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sample_size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "k": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "first_estimator": {
+            "enum": [
+              "H",
+              "I",
+              "II"
+            ]
+          },
+          "second_estimator": {
+            "enum": [
+              "H",
+              "I",
+              "II"
+            ]
+          },
+          "estimand": {
+            "enum": [
+              "absolute_error",
+              "squared_error"
+            ]
+          },
+          "n_paired": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mean_difference": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ci_low": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ci_high": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "n_total_pairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_complete_pairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_unpaired": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_first_only_failures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_second_only_failures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_both_failed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failure_reasons": {
+            "type": "object",
+            "patternProperties": {
+              "^(H|I|II)$": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
     },
     "integrity": {
       "type": "object",
