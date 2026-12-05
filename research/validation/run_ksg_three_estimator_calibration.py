@@ -138,12 +138,56 @@ def _bootstrap_pair(differences, seed_parts, count, confidence):
     }
 
 
+def _paired_availability_audit(records, first, second):
+    """Count complete and unavailable replicate pairs without imputing failures.
+
+    A first-only failure means the first estimator failed while the second
+    succeeded; second-only is the converse. Failure reasons are retained
+    separately for each estimator.
+    """
+    n_complete = n_first_only = n_second_only = n_both_failed = 0
+    reasons = {first: defaultdict(int), second: defaultdict(int)}
+    for outcomes in records:
+        first_result = outcomes.get(first)
+        second_result = outcomes.get(second)
+        first_ok = first_result is not None and first_result.get("status") == "ok"
+        second_ok = second_result is not None and second_result.get("status") == "ok"
+        if first_ok and second_ok:
+            n_complete += 1
+        elif not first_ok and not second_ok:
+            n_both_failed += 1
+        elif not first_ok:
+            n_first_only += 1
+        else:
+            n_second_only += 1
+        for name, result, ok in (
+            (first, first_result, first_ok), (second, second_result, second_ok)
+        ):
+            if not ok:
+                reason = (
+                    result.get("failure", "missing estimator result")
+                    if result is not None else "missing estimator result"
+                )
+                reasons[name][reason] += 1
+    return {
+        "n_total_pairs": len(records),
+        "n_complete_pairs": n_complete,
+        "n_unpaired": len(records) - n_complete,
+        "n_first_only_failures": n_first_only,
+        "n_second_only_failures": n_second_only,
+        "n_both_failed": n_both_failed,
+        "failure_reasons": {
+            name: dict(sorted(counts.items())) for name, counts in reasons.items()
+        },
+    }
+
+
 def run_continuous(manifest, phase):
     design = manifest["continuous_design"]
     seeds = design["pilot_seeds"] if phase == "pilot" else design["confirmatory_seeds"]
     rows = []
     grouped = defaultdict(list)
-    paired_values = defaultdict(dict)
+    paired_records = defaultdict(dict)
     for distribution in design["distributions"]:
         did = distribution["id"]
         truth = _truth_bits(distribution)
@@ -168,8 +212,7 @@ def run_continuous(manifest, phase):
                         }
                         rows.append(row)
                         grouped[(did, n, k, estimator)].append(row)
-                        if result["status"] == "ok":
-                            paired_values[(did, n, k, seed)][estimator] = result["raw_bits"]
+                        paired_records[(did, n, k, replicate_index, seed)][estimator] = result
 
     summaries = []
     for (did, n, k, estimator), values in sorted(grouped.items()):
@@ -187,19 +230,29 @@ def run_continuous(manifest, phase):
     bootstrap = []
     if phase == "confirmatory":
         settings = manifest["paired_analysis"]
-        keys = sorted({(key[0], key[1], key[2]) for key in paired_values})
+        keys = sorted({(key[0], key[1], key[2]) for key in paired_records})
         for did, n, k in keys:
             dist = next(d for d in design["distributions"] if d["id"] == did)
             truth = _truth_bits(dist)
+            cell_records = [
+                values for key, values in paired_records.items()
+                if key[:3] == (did, n, k)
+            ]
             for comparison_id, (first, second) in enumerate(PAIRS, start=1):
+                audit = _paired_availability_audit(cell_records, first, second)
                 for estimand_id, metric in enumerate(("absolute_error", "squared_error"), start=1):
                     diffs = []
-                    for key, values in paired_values.items():
-                        if key[:3] != (did, n, k):
+                    for values in cell_records:
+                        first_result = values.get(first)
+                        second_result = values.get(second)
+                        if (
+                            first_result is None or second_result is None
+                            or first_result.get("status") != "ok"
+                            or second_result.get("status") != "ok"
+                        ):
                             continue
-                        if first not in values or second not in values:
-                            continue
-                        e1, e2 = values[first] - truth, values[second] - truth
+                        e1 = first_result["raw_bits"] - truth
+                        e2 = second_result["raw_bits"] - truth
                         if metric == "absolute_error":
                             diffs.append(abs(e1) - abs(e2))
                         else:
@@ -213,7 +266,7 @@ def run_continuous(manifest, phase):
                     bootstrap.append({
                         "distribution_id": did, "sample_size": n, "k": k,
                         "first_estimator": first, "second_estimator": second,
-                        "estimand": metric, **ci,
+                        "estimand": metric, **ci, **audit,
                     })
     return rows, summaries, bootstrap
 
