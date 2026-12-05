@@ -14,6 +14,7 @@ from research.validation.run_ksg_three_estimator_calibration import (
     _bootstrap_pair,
     _evaluate,
     _generate_continuous,
+    _paired_availability_audit,
     _rng,
 )
 
@@ -132,6 +133,33 @@ class KSGCalibrationRunnerTests(unittest.TestCase):
                 result[estimator]["raw_nats"] / np.log(2.0),
                 places=13,
             )
+
+    def test_paired_availability_audit_reports_each_failure_pattern(self):
+        records = [
+            {"H": {"status": "ok", "raw_bits": 0.2},
+             "I": {"status": "ok", "raw_bits": 0.3}},
+            {"H": {"status": "failed", "failure": "ValueError: H radius"},
+             "I": {"status": "ok", "raw_bits": 0.4}},
+            {"H": {"status": "ok", "raw_bits": 0.5},
+             "I": {"status": "failed", "failure": "ValueError: I boundary"}},
+            {"H": {"status": "failed", "failure": "RuntimeError: H numeric"},
+             "I": {"status": "failed", "failure": "ValueError: I tie"}},
+        ]
+        audit = _paired_availability_audit(records, "H", "I")
+        self.assertEqual(audit["n_total_pairs"], 4)
+        self.assertEqual(audit["n_complete_pairs"], 1)
+        self.assertEqual(audit["n_unpaired"], 3)
+        self.assertEqual(audit["n_first_only_failures"], 1)
+        self.assertEqual(audit["n_second_only_failures"], 1)
+        self.assertEqual(audit["n_both_failed"], 1)
+        self.assertEqual(
+            audit["failure_reasons"]["H"],
+            {"RuntimeError: H numeric": 1, "ValueError: H radius": 1},
+        )
+        self.assertEqual(
+            audit["failure_reasons"]["I"],
+            {"ValueError: I boundary": 1, "ValueError: I tie": 1},
+        )
 
     def test_bootstrap_is_reproducible(self):
         values = [-0.2, 0.1, 0.4, -0.1, 0.05]
