@@ -638,7 +638,7 @@
     ],
     "note": "The deterministic pilot and confirmatory runner is implemented at research/validation/run_ksg_three_estimator_calibration.py and covered by runner tests. Confirmatory mode remains disabled until the candidate is frozen and the preregistration gate is explicitly opened.",
     "calibration_command_implemented": true,
-    "output_schema_sha256": "0d8869f8d92f4633134abb5b62684940f2453fb6e75dad2d824eed14ed9095e5",
+    "output_schema_sha256": "3d252731121e99c1b01fa0da3190ad2ba70a03666023161a7ce2dfb8561ece28",
     "code_hash_note": "SHA-256 values are verified against the exact repository file bytes by tests/test_ksg_three_estimator_calibration_runner.py using Python hashlib. The runner also emits runtime SHA-256 values for itself, the exact manifest bytes, the environment lock, output schema and historical source in every result.",
     "platform": "ubuntu-24.04 x86_64"
   },
