@@ -230,7 +230,43 @@ class KSGCalibrationRunnerTests(unittest.TestCase):
         Draft202012Validator.check_schema(schema)
         self.assertEqual(schema["type"], "object")
         self.assertIn("rows", schema["required"])
+        self.assertIn("paired_bootstrap", schema["required"])
         self.assertIn("summaries", schema["properties"])
+        pair_schema = schema["properties"]["paired_bootstrap"]["items"]
+        self.assertIn("n_unpaired", pair_schema["required"])
+        self.assertIn("failure_reasons", pair_schema["required"])
+        validator = Draft202012Validator(schema)
+        valid_pair_output = {
+            "phase": "confirmatory",
+            "manifest_status": "frozen",
+            "rows": [],
+            "paired_bootstrap": [{
+                "distribution_id": 1,
+                "sample_size": 1200,
+                "k": 3,
+                "first_estimator": "H",
+                "second_estimator": "I",
+                "estimand": "absolute_error",
+                "n_paired": 1,
+                "mean_difference": 0.1,
+                "ci_low": -0.1,
+                "ci_high": 0.3,
+                "n_total_pairs": 2,
+                "n_complete_pairs": 1,
+                "n_unpaired": 1,
+                "n_first_only_failures": 1,
+                "n_second_only_failures": 0,
+                "n_both_failed": 0,
+                "failure_reasons": {
+                    "H": {"ValueError: radius": 1},
+                    "I": {}
+                }
+            }]
+        }
+        self.assertTrue(validator.is_valid(valid_pair_output))
+        invalid_pair_output = json.loads(json.dumps(valid_pair_output))
+        del invalid_pair_output["paired_bootstrap"][0]["n_unpaired"]
+        self.assertFalse(validator.is_valid(invalid_pair_output))
 
 
 if __name__ == "__main__":
