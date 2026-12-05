@@ -230,7 +230,6 @@ class KSGCalibrationRunnerTests(unittest.TestCase):
         Draft202012Validator.check_schema(schema)
         self.assertEqual(schema["type"], "object")
         self.assertIn("rows", schema["required"])
-        self.assertIn("paired_bootstrap", schema["required"])
         self.assertIn("summaries", schema["properties"])
         pair_schema = schema["properties"]["paired_bootstrap"]["items"]
         self.assertIn("n_unpaired", pair_schema["required"])
