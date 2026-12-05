@@ -1,685 +1,700 @@
 {
- "collection": "cloud9-research-notes",
- "description": "Dated research notes filing outside findings into the Cloud-9 frame. Each note separates established findings from the interpretive Cloud-9 reading. Notes live under docs/ in cloud9-assembly-index.",
- "notes": [
-  {
-   "date": "2026-10-10",
-   "file": "docs/op313-blazar-ebl-signal.md",
-   "sources": [
-    "Astronomy & Astrophysics (via press summaries)",
-    "University of Geneva materials"
-   ],
-   "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
-   "title": "OP 313: a blazar's jet, read as layered information",
-   "topics": [
-    "blazar",
-    "gamma-ray astronomy",
-    "extragalactic background light",
-    "information channels"
-   ]
-  },
-  {
-   "date": "2026-10-10",
-   "file": "docs/frb20240304B-magnetar-signal.md",
-   "sources": [
-    "Science (via Mashable press summary)"
-   ],
-   "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
-   "title": "FRB 20240304B: a starquake's flash, read as a cosmic flashlight",
-   "topics": [
-    "fast radio burst",
-    "magnetar",
-    "cosmic noon",
-    "dwarf galaxy",
-    "intergalactic medium",
-    "information channels"
-   ]
-  },
-  {
-   "date": "2026-10-11",
-   "file": "docs/senescent-cells-raman-barcode.md",
-   "sources": [
-    "Nature Aging (via Earth.com, phys.org, MIT press summaries)"
-   ],
-   "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
-   "title": "Senescent cells: a light-read barcode for the 'zombie cells'",
-   "topics": [
-    "cellular senescence",
-    "Raman microscopy",
-    "non-destructive measurement",
-    "aging biology"
-   ]
-  },
-  {
-   "date": "2026-10-11",
-   "file": "docs/quantum-birthmarks-signal.md",
-   "sources": [
-    "Physical Review X (via Phys.org press summaries)"
-   ],
-   "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
-   "title": "Quantum birthmarks: a system that cannot forget where it started",
-   "topics": [
-    "quantum chaos",
-    "ergodicity breaking",
-    "quantum scarring",
-    "information persistence"
-   ]
-  },
-  {
-   "date": "2026-10-11",
-   "file": "docs/pbh-five-dimensional-signal.md",
-   "sources": [
-    "Physical Review D (abstract read directly; via Phys.org press summary)"
-   ],
-   "status": "established summarized from paper abstract and press; interpretive reading included; verify against full paper before citing",
-   "title": "Primordial black holes: ancient remnants that may be five-dimensional",
-   "topics": [
-    "primordial black holes",
-    "dark dimension",
-    "extra dimensions",
-    "KM3NeT neutrino",
-    "information persistence"
-   ]
-  },
-  {
-   "date": "2026-10-13",
-   "file": "docs/two-families-exoplanets-signal.md",
-   "sources": [
-    "Nature Astronomy (Turrini et al., DOI 10.1038/s41550-026-02990-8; via article text and INAF/Phys.org summary)"
-   ],
-   "status": "established summarized from article text and press; interpretive reading included; NSM bimodality independently reproduced 2026-10-13 from NASA Exoplanet Archive (1,063 systems, see note addendum); verify against paper methods before citing beyond reported results",
-   "title": "Two families of multi-planet systems: born of their stars, read as dynamical temperature",
-   "topics": [
-    "exoplanets",
-    "planetary architectures",
-    "host stars",
-    "dynamical excitation",
-    "emergence",
-    "bimodality"
-   ]
-  },
-  {
-   "date": "2026-10-13",
-   "file": "docs/wormhole-teleportation-magic-signal.md",
-   "sources": [
-    "arXiv preprint (Joshi & Mishra, IIT BHU; abstract read directly; via ScienceAlert/Michelle Starr summary)"
-   ],
-   "status": "established summarized from preprint abstract and press; interpretive reading included; not peer-reviewed; verify against full preprint before citing",
-   "title": "Wormhole-inspired teleportation: magic is necessary but not sufficient",
-   "topics": [
-    "quantum teleportation",
-    "quantum magic",
-    "scrambling",
-    "wormholes",
-    "SYK model",
-    "information persistence"
-   ]
-  },
-  {
-   "date": "2026-10-13",
-   "file": "docs/torsion-dark-energy-signal.md",
-   "sources": [
-    "Physical Review D (Akarsu et al., ITU; via Knowridge and Phys.org press summaries)"
-   ],
-   "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
-   "title": "Torsion gravity: dark energy that changed its sign",
-   "topics": [
-    "dark energy",
-    "modified gravity",
-    "torsion",
-    "teleparallel gravity",
-    "DESI",
-    "Hubble tension"
-   ]
-  },
-  {
-   "date": "2026-10-14",
-   "file": "docs/coffee-blood-sugar-signal.md",
-   "sources": [
-    "Nutrition, Metabolism and Cardiovascular Diseases (Quarti-Trevano et al., DOI 10.1016/j.numecd.2026.104987; via News-Medical summary)"
-   ],
-   "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
-   "title": "Coffee and blood sugar: a decade of habit, no clear diabetes signal",
-   "topics": [
-    "coffee",
-    "blood sugar",
-    "type 2 diabetes",
-    "cohort study",
-    "null result"
-   ]
-  },
-  {
-   "date": "2026-10-14",
-   "file": "docs/omega3-aspirin-gum-disease-signal.md",
-   "sources": [
-    "Journal of Periodontology (Castro dos Santos et al., via HealthDay/Drugs.com summary)"
-   ],
-   "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
-   "title": "Severe gum disease: resolving inflammation matches killing bacteria",
-   "topics": [
-    "periodontitis",
-    "omega-3",
-    "aspirin",
-    "inflammation resolution",
-    "clinical trial"
-   ]
-  },
-  {
-   "date": "2026-11-14",
-   "file": "docs/neurons-steering-humanoids.md",
-   "sources": [
-    "The Scientist (November 13, 2026)",
-    "bioRxiv 2026.09.09.750426 (preprint, not peer-reviewed)"
-   ],
-   "status": "established summarized from press and preprint; interpretive reading included; verify against primary paper before citing",
-   "title": "Living neurons steering humanoid robots: Iris and Brainobot",
-   "topics": [
-    "living neurons",
-    "humanoid robots",
-    "organoids",
-    "brain-computer interface",
-    "assembly",
-    "moral consideration"
-   ]
-  },
-  {
-   "date": "2026-11-14",
-   "file": "docs/othello-world-model-interpretability.md",
-   "sources": [
-    "arXiv:2210.13382 (Li et al., ICLR 2023)",
-    "Anthropic (superposition; Scaling Monosemanticity, 2024; On the Biology of a Large Language Model, 2025)",
-    "OpenAI (Scaling and Evaluating Sparse Autoencoders, 2024)"
-   ],
-   "status": "synthesis of published work 2022-2025; interpretive reading included; verify against primary papers before citing",
-   "title": "World models inside sequence models: Othello-GPT and the interpretability toolkit",
-   "topics": [
-    "world models",
-    "interpretability",
-    "sparse autoencoders",
-    "superposition",
-    "planning",
-    "measurement"
-   ]
-  },
-  {
-   "date": "2026-11-26",
-   "file": "docs/euclid-dr1-foundation-signal.md",
-   "sources": [
-    "ESA Euclid DR1-Foundation release (12 November 2026)"
-   ],
-   "status": "established summarized from ESA release; interpretive reading included; verify against release and catalogues before citing",
-   "title": "Euclid DR1-Foundation: the cosmic web becomes an assembly map",
-   "topics": [
-    "Euclid",
-    "galaxy survey",
-    "cosmic web",
-    "gravitational lensing",
-    "large-scale structure",
-    "assembly proxies"
-   ]
-  },
-  {
-   "date": "2026-11-27",
-   "file": "docs/qcd-instanton-vacuum-topology-signal.md",
-   "sources": [
-    "ATLAS Collaboration, arXiv:2611.22092 (2026)",
-    "University of Bonn, ATLAS finds hints of the hidden structure of the vacuum (2026)"
-   ],
-   "status": "candidate hint; established summarized from ATLAS preprint; interpretive reading included; not a confirmed discovery; verify against preprint and later peer-reviewed version before citing",
-   "title": "QCD instanton vacuum topology: a 3.5-sigma hint, not a discovery",
-   "topics": [
-    "QCD instantons",
-    "vacuum topology",
-    "ATLAS",
-    "event isotropy",
-    "sphericity-D",
-    "matter-antimatter asymmetry",
-    "assembly motifs"
-   ]
-  },
-  {
-   "date": "2026-11-29",
-   "file": "docs/riemann-zero-gue-signal.md",
-   "sources": [
-    "Montgomery (1973), The pair correlation of zeros of the zeta function",
-    "Odlyzko (1987), On the distribution of spacings between zeros of the zeta function"
-   ],
-   "status": "documented correspondence summarized from primary literature; pair-correlation statement remains conjectural and numerically supported; interpretive reading included; reel AI-proof claim excluded as unverified",
-   "title": "Riemann zeros and GUE: prime order read through spectral spacing",
-   "topics": [
-    "Riemann zeta zeros",
-    "Montgomery pair correlation",
-    "Gaussian Unitary Ensemble",
-    "random matrix theory",
-    "quantum chaos",
-    "spectral statistics",
-    "assembly constraints"
-   ]
-  },
-  {
-   "date": "2026-11-29",
-   "file": "docs/null-cone-quantum-gravity-signal.md",
-   "sources": [
-    "Chandrasekaran, arXiv:2611.34924 (2026)",
-    "Secondary coverage of Oppenheim critique (2026)"
-   ],
-   "status": "contested preprint summarized from arXiv abstract and acknowledgements; not peer-reviewed; interpretive reading included; critique points reported from secondary coverage; verify against full text and critique before citing",
-   "title": "Null-cone quantum gravity: spacetime assembled from light-cone boundaries",
-   "topics": [
-    "quantum gravity",
-    "null cone",
-    "causal diamonds",
-    "Bekenstein-Hawking entropy",
-    "AI-assisted proof",
-    "provenance"
-   ]
-  },
-  {
-   "date": "2026-11-29",
-   "file": "docs/fly-connectome-assembly-signal.md",
-   "sources": [
-    "FlyWire Consortium, Nature (2024), via NIH reporting",
-    "Schlegel et al., Nature (2024)"
-   ],
-   "status": "established summarized from FlyWire Nature papers via NIH reporting; interpretive reading included; BANC figures reported only; verify against papers before citing",
-   "title": "The fly connectome: a whole brain, assembled neuron by neuron",
-   "topics": [
-    "connectome",
-    "FlyWire",
-    "Drosophila brain",
-    "synapses",
-    "cell types",
-    "assembly ground truth"
-   ]
-  },
-  {
-   "date": "2026-11-29",
-   "file": "docs/j0008-0128-invisible-companion-signal.md",
-   "sources": [
-    "Zhao et al., Science Advances (2026), DOI 10.1126/sciadv.aeg3307"
-   ],
-   "status": "checked against the Science Advances paper; companion nature left unresolved as in the paper; interpretive reading included",
-   "title": "J0008+0128: an invisible companion in a wide binary",
-   "topics": [
-    "J0008+0128",
-    "binary stars",
-    "compact objects",
-    "mass gap",
-    "orbital dynamics",
-    "inference from motion"
-   ]
-  },
-  {
-   "date": "2026-11-30",
-   "file": "docs/human-cortex-h01-signal.md",
-   "sources": [
-    "Shapson-Coe et al., Science (2024), DOI 10.1126/science.adk4858"
-   ],
-   "status": "established summarized from Science paper read directly; interpretive reading included; epilepsy-surgery sample caveat and data-size clarification retained",
-   "title": "One cubic millimetre of human cortex: a parts-and-joins inventory at nanoscale",
-   "topics": [
-    "H01",
-    "human cortex",
-    "connectomics",
-    "synapses",
-    "electron microscopy",
-    "assembly ground truth"
-   ]
-  },
-  {
-   "date": "2026-11-30",
-   "file": "docs/platos-key-representation-signal.md",
-   "sources": [
-    "Hazy Research, Stanford (2026), Plato's Key"
-   ],
-   "status": "reported from lab post read directly; not peer-reviewed; scope limited to factual recall in base LLMs; interpretive reading included",
-   "title": "Plato's Key: factual representations that transfer between LLMs",
-   "topics": [
-    "Platonic Representation Hypothesis",
-    "LLM representations",
-    "orthogonal Procrustes",
-    "factual recall",
-    "dark memories",
-    "latent communication"
-   ]
-  },
-  {
-   "date": "2026-11-29",
-   "file": "docs/amplituhedron-positive-geometry-signal.md",
-   "sources": [
-    "Arkani-Hamed & Trnka, JHEP (2014)",
-    "Hoffman, Timing & Time Perception (2023)"
-   ],
-   "status": "established within planar N=4 SYM scope; interpretive reading included; Hoffman extension marked as his own view",
-   "title": "The amplituhedron: scattering assembled from geometry, not spacetime",
-   "topics": [
-    "amplituhedron",
-    "positive geometry",
-    "scattering amplitudes",
-    "locality",
-    "unitarity",
-    "emergence"
-   ]
-  },
-  {
-   "date": "2026-11-30",
-   "file": "docs/worldparticle-unified-simulation-signal.md",
-   "sources": [
-    "Wang et al., arXiv:2605.15305 (2026)",
-    "WorldParticle project page (2026)"
-   ],
-   "status": "reported from arXiv preprint and project page read directly; not peer-reviewed; one parameter set per dynamics category and 50,000-particle memory cap retained; interpretive reading and proposed experiments included",
-   "title": "WorldParticle: one particle architecture, six dynamics",
-   "topics": [
-    "WorldParticle",
-    "particle simulation",
-    "transformer",
-    "Lagrangian dynamics",
-    "assembly proxies",
-    "cross-domain transfer"
-   ]
-  },
-  {
-   "date": "2026-12-01",
-   "file": "docs/little-red-dot-outflow-signal.md",
-   "sources": [
-    "Korber et al., Astronomy & Astrophysics (2026), DOI 10.1051/0004-6361/202660316",
-    "Singha et al., arXiv:2611.34743 (2026)"
-   ],
-   "status": "published measurements read directly; outflow interpretation contested by reanalysis; interpretive reading included",
-   "title": "GLIMPSED-329380: a fast wind claim in a little red dot, and the check against it",
-   "topics": [
-    "little red dots",
-    "JWST",
-    "AGN outflow",
-    "black hole feedback",
-    "early galaxies",
-    "contested measurement"
-   ]
-  },
-  {
-   "date": "2026-12-01",
-   "file": "docs/neuron-basis-interpretability-signal.md",
-   "sources": [
-    "Goodfire (2026), Neurons as an Interpretable Basis"
-   ],
-   "status": "company-reported research article read directly; single-model scope; interpretive reading included",
-   "title": "Neurons as an interpretable basis: strong firings carry the causal load",
-   "topics": [
-    "interpretability",
-    "neurons",
-    "mixture of experts",
-    "functional sparsity",
-    "causal modes",
-    "assembly units"
-   ]
-  },
-  {
-   "date": "2026-12-01",
-   "file": "docs/weight-space-programming-signal.md",
-   "sources": [
-    "Takehi, Teoh, Zhang & Khattab, MIT CSAIL (2026), Sparks of Weight-Space Programming (blog report)"
-   ],
-   "status": "early blog report read directly; not peer reviewed; failures and limits retained; interpretive reading included",
-   "title": "Weight-space programming: weights read and edited like a program",
-   "topics": [
-    "weight-space programming",
-    "interpretability",
-    "model editing",
-    "neural network weights",
-    "assembly repair"
-   ]
-  },
-  {
-   "date": "2026-12-01",
-   "file": "docs/swarm-coordination-s3-signal.md",
-   "sources": [
-    "Jha et al. (2026), arXiv:2611.08615"
-   ],
-   "status": "preprint read directly; two tasks, small models, one training run per condition; interpretive reading included",
-   "title": "s3 swarms: organization emerges from a shared goal",
-   "topics": [
-    "multi-agent RL",
-    "swarm coordination",
-    "emergent organization",
-    "shared reward",
-    "communication",
-    "collective assembly"
-   ]
-  },
-  {
-   "date": "2026-12-02",
-   "file": "docs/cellgemma-cell-sentence-signal.md",
-   "sources": [
-    "Azizi & Barral, Google DeepMind (2026), blog.google"
-   ],
-   "status": "company launch post read directly; preprint not peer-reviewed; lab proof of concept in cell lines; interpretive reading included",
-   "title": "CellGemma: a cell read as a sentence, response read as a departure",
-   "topics": [
-    "virtual cell",
-    "perturbation prediction",
-    "cell sentence",
-    "residual prediction",
-    "gene tokens",
-    "biological assembly"
-   ]
-  },
-  {
-   "date": "2026-12-02",
-   "file": "docs/living-3d-neural-network-signal.md",
-   "sources": [
-    "Mritunjay, Sturm & Fu (2026), Nature Electronics, DOI 10.1038/s41928-026-01608-1"
-   ],
-   "status": "peer-reviewed paper as reported by Princeton, read directly; simple pattern distinction; energy framing is motivation; interpretive reading included",
-   "title": "A living network, instrumented from inside",
-   "topics": [
-    "biological neural network",
-    "wetware computing",
-    "3D-MIND",
-    "living neurons",
-    "pattern recognition",
-    "embodied assembly"
-   ]
-  },
-  {
-   "date": "2026-12-02",
-   "file": "docs/mirix-provenance-memory-signal.md",
-   "sources": [
-    "Huang et al. (2026), arXiv:2611.12068"
-   ],
-   "status": "preprint read directly; author-reported benchmarks; interpretive reading included",
-   "title": "MIRIX-2.0: memory that keeps its records whole",
-   "topics": [
-    "agent memory",
-    "provenance hypergraph",
-    "multi-agent memory",
-    "record integrity",
-    "consolidation",
-    "information assembly"
-   ]
-  },
-  {
-   "date": "2026-11-30",
-   "file": "docs/principal-odor-map-signal.md",
-   "sources": [
-    "Lee et al., Science 2023, DOI 10.1126/science.ade4401"
-   ],
-   "status": "established peer-reviewed findings summarized from primary paper; interpretive Cloud-9 reading included",
-   "title": "The principal odor map: molecular joins read as perceptual distance",
-   "topics": [
-    "olfaction",
-    "graph neural networks",
-    "perceptual distance",
-    "molecular structure"
-   ]
-  },
-  {
-   "date": "2026-12-03",
-   "file": "docs/consciousness-theories-distinguishability-signal.md",
-   "sources": [
-    "Seth & Bayne, Nature Reviews Neuroscience 2022, DOI 10.1038/s41583-022-00587-4"
-   ],
-   "status": "peer-reviewed review summarized from primary text; no new empirical data; interpretive Cloud-9 reading included",
-   "title": "Theories of consciousness: four families, distinguishability unproven",
-   "topics": [
-    "consciousness theories",
-    "integrated information",
-    "theory testing",
-    "measurement problem"
-   ]
-  },
-  {
-   "date": "2026-12-03",
-   "file": "docs/evo-bacteriophage-genome-design-signal.md",
-   "sources": [
-    "King et al., Science, DOI 10.1126/science.aec2657"
-   ],
-   "status": "peer-reviewed paper summarized from primary text; interpretive Cloud-9 reading included; biosecurity caution retained",
-   "title": "Generative genome design: sixteen viable phages from a language model",
-   "topics": [
-    "genome language models",
-    "bacteriophage design",
-    "generative assembly",
-    "biosecurity"
-   ]
-  },
-  {
-   "date": "2026-12-03",
-   "file": "docs/radio-head-attention-synchronization-signal.md",
-   "sources": [
-    "Arola-Fern\u00e1ndez et al., arXiv:2611.13146"
-   ],
-   "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
-   "title": "Attention as synchronization: the radio head",
-   "topics": [
-    "attention mechanism",
-    "Kuramoto synchronization",
-    "order parameter",
-    "language models"
-   ]
-  },
-  {
-   "date": "2026-12-03",
-   "file": "docs/matter1-crystal-generation-signal.md",
-   "sources": [
-    "Betala et al., npj Computational Materials 2026, DOI 10.1038/s41524-026-02342-0",
-    "Matterstack matter-1 announcement, 2026-12-02"
-   ],
-   "status": "peer-reviewed benchmark summarized from primary abstract; model figures company-reported, not independently verified; interpretive Cloud-9 reading included",
-   "title": "Generative crystal design: a benchmark, and a company claim against it",
-   "topics": [
-    "crystal generation",
-    "materials discovery",
-    "generative assembly",
-    "benchmarks"
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "file": "docs/moriarty-assembly-time-signal.md",
-   "sources": [
-    "Moriarty, arXiv:2611.31339",
-    "Cronin and Walker, arXiv:2601.00515"
-   ],
-   "status": "Comment on preprint assessed from primary text; critique scope retained; interpretive Cloud-9 reading included",
-   "title": "Moriarty's time objection: it hits the step-to-clock bridge, not descriptive assembly work",
-   "topics": [
-    "assembly theory",
-    "dimensional analysis",
-    "causation",
-    "clock time"
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "file": "docs/polycube-assembly-complexity-signal.md",
-   "sources": [
-    "Agrawal, Bohlin and Louis, arXiv:2611.05301"
-   ],
-   "status": "preprint summarized from primary abstract; unrefereed; model limits retained; interpretive Cloud-9 reading included",
-   "title": "Polycube assembly complexity: symmetry lowers information cost, but does not settle it",
-   "topics": [
-    "polycubes",
-    "self-assembly",
-    "assembly complexity",
-    "symmetry"
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "file": "docs/wormhole-no-go-signal.md",
-   "sources": [
-    "Batic, Dutykh and Sukaiti, The European Physical Journal Plus, 2026-11-09"
-   ],
-   "status": "published paper summarized; narrow scope retained; interpretive Cloud-9 reading included",
-   "title": "A narrow wormhole no-go result in one gravity model",
-   "topics": [
-    "wormholes",
-    "Morris-Thorne",
-    "f(R,T) gravity",
-    "no-go result"
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "file": "docs/reprogramming-protein-design-signal.md",
-   "sources": [
-    "OpenAI and Retro Bio, Accelerating life sciences research (2025)"
-   ],
-   "status": "company research report summarized from primary report read directly; not peer-reviewed; in vitro results company-reported; interpretive Cloud-9 reading included",
-   "title": "Designed reprogramming factors: stronger markers in lab cells",
-   "topics": [
-    "protein design",
-    "cell reprogramming",
-    "Yamanaka factors",
-    "generative assembly"
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "file": "docs/spatial-patterning-assembly-signal.md",
-   "sources": [
-    "Champagne-Ruel, Kempes & Mathis, PNAS Nexus 5(10):pgag304 (2026)"
-   ],
-   "status": "peer-reviewed in silico model result read directly; idealized integer chemistry; upward shift stated without arbitrary complexity; interpretive Cloud-9 reading included",
-   "title": "Spatial patterning: ordered lattices shift abiotic assembly indices upward",
-   "topics": [
-    "assembly index",
-    "spatial patterning",
-    "abiotic chemistry",
-    "life detection"
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "file": "docs/ttis-reward-learning-signal.md",
-   "sources": [
-    "Wang et al., Science Translational Medicine 18(876):eadz9823 (2026)"
-   ],
-   "status": "peer-reviewed randomized-trial result summarized from abstract read directly; subclinical cohort, 7-day follow-up; treatment reading held at proof of concept; interpretive Cloud-9 reading included",
-   "title": "Temporal interference: a 10 Hz envelope reaches the reward circuit",
-   "topics": [
-    "temporal interference stimulation",
-    "reward learning",
-    "frontostriatal circuit",
-    "brain stimulation"
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "file": "docs/memory-prosthesis-signal.md",
-   "sources": [
-    "Hampson et al., Journal of Neural Engineering 15(3):036014 (2018)"
-   ],
-   "status": "peer-reviewed proof-of-concept result read directly; eight stimulated epilepsy patients with clinically implanted electrodes; treatment reading held at proof of concept; interpretive Cloud-9 reading included",
-   "title": "Memory prosthesis: playing back the brain's own code aids recall",
-   "topics": [
-    "hippocampal memory prosthesis",
-    "memory encoding",
-    "neural codes",
-    "brain stimulation"
-   ]
-  }
- ],
- "updated": "2026-12-04"
+  "collection": "cloud9-research-notes",
+  "description": "Dated research notes filing outside findings into the Cloud-9 frame. Each note separates established findings from the interpretive Cloud-9 reading. Notes live under docs/ in cloud9-assembly-index.",
+  "notes": [
+    {
+      "date": "2026-10-10",
+      "file": "docs/op313-blazar-ebl-signal.md",
+      "sources": [
+        "Astronomy & Astrophysics (via press summaries)",
+        "University of Geneva materials"
+      ],
+      "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
+      "title": "OP 313: a blazar's jet, read as layered information",
+      "topics": [
+        "blazar",
+        "gamma-ray astronomy",
+        "extragalactic background light",
+        "information channels"
+      ]
+    },
+    {
+      "date": "2026-10-10",
+      "file": "docs/frb20240304B-magnetar-signal.md",
+      "sources": [
+        "Science (via Mashable press summary)"
+      ],
+      "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
+      "title": "FRB 20240304B: a starquake's flash, read as a cosmic flashlight",
+      "topics": [
+        "fast radio burst",
+        "magnetar",
+        "cosmic noon",
+        "dwarf galaxy",
+        "intergalactic medium",
+        "information channels"
+      ]
+    },
+    {
+      "date": "2026-10-11",
+      "file": "docs/senescent-cells-raman-barcode.md",
+      "sources": [
+        "Nature Aging (via Earth.com, phys.org, MIT press summaries)"
+      ],
+      "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
+      "title": "Senescent cells: a light-read barcode for the 'zombie cells'",
+      "topics": [
+        "cellular senescence",
+        "Raman microscopy",
+        "non-destructive measurement",
+        "aging biology"
+      ]
+    },
+    {
+      "date": "2026-10-11",
+      "file": "docs/quantum-birthmarks-signal.md",
+      "sources": [
+        "Physical Review X (via Phys.org press summaries)"
+      ],
+      "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
+      "title": "Quantum birthmarks: a system that cannot forget where it started",
+      "topics": [
+        "quantum chaos",
+        "ergodicity breaking",
+        "quantum scarring",
+        "information persistence"
+      ]
+    },
+    {
+      "date": "2026-10-11",
+      "file": "docs/pbh-five-dimensional-signal.md",
+      "sources": [
+        "Physical Review D (abstract read directly; via Phys.org press summary)"
+      ],
+      "status": "established summarized from paper abstract and press; interpretive reading included; verify against full paper before citing",
+      "title": "Primordial black holes: ancient remnants that may be five-dimensional",
+      "topics": [
+        "primordial black holes",
+        "dark dimension",
+        "extra dimensions",
+        "KM3NeT neutrino",
+        "information persistence"
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "file": "docs/two-families-exoplanets-signal.md",
+      "sources": [
+        "Nature Astronomy (Turrini et al., DOI 10.1038/s41550-026-02990-8; via article text and INAF/Phys.org summary)"
+      ],
+      "status": "established summarized from article text and press; interpretive reading included; NSM bimodality independently reproduced 2026-10-13 from NASA Exoplanet Archive (1,063 systems, see note addendum); verify against paper methods before citing beyond reported results",
+      "title": "Two families of multi-planet systems: born of their stars, read as dynamical temperature",
+      "topics": [
+        "exoplanets",
+        "planetary architectures",
+        "host stars",
+        "dynamical excitation",
+        "emergence",
+        "bimodality"
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "file": "docs/wormhole-teleportation-magic-signal.md",
+      "sources": [
+        "arXiv preprint (Joshi & Mishra, IIT BHU; abstract read directly; via ScienceAlert/Michelle Starr summary)"
+      ],
+      "status": "established summarized from preprint abstract and press; interpretive reading included; not peer-reviewed; verify against full preprint before citing",
+      "title": "Wormhole-inspired teleportation: magic is necessary but not sufficient",
+      "topics": [
+        "quantum teleportation",
+        "quantum magic",
+        "scrambling",
+        "wormholes",
+        "SYK model",
+        "information persistence"
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "file": "docs/torsion-dark-energy-signal.md",
+      "sources": [
+        "Physical Review D (Akarsu et al., ITU; via Knowridge and Phys.org press summaries)"
+      ],
+      "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
+      "title": "Torsion gravity: dark energy that changed its sign",
+      "topics": [
+        "dark energy",
+        "modified gravity",
+        "torsion",
+        "teleparallel gravity",
+        "DESI",
+        "Hubble tension"
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "file": "docs/coffee-blood-sugar-signal.md",
+      "sources": [
+        "Nutrition, Metabolism and Cardiovascular Diseases (Quarti-Trevano et al., DOI 10.1016/j.numecd.2026.104987; via News-Medical summary)"
+      ],
+      "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
+      "title": "Coffee and blood sugar: a decade of habit, no clear diabetes signal",
+      "topics": [
+        "coffee",
+        "blood sugar",
+        "type 2 diabetes",
+        "cohort study",
+        "null result"
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "file": "docs/omega3-aspirin-gum-disease-signal.md",
+      "sources": [
+        "Journal of Periodontology (Castro dos Santos et al., via HealthDay/Drugs.com summary)"
+      ],
+      "status": "established summarized from press; interpretive reading included; verify against primary paper before citing",
+      "title": "Severe gum disease: resolving inflammation matches killing bacteria",
+      "topics": [
+        "periodontitis",
+        "omega-3",
+        "aspirin",
+        "inflammation resolution",
+        "clinical trial"
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "file": "docs/neurons-steering-humanoids.md",
+      "sources": [
+        "The Scientist (November 13, 2026)",
+        "bioRxiv 2026.09.09.750426 (preprint, not peer-reviewed)"
+      ],
+      "status": "established summarized from press and preprint; interpretive reading included; verify against primary paper before citing",
+      "title": "Living neurons steering humanoid robots: Iris and Brainobot",
+      "topics": [
+        "living neurons",
+        "humanoid robots",
+        "organoids",
+        "brain-computer interface",
+        "assembly",
+        "moral consideration"
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "file": "docs/othello-world-model-interpretability.md",
+      "sources": [
+        "arXiv:2210.13382 (Li et al., ICLR 2023)",
+        "Anthropic (superposition; Scaling Monosemanticity, 2024; On the Biology of a Large Language Model, 2025)",
+        "OpenAI (Scaling and Evaluating Sparse Autoencoders, 2024)"
+      ],
+      "status": "synthesis of published work 2022-2025; interpretive reading included; verify against primary papers before citing",
+      "title": "World models inside sequence models: Othello-GPT and the interpretability toolkit",
+      "topics": [
+        "world models",
+        "interpretability",
+        "sparse autoencoders",
+        "superposition",
+        "planning",
+        "measurement"
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "file": "docs/euclid-dr1-foundation-signal.md",
+      "sources": [
+        "ESA Euclid DR1-Foundation release (12 November 2026)"
+      ],
+      "status": "established summarized from ESA release; interpretive reading included; verify against release and catalogues before citing",
+      "title": "Euclid DR1-Foundation: the cosmic web becomes an assembly map",
+      "topics": [
+        "Euclid",
+        "galaxy survey",
+        "cosmic web",
+        "gravitational lensing",
+        "large-scale structure",
+        "assembly proxies"
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "file": "docs/qcd-instanton-vacuum-topology-signal.md",
+      "sources": [
+        "ATLAS Collaboration, arXiv:2611.22092 (2026)",
+        "University of Bonn, ATLAS finds hints of the hidden structure of the vacuum (2026)"
+      ],
+      "status": "candidate hint; established summarized from ATLAS preprint; interpretive reading included; not a confirmed discovery; verify against preprint and later peer-reviewed version before citing",
+      "title": "QCD instanton vacuum topology: a 3.5-sigma hint, not a discovery",
+      "topics": [
+        "QCD instantons",
+        "vacuum topology",
+        "ATLAS",
+        "event isotropy",
+        "sphericity-D",
+        "matter-antimatter asymmetry",
+        "assembly motifs"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "file": "docs/riemann-zero-gue-signal.md",
+      "sources": [
+        "Montgomery (1973), The pair correlation of zeros of the zeta function",
+        "Odlyzko (1987), On the distribution of spacings between zeros of the zeta function"
+      ],
+      "status": "documented correspondence summarized from primary literature; pair-correlation statement remains conjectural and numerically supported; interpretive reading included; reel AI-proof claim excluded as unverified",
+      "title": "Riemann zeros and GUE: prime order read through spectral spacing",
+      "topics": [
+        "Riemann zeta zeros",
+        "Montgomery pair correlation",
+        "Gaussian Unitary Ensemble",
+        "random matrix theory",
+        "quantum chaos",
+        "spectral statistics",
+        "assembly constraints"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "file": "docs/null-cone-quantum-gravity-signal.md",
+      "sources": [
+        "Chandrasekaran, arXiv:2611.34924 (2026)",
+        "Secondary coverage of Oppenheim critique (2026)"
+      ],
+      "status": "contested preprint summarized from arXiv abstract and acknowledgements; not peer-reviewed; interpretive reading included; critique points reported from secondary coverage; verify against full text and critique before citing",
+      "title": "Null-cone quantum gravity: spacetime assembled from light-cone boundaries",
+      "topics": [
+        "quantum gravity",
+        "null cone",
+        "causal diamonds",
+        "Bekenstein-Hawking entropy",
+        "AI-assisted proof",
+        "provenance"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "file": "docs/fly-connectome-assembly-signal.md",
+      "sources": [
+        "FlyWire Consortium, Nature (2024), via NIH reporting",
+        "Schlegel et al., Nature (2024)"
+      ],
+      "status": "established summarized from FlyWire Nature papers via NIH reporting; interpretive reading included; BANC figures reported only; verify against papers before citing",
+      "title": "The fly connectome: a whole brain, assembled neuron by neuron",
+      "topics": [
+        "connectome",
+        "FlyWire",
+        "Drosophila brain",
+        "synapses",
+        "cell types",
+        "assembly ground truth"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "file": "docs/j0008-0128-invisible-companion-signal.md",
+      "sources": [
+        "Zhao et al., Science Advances (2026), DOI 10.1126/sciadv.aeg3307"
+      ],
+      "status": "checked against the Science Advances paper; companion nature left unresolved as in the paper; interpretive reading included",
+      "title": "J0008+0128: an invisible companion in a wide binary",
+      "topics": [
+        "J0008+0128",
+        "binary stars",
+        "compact objects",
+        "mass gap",
+        "orbital dynamics",
+        "inference from motion"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "file": "docs/human-cortex-h01-signal.md",
+      "sources": [
+        "Shapson-Coe et al., Science (2024), DOI 10.1126/science.adk4858"
+      ],
+      "status": "established summarized from Science paper read directly; interpretive reading included; epilepsy-surgery sample caveat and data-size clarification retained",
+      "title": "One cubic millimetre of human cortex: a parts-and-joins inventory at nanoscale",
+      "topics": [
+        "H01",
+        "human cortex",
+        "connectomics",
+        "synapses",
+        "electron microscopy",
+        "assembly ground truth"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "file": "docs/platos-key-representation-signal.md",
+      "sources": [
+        "Hazy Research, Stanford (2026), Plato's Key"
+      ],
+      "status": "reported from lab post read directly; not peer-reviewed; scope limited to factual recall in base LLMs; interpretive reading included",
+      "title": "Plato's Key: factual representations that transfer between LLMs",
+      "topics": [
+        "Platonic Representation Hypothesis",
+        "LLM representations",
+        "orthogonal Procrustes",
+        "factual recall",
+        "dark memories",
+        "latent communication"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "file": "docs/amplituhedron-positive-geometry-signal.md",
+      "sources": [
+        "Arkani-Hamed & Trnka, JHEP (2014)",
+        "Hoffman, Timing & Time Perception (2023)"
+      ],
+      "status": "established within planar N=4 SYM scope; interpretive reading included; Hoffman extension marked as his own view",
+      "title": "The amplituhedron: scattering assembled from geometry, not spacetime",
+      "topics": [
+        "amplituhedron",
+        "positive geometry",
+        "scattering amplitudes",
+        "locality",
+        "unitarity",
+        "emergence"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "file": "docs/worldparticle-unified-simulation-signal.md",
+      "sources": [
+        "Wang et al., arXiv:2605.15305 (2026)",
+        "WorldParticle project page (2026)"
+      ],
+      "status": "reported from arXiv preprint and project page read directly; not peer-reviewed; one parameter set per dynamics category and 50,000-particle memory cap retained; interpretive reading and proposed experiments included",
+      "title": "WorldParticle: one particle architecture, six dynamics",
+      "topics": [
+        "WorldParticle",
+        "particle simulation",
+        "transformer",
+        "Lagrangian dynamics",
+        "assembly proxies",
+        "cross-domain transfer"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "file": "docs/little-red-dot-outflow-signal.md",
+      "sources": [
+        "Korber et al., Astronomy & Astrophysics (2026), DOI 10.1051/0004-6361/202660316",
+        "Singha et al., arXiv:2611.34743 (2026)"
+      ],
+      "status": "published measurements read directly; outflow interpretation contested by reanalysis; interpretive reading included",
+      "title": "GLIMPSED-329380: a fast wind claim in a little red dot, and the check against it",
+      "topics": [
+        "little red dots",
+        "JWST",
+        "AGN outflow",
+        "black hole feedback",
+        "early galaxies",
+        "contested measurement"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "file": "docs/neuron-basis-interpretability-signal.md",
+      "sources": [
+        "Goodfire (2026), Neurons as an Interpretable Basis"
+      ],
+      "status": "company-reported research article read directly; single-model scope; interpretive reading included",
+      "title": "Neurons as an interpretable basis: strong firings carry the causal load",
+      "topics": [
+        "interpretability",
+        "neurons",
+        "mixture of experts",
+        "functional sparsity",
+        "causal modes",
+        "assembly units"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "file": "docs/weight-space-programming-signal.md",
+      "sources": [
+        "Takehi, Teoh, Zhang & Khattab, MIT CSAIL (2026), Sparks of Weight-Space Programming (blog report)"
+      ],
+      "status": "early blog report read directly; not peer reviewed; failures and limits retained; interpretive reading included",
+      "title": "Weight-space programming: weights read and edited like a program",
+      "topics": [
+        "weight-space programming",
+        "interpretability",
+        "model editing",
+        "neural network weights",
+        "assembly repair"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "file": "docs/swarm-coordination-s3-signal.md",
+      "sources": [
+        "Jha et al. (2026), arXiv:2611.08615"
+      ],
+      "status": "preprint read directly; two tasks, small models, one training run per condition; interpretive reading included",
+      "title": "s3 swarms: organization emerges from a shared goal",
+      "topics": [
+        "multi-agent RL",
+        "swarm coordination",
+        "emergent organization",
+        "shared reward",
+        "communication",
+        "collective assembly"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "file": "docs/cellgemma-cell-sentence-signal.md",
+      "sources": [
+        "Azizi & Barral, Google DeepMind (2026), blog.google"
+      ],
+      "status": "company launch post read directly; preprint not peer-reviewed; lab proof of concept in cell lines; interpretive reading included",
+      "title": "CellGemma: a cell read as a sentence, response read as a departure",
+      "topics": [
+        "virtual cell",
+        "perturbation prediction",
+        "cell sentence",
+        "residual prediction",
+        "gene tokens",
+        "biological assembly"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "file": "docs/living-3d-neural-network-signal.md",
+      "sources": [
+        "Mritunjay, Sturm & Fu (2026), Nature Electronics, DOI 10.1038/s41928-026-01608-1"
+      ],
+      "status": "peer-reviewed paper as reported by Princeton, read directly; simple pattern distinction; energy framing is motivation; interpretive reading included",
+      "title": "A living network, instrumented from inside",
+      "topics": [
+        "biological neural network",
+        "wetware computing",
+        "3D-MIND",
+        "living neurons",
+        "pattern recognition",
+        "embodied assembly"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "file": "docs/mirix-provenance-memory-signal.md",
+      "sources": [
+        "Huang et al. (2026), arXiv:2611.12068"
+      ],
+      "status": "preprint read directly; author-reported benchmarks; interpretive reading included",
+      "title": "MIRIX-2.0: memory that keeps its records whole",
+      "topics": [
+        "agent memory",
+        "provenance hypergraph",
+        "multi-agent memory",
+        "record integrity",
+        "consolidation",
+        "information assembly"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "file": "docs/principal-odor-map-signal.md",
+      "sources": [
+        "Lee et al., Science 2023, DOI 10.1126/science.ade4401"
+      ],
+      "status": "established peer-reviewed findings summarized from primary paper; interpretive Cloud-9 reading included",
+      "title": "The principal odor map: molecular joins read as perceptual distance",
+      "topics": [
+        "olfaction",
+        "graph neural networks",
+        "perceptual distance",
+        "molecular structure"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "file": "docs/consciousness-theories-distinguishability-signal.md",
+      "sources": [
+        "Seth & Bayne, Nature Reviews Neuroscience 2022, DOI 10.1038/s41583-022-00587-4"
+      ],
+      "status": "peer-reviewed review summarized from primary text; no new empirical data; interpretive Cloud-9 reading included",
+      "title": "Theories of consciousness: four families, distinguishability unproven",
+      "topics": [
+        "consciousness theories",
+        "integrated information",
+        "theory testing",
+        "measurement problem"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "file": "docs/evo-bacteriophage-genome-design-signal.md",
+      "sources": [
+        "King et al., Science, DOI 10.1126/science.aec2657"
+      ],
+      "status": "peer-reviewed paper summarized from primary text; interpretive Cloud-9 reading included; biosecurity caution retained",
+      "title": "Generative genome design: sixteen viable phages from a language model",
+      "topics": [
+        "genome language models",
+        "bacteriophage design",
+        "generative assembly",
+        "biosecurity"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "file": "docs/radio-head-attention-synchronization-signal.md",
+      "sources": [
+        "Arola-Fernández et al., arXiv:2611.13146"
+      ],
+      "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
+      "title": "Attention as synchronization: the radio head",
+      "topics": [
+        "attention mechanism",
+        "Kuramoto synchronization",
+        "order parameter",
+        "language models"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "file": "docs/matter1-crystal-generation-signal.md",
+      "sources": [
+        "Betala et al., npj Computational Materials 2026, DOI 10.1038/s41524-026-02342-0",
+        "Matterstack matter-1 announcement, 2026-12-02"
+      ],
+      "status": "peer-reviewed benchmark summarized from primary abstract; model figures company-reported, not independently verified; interpretive Cloud-9 reading included",
+      "title": "Generative crystal design: a benchmark, and a company claim against it",
+      "topics": [
+        "crystal generation",
+        "materials discovery",
+        "generative assembly",
+        "benchmarks"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/moriarty-assembly-time-signal.md",
+      "sources": [
+        "Moriarty, arXiv:2611.31339",
+        "Cronin and Walker, arXiv:2601.00515"
+      ],
+      "status": "Comment on preprint assessed from primary text; critique scope retained; interpretive Cloud-9 reading included",
+      "title": "Moriarty's time objection: it hits the step-to-clock bridge, not descriptive assembly work",
+      "topics": [
+        "assembly theory",
+        "dimensional analysis",
+        "causation",
+        "clock time"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/polycube-assembly-complexity-signal.md",
+      "sources": [
+        "Agrawal, Bohlin and Louis, arXiv:2611.05301"
+      ],
+      "status": "preprint summarized from primary abstract; unrefereed; model limits retained; interpretive Cloud-9 reading included",
+      "title": "Polycube assembly complexity: symmetry lowers information cost, but does not settle it",
+      "topics": [
+        "polycubes",
+        "self-assembly",
+        "assembly complexity",
+        "symmetry"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/wormhole-no-go-signal.md",
+      "sources": [
+        "Batic, Dutykh and Sukaiti, The European Physical Journal Plus, 2026-11-09"
+      ],
+      "status": "published paper summarized; narrow scope retained; interpretive Cloud-9 reading included",
+      "title": "A narrow wormhole no-go result in one gravity model",
+      "topics": [
+        "wormholes",
+        "Morris-Thorne",
+        "f(R,T) gravity",
+        "no-go result"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/reprogramming-protein-design-signal.md",
+      "sources": [
+        "OpenAI and Retro Bio, Accelerating life sciences research (2025)"
+      ],
+      "status": "company research report summarized from primary report read directly; not peer-reviewed; in vitro results company-reported; interpretive Cloud-9 reading included",
+      "title": "Designed reprogramming factors: stronger markers in lab cells",
+      "topics": [
+        "protein design",
+        "cell reprogramming",
+        "Yamanaka factors",
+        "generative assembly"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/spatial-patterning-assembly-signal.md",
+      "sources": [
+        "Champagne-Ruel, Kempes & Mathis, PNAS Nexus 5(10):pgag304 (2026)"
+      ],
+      "status": "peer-reviewed in silico model result read directly; idealized integer chemistry; upward shift stated without arbitrary complexity; interpretive Cloud-9 reading included",
+      "title": "Spatial patterning: ordered lattices shift abiotic assembly indices upward",
+      "topics": [
+        "assembly index",
+        "spatial patterning",
+        "abiotic chemistry",
+        "life detection"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/ttis-reward-learning-signal.md",
+      "sources": [
+        "Wang et al., Science Translational Medicine 18(876):eadz9823 (2026)"
+      ],
+      "status": "peer-reviewed randomized-trial result summarized from abstract read directly; subclinical cohort, 7-day follow-up; treatment reading held at proof of concept; interpretive Cloud-9 reading included",
+      "title": "Temporal interference: a 10 Hz envelope reaches the reward circuit",
+      "topics": [
+        "temporal interference stimulation",
+        "reward learning",
+        "frontostriatal circuit",
+        "brain stimulation"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/memory-prosthesis-signal.md",
+      "sources": [
+        "Hampson et al., Journal of Neural Engineering 15(3):036014 (2018)"
+      ],
+      "status": "peer-reviewed proof-of-concept result read directly; eight stimulated epilepsy patients with clinically implanted electrodes; treatment reading held at proof of concept; interpretive Cloud-9 reading included",
+      "title": "Memory prosthesis: playing back the brain's own code aids recall",
+      "topics": [
+        "hippocampal memory prosthesis",
+        "memory encoding",
+        "neural codes",
+        "brain stimulation"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "file": "docs/rat-driving-enrichment-signal.md",
+      "sources": [
+        "Crawford et al., Behavioural Brain Research 378:112309 (2020)"
+      ],
+      "status": "peer-reviewed behavioural result summarized from PubMed abstract read directly; male rats in laboratory rodent-operated-vehicle task; no assembly index measured; interpretive Cloud-9 reading included",
+      "title": "Enriched environments: rats assemble a driving skill",
+      "topics": [
+        "enriched environment",
+        "animal learning",
+        "complex skill assembly",
+        "emotional resilience"
+      ]
+    }
+  ],
+  "updated": "2026-12-04"
 }
