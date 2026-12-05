@@ -6,8 +6,7 @@
   "required": [
     "phase",
     "manifest_status",
-    "rows",
-    "paired_bootstrap"
+    "rows"
   ],
   "properties": {
     "phase": {
