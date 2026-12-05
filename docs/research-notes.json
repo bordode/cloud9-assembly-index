@@ -547,7 +547,7 @@
       "date": "2026-12-03",
       "file": "docs/radio-head-attention-synchronization-signal.md",
       "sources": [
-        "Arola-Fernández et al., arXiv:2611.13146"
+        "Arola-Fern\u00e1ndez et al., arXiv:2611.13146"
       ],
       "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
       "title": "Attention as synchronization: the radio head",
@@ -694,7 +694,22 @@
         "complex skill assembly",
         "emotional resilience"
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "file": "docs/early-childhood-meg-network-specialisation-signal.md",
+      "sources": [
+        "Rhodes et al., Communications Biology (2026)"
+      ],
+      "status": "peer-reviewed developmental result summarized from abstract read directly; 111 children aged 1-5 across 163 datasets; no assembly index measured and no autism clinical test established; interpretive Cloud-9 reading included",
+      "title": "Early brain networks: broad coupling gives way to specialisation",
+      "topics": [
+        "early childhood development",
+        "magnetoencephalography",
+        "neural oscillations",
+        "network specialisation"
+      ]
     }
   ],
-  "updated": "2026-12-04"
+  "updated": "2026-12-05"
 }
