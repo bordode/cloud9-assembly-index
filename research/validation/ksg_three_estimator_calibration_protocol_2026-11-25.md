@@ -261,3 +261,25 @@ The output JSON Schema now specifies the required fields and types for each pair
 The paired-audit implementation passed push run #120 and pull-request run #121 on commit `f6672e716267c1db5756824cd9fdf2c31df6ceb7`. After the structured paired-bootstrap schema, schema test, manifest hash and this protocol record were committed, push run #132 (ID `47583628588`) and pull-request runs #133 (ID `47583632985`) and #134 (ID `47583652675`) all passed on commit `fd93650130986446b3518cea4ee47c48fb787c3b`. Each completed pinned-environment installation, compilation, estimator implementation tests and calibration runner tests.
 
 **Remaining freeze qualifications:** the candidate remains `candidate_not_frozen`; `confirmatory_runs_allowed` remains false. No independent review is recorded on PR #46 as of this update. The Python package versions are pinned, but wheel/artifact hashes are not; the workflow uses the `ubuntu-24.04` hosted-runner label rather than a digest-pinned hermetic image. Independent reviewers must decide whether those additional controls are required. No confirmatory execution, preregistration, freeze or scientific claim is authorized by these implementation and schema checks.
+
+## 20. Workflow action pinning and verification — 2026-12-07
+
+The KSG calibration workflow now references the GitHub Actions by full commit SHA rather than movable major-version tags:
+
+- `actions/checkout`: `11d5960a326750d5838078e36cf38b85af677262` (v4 tag target retrieved from the upstream repository when pinned).
+- `actions/setup-python`: `a26af69be951a213d495a4c3e4e4022e16d87065` (v5 tag target retrieved from the upstream repository when pinned).
+
+The workflow change was committed as `47b56801b40a7e5e6179fe88bc38389aaa1ed65d`. Both workflow events passed on this exact commit:
+- Push run #139, ID `47950809926`.
+- Pull-request run #140, ID `47950821148`.
+
+Each run completed environment setup, dependency installation, compilation, all three-estimator implementation tests, and calibration runner tests successfully.
+
+Scope and limits:
+- Pinning these two actions prevents their references from silently following later changes to the v4/v5 tags; it does not make the GitHub-hosted runner hermetic.
+- The workflow still uses the mutable `ubuntu-24.04` hosted-runner label.
+- The scientific and JSON Schema dependency versions remain exact-pinned, but wheel hashes are not yet recorded and `pip --require-hashes` is not enabled.
+- No container image digest is specified.
+- No independent review has been received.
+
+The candidate remains `candidate_not_frozen`; confirmatory runs remain blocked. This infrastructure hardening does not change estimator definitions, statistical design, pilot results, or scientific interpretation.
