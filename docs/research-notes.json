@@ -709,7 +709,23 @@
         "neural oscillations",
         "network specialisation"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "file": "docs/temporal-reflection-light-signal.md",
+      "sources": [
+        "Segal et al., Science (2026)"
+      ],
+      "status": "peer-reviewed experimental result summarized from paper metadata verified against Crossref and author reporting; first optical temporal reflection; time itself did not reverse, only the motion of the light wave; reflected power about one ten-millionth; interpretive Cloud-9 reading included",
+      "title": "Time reflection at optical frequencies: light retraces its path",
+      "topics": [
+        "temporal reflection",
+        "optics",
+        "time boundary",
+        "photonic time crystals",
+        "time asymmetry"
+      ]
     }
   ],
-  "updated": "2026-12-05"
+  "updated": "2026-12-08"
 }
