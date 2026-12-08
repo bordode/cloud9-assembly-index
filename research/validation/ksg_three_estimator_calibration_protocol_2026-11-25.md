@@ -283,3 +283,24 @@ Scope and limits:
 - No independent review has been received.
 
 The candidate remains `candidate_not_frozen`; confirmatory runs remain blocked. This infrastructure hardening does not change estimator definitions, statistical design, pilot results, or scientific interpretation.
+
+## 21. Workflow token minimization — 2026-12-07
+
+The KSG calibration workflow has been further restricted to the minimum repository permission needed for its current tasks:
+
+- Workflow-level permissions explicitly set to `contents: read`.
+- The pinned `actions/checkout` step sets `persist-credentials: false`, so the checkout token is not retained in local Git configuration after checkout.
+- No workflow step currently writes repository contents, publishes packages, deploys, or creates releases; write permissions are unnecessary for this test workflow.
+
+The change was committed as `35f24d84e3057aac5f633d9ddafa1cdcb5d931d5`. Both events passed on that exact commit:
+- Push run #144, ID `47952951263`.
+- Pull-request run #145, ID `47952960249`.
+
+Both completed checkout, Python setup, dependency installation, compilation, estimator implementation tests and calibration runner tests successfully.
+
+Scope and limits:
+- This reduces the workflow token's repository permissions and avoids persisting checkout credentials; it does not pin the GitHub-hosted runner image.
+- Dependency versions remain exact-pinned, but package artifact hashes are not yet pinned. A hash lock must be generated from verified package artifacts for the declared CPython 3.12.12 / Ubuntu 24.04 x86_64 target; hashes must not be guessed or copied without artifact verification.
+- No independent review has been received.
+
+The candidate remains `candidate_not_frozen`; confirmatory runs remain blocked. These workflow security controls do not alter estimator definitions, statistical design, pilot results, or scientific interpretation.
