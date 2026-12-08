@@ -182,6 +182,24 @@ def _paired_availability_audit(records, first, second):
     }
 
 
+def _assert_pair_accounting(audit, expected_total):
+    """Fail closed if any planned replicate is absent or pair counts do not reconcile."""
+    n_unavailable = (
+        audit["n_first_only_failures"]
+        + audit["n_second_only_failures"]
+        + audit["n_both_failed"]
+    )
+    if audit["n_total_pairs"] != expected_total:
+        raise RuntimeError(
+            f"paired denominator mismatch: expected {expected_total}, "
+            f"observed {audit['n_total_pairs']}"
+        )
+    if audit["n_complete_pairs"] + audit["n_unpaired"] != expected_total:
+        raise RuntimeError("paired availability counts do not reconcile to planned denominator")
+    if n_unavailable != audit["n_unpaired"]:
+        raise RuntimeError("paired failure-pattern counts do not reconcile to unavailable pairs")
+
+
 def run_continuous(manifest, phase):
     design = manifest["continuous_design"]
     seeds = design["pilot_seeds"] if phase == "pilot" else design["confirmatory_seeds"]
@@ -231,15 +249,26 @@ def run_continuous(manifest, phase):
     if phase == "confirmatory":
         settings = manifest["paired_analysis"]
         keys = sorted({(key[0], key[1], key[2]) for key in paired_records})
+        expected_replicates = {(index, seed) for index, seed in enumerate(seeds)}
         for did, n, k in keys:
             dist = next(d for d in design["distributions"] if d["id"] == did)
             truth = _truth_bits(dist)
-            cell_records = [
-                values for key, values in paired_records.items()
+            cell_keys = [
+                key for key in paired_records
                 if key[:3] == (did, n, k)
             ]
+            observed_replicates = {(key[3], key[4]) for key in cell_keys}
+            if observed_replicates != expected_replicates:
+                missing = sorted(expected_replicates - observed_replicates)
+                unexpected = sorted(observed_replicates - expected_replicates)
+                raise RuntimeError(
+                    f"replicate coverage mismatch for distribution={did}, N={n}, k={k}; "
+                    f"missing={missing}, unexpected={unexpected}"
+                )
+            cell_records = [paired_records[key] for key in sorted(cell_keys)]
             for comparison_id, (first, second) in enumerate(PAIRS, start=1):
                 audit = _paired_availability_audit(cell_records, first, second)
+                _assert_pair_accounting(audit, len(seeds))
                 for estimand_id, metric in enumerate(("absolute_error", "squared_error"), start=1):
                     diffs = []
                     for values in cell_records:
