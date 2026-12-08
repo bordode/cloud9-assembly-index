@@ -248,7 +248,12 @@ def run_continuous(manifest, phase):
     bootstrap = []
     if phase == "confirmatory":
         settings = manifest["paired_analysis"]
-        keys = sorted({(key[0], key[1], key[2]) for key in paired_records})
+        keys = sorted(
+            (distribution["id"], n, k)
+            for distribution in design["distributions"]
+            for n in design["sample_sizes"]
+            for k in design["k_values"]
+        )
         expected_replicates = {(index, seed) for index, seed in enumerate(seeds)}
         for did, n, k in keys:
             dist = next(d for d in design["distributions"] if d["id"] == did)
