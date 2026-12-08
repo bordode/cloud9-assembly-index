@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bordode/cloud9-assembly-index/blob/research/ksg-three-estimator-calibration/research/validation/ksg_three_estimator_calibration_output.schema.json",
+  "title": "KSG three-estimator calibration output",
+  "type": "object",
+  "required": [
+    "phase",
+    "manifest_status",
+    "rows"
+  ],
+  "properties": {
+    "phase": {
+      "enum": [
+        "pilot",
+        "confirmatory",
+        "stress"
+      ]
+    },
+    "manifest_status": {
+      "type": "string"
+    },
+    "manifest_path": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "python": {
+          "type": "string"
+        },
+        "numpy": {
+          "type": "string"
+        },
+        "scipy": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "estimator",
+          "status",
+          "sample_size",
+          "k"
+        ],
+        "properties": {
+          "distribution_id": {
+            "type": "integer"
+          },
+          "distribution": {
+            "type": "string"
+          },
+          "sample_size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "k": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "replicate_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "estimator": {
+            "enum": [
+              "H",
+              "I",
+              "II"
+            ]
+          },
+          "truth_bits": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "failed"
+            ]
+          },
+          "raw_nats": {
+            "type": "number"
+          },
+          "raw_bits": {
+            "type": "number"
+          },
+          "nonnegative_diagnostic_bits": {
+            "type": "number"
+          },
+          "failure": {
+            "type": "string"
+          },
+          "rounding_step": {
+            "type": "number"
+          },
+          "x_tie_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "1 - number of unique quantized X values divided by N; duplicate observations beyond the first occurrence, not a pairwise-comparison rate."
+          },
+          "y_tie_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "1 - number of unique quantized Y values divided by N; duplicate observations beyond the first occurrence, not a pairwise-comparison rate."
+          },
+          "joint_duplicate_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "1 - number of unique quantized (X,Y) pairs divided by N; duplicate joint observations beyond the first occurrence."
+          },
+          "type_ii_ambiguous_boundary_rejection": {
+            "type": "boolean"
+          },
+          "zero_radius_rejection": {
+            "type": "boolean"
+          },
+          "clipping_change_in_bias_bits": {
+            "type": "number"
+          },
+          "clipping_change_in_rmse_bits": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "summaries": {
+      "type": "array"
+    },
+    "paired_bootstrap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "distribution_id",
+          "sample_size",
+          "k",
+          "first_estimator",
+          "second_estimator",
+          "estimand",
+          "n_paired",
+          "mean_difference",
+          "ci_low",
+          "ci_high",
+          "n_total_pairs",
+          "n_complete_pairs",
+          "n_unpaired",
+          "n_first_only_failures",
+          "n_second_only_failures",
+          "n_both_failed",
+          "failure_reasons"
+        ],
+        "properties": {
+          "distribution_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sample_size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "k": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "first_estimator": {
+            "enum": [
+              "H",
+              "I",
+              "II"
+            ]
+          },
+          "second_estimator": {
+            "enum": [
+              "H",
+              "I",
+              "II"
+            ]
+          },
+          "estimand": {
+            "enum": [
+              "absolute_error",
+              "squared_error"
+            ]
+          },
+          "n_paired": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mean_difference": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ci_low": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ci_high": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "n_total_pairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_complete_pairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_unpaired": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_first_only_failures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_second_only_failures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_both_failed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failure_reasons": {
+            "type": "object",
+            "patternProperties": {
+              "^(H|I|II)$": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "manifest_sha256",
+        "runner_sha256",
+        "environment_lock_sha256",
+        "historical_source_sha256",
+        "output_schema_sha256"
+      ],
+      "properties": {
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "runner_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "environment_lock_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "historical_source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "output_schema_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}
