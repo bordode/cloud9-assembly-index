@@ -11,12 +11,15 @@ import numpy as np
 from jsonschema import Draft202012Validator
 
 from research.validation.run_ksg_three_estimator_calibration import (
+    _assert_pair_accounting,
     _bootstrap_pair,
     _evaluate,
     _generate_continuous,
     _paired_availability_audit,
     _rng,
+    run_continuous,
 )
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "research" / "validation" / "ksg_three_estimator_calibration_manifest_candidate_2026-12-01.json"
@@ -160,6 +163,75 @@ class KSGCalibrationRunnerTests(unittest.TestCase):
             audit["failure_reasons"]["I"],
             {"ValueError: I boundary": 1, "ValueError: I tie": 1},
         )
+
+    def test_pair_accounting_rejects_missing_or_inconsistent_replicates(self):
+        audit = _paired_availability_audit(
+            [
+                {"H": {"status": "ok"}, "I": {"status": "ok"}},
+                {"H": {"status": "failed"}, "I": {"status": "ok"}},
+            ],
+            "H",
+            "I",
+        )
+        _assert_pair_accounting(audit, 2)
+        with self.assertRaisesRegex(RuntimeError, "denominator mismatch"):
+            _assert_pair_accounting(audit, 3)
+        inconsistent = dict(audit)
+        inconsistent["n_unpaired"] = 0
+        with self.assertRaisesRegex(RuntimeError, "do not reconcile"):
+            _assert_pair_accounting(inconsistent, 2)
+
+    def test_confirmatory_pair_path_reconciles_all_planned_replicates(self):
+        candidate = json.loads(json.dumps(self.manifest))
+        design = candidate["continuous_design"]
+        design["distributions"] = [design["distributions"][0]]
+        design["sample_sizes"] = [48]
+        design["k_values"] = [3]
+        design["confirmatory_seeds"] = [2026121001, 2026121002, 2026121003]
+        candidate["paired_analysis"]["replicates"] = 200
+
+        _, _, paired = run_continuous(candidate, "confirmatory")
+        self.assertEqual(len(paired), 6)  # three estimator pairs × two estimands
+        for item in paired:
+            self.assertEqual(item["n_total_pairs"], 3)
+            self.assertEqual(
+                item["n_complete_pairs"] + item["n_unpaired"], 3
+            )
+            self.assertEqual(
+                item["n_first_only_failures"]
+                + item["n_second_only_failures"]
+                + item["n_both_failed"],
+                item["n_unpaired"],
+            )
+            self.assertEqual(item["n_paired"], item["n_complete_pairs"])
+
+    def test_confirmatory_pair_path_handles_zero_complete_pairs(self):
+        candidate = json.loads(json.dumps(self.manifest))
+        design = candidate["continuous_design"]
+        design["distributions"] = [design["distributions"][0]]
+        design["sample_sizes"] = [48]
+        design["k_values"] = [3]
+        design["confirmatory_seeds"] = [2026121001, 2026121002]
+        candidate["paired_analysis"]["replicates"] = 100
+        failed = {
+            name: {"status": "failed", "failure": "ValueError: synthetic test failure"}
+            for name in ("H", "I", "II")
+        }
+        with patch(
+            "research.validation.run_ksg_three_estimator_calibration._evaluate",
+            return_value=failed,
+        ):
+            _, _, paired = run_continuous(candidate, "confirmatory")
+        self.assertEqual(len(paired), 6)
+        for item in paired:
+            self.assertEqual(item["n_total_pairs"], 2)
+            self.assertEqual(item["n_complete_pairs"], 0)
+            self.assertEqual(item["n_unpaired"], 2)
+            self.assertEqual(item["n_both_failed"], 2)
+            self.assertEqual(item["n_paired"], 0)
+            self.assertIsNone(item["mean_difference"])
+            self.assertIsNone(item["ci_low"])
+            self.assertIsNone(item["ci_high"])
 
     def test_bootstrap_is_reproducible(self):
         values = [-0.2, 0.1, 0.4, -0.1, 0.05]
