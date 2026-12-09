@@ -547,7 +547,7 @@
       "date": "2026-12-03",
       "file": "docs/radio-head-attention-synchronization-signal.md",
       "sources": [
-        "Arola-Fern\u00e1ndez et al., arXiv:2611.13146"
+        "Arola-Fernández et al., arXiv:2611.13146"
       ],
       "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
       "title": "Attention as synchronization: the radio head",
@@ -725,7 +725,24 @@
         "photonic time crystals",
         "time asymmetry"
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "file": "docs/quantum-torment-many-worlds-signal.md",
+      "sources": [
+        "Aranyosi, Ratio 25(3):249-259 (2012)",
+        "Felton, IFLScience"
+      ],
+      "status": "peer-reviewed philosophy argument summarized from popular article and published abstract read directly; full paper not read; many-worlds is an interpretation, not an established result; quantum immortality untestable; no assembly index measured; interpretive Cloud-9 reading included",
+      "title": "Quantum torment: branching before consciousness is lost",
+      "topics": [
+        "many-worlds interpretation",
+        "quantum immortality",
+        "consciousness",
+        "branching",
+        "philosophy of physics"
+      ]
     }
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
 }
