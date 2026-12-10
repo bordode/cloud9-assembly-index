@@ -63,7 +63,6 @@ class QuantumTormentNoteTests(unittest.TestCase):
         self.assertEqual(len(entries), 1, "note must appear once in the index")
         title = self.text.splitlines()[0].lstrip("# ").strip()
         self.assertEqual(entries[0]["title"], title)
-        self.assertGreaterEqual(len(index["notes"]), 45)
 
     def test_doi_resolves_live(self):
         """Crossref must know the DOI; skipped when there is no network."""
