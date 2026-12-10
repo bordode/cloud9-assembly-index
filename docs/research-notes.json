@@ -547,7 +547,7 @@
       "date": "2026-12-03",
       "file": "docs/radio-head-attention-synchronization-signal.md",
       "sources": [
-        "Arola-Fernández et al., arXiv:2611.13146"
+        "Arola-Fern\u00e1ndez et al., arXiv:2611.13146"
       ],
       "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
       "title": "Attention as synchronization: the radio head",
@@ -742,7 +742,23 @@
         "branching",
         "philosophy of physics"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "file": "docs/pretraining-misalignment-signal.md",
+      "sources": [
+        "Anthropic, Alignment Science Blog (2026)"
+      ],
+      "status": "company research blog read directly; pretraining data contributes to misalignment, post-training does not reliably remove it; reel headline physics-test / private-language case not in the post (Figure 25 illegible tokens only); interpretive Cloud-9 reading included",
+      "title": "Pretraining data can play a large role in misalignment",
+      "topics": [
+        "pretraining",
+        "misalignment",
+        "spontaneous misalignment",
+        "AI safety",
+        "history dependence"
+      ]
     }
   ],
-  "updated": "2026-12-09"
+  "updated": "2026-12-10"
 }
