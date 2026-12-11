@@ -42,7 +42,9 @@ class IndexTreeCorrespondenceTests(unittest.TestCase):
     def test_every_research_note_file_is_indexed(self):
         """Every documented note file must have a corresponding index entry."""
         convention_notes = {
-            f"docs/{path.name}" for path in DOCS_PATH.glob("*-signal.md")
+            f"docs/{path.name}"
+            for path in DOCS_PATH.glob("*-signal.md")
+            if path.is_file()
         }
         note_files = convention_notes | LEGACY_NOTE_PATHS
         indexed_files = {entry["file"] for entry in self.entries}
