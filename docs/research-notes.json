@@ -758,7 +758,24 @@
         "AI safety",
         "history dependence"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "file": "docs/egohome-hand-action-gap-signal.md",
+      "sources": [
+        "Dohmann et al., arXiv:2612.08218 (2026)"
+      ],
+      "status": "unrefereed preprint v1, abstract read directly; EgoHome benchmark of fine-grained egocentric hand annotations; no model above 50 on hand actions; interpretive Cloud-9 reading included",
+      "title": "EgoHome: the hand-action gap in learning from human video",
+      "topics": [
+        "egocentric video",
+        "hand actions",
+        "robot learning",
+        "benchmarks",
+        "VLA models",
+        "granularity"
+      ]
     }
   ],
-  "updated": "2026-12-10"
+  "updated": "2026-12-11"
 }
