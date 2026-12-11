@@ -21,6 +21,16 @@ Every note follows the same three-part structure:
 
 `research-notes.json` is the machine-readable index of the collection: file path, title, date, topics, status, and sources for each note. Update it whenever a note is added.
 
+## Note-file definition
+
+A research note is a Markdown file directly inside `docs/` whose filename ends in `-signal.md`. Three existing indexed notes predate or depart from that naming convention and are retained as explicit legacy exceptions:
+
+- `docs/senescent-cells-raman-barcode.md`
+- `docs/neurons-steering-humanoids.md`
+- `docs/othello-world-model-interpretability.md`
+
+These three files remain research notes because they are already part of the curated index; they are grandfathered by exact path, not by a broad filename pattern. New notes must use `docs/<topic>-signal.md`. The correspondence test checks both directions: every index entry resolves to a file, and every file matching this definition appears in the index.
+
 ## Attribution
 
 Cloud-9 Research Collective, maintained by Dean Bordode. Research notes in this package were prepared with Ari's research and drafting support; scientific claims, figures, and quotations remain attributed to the primary sources named in each note.
