@@ -775,7 +775,24 @@
         "VLA models",
         "granularity"
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "file": "docs/imap-heliosphere-filament-signal.md",
+      "sources": [
+        "NASA IMAP announcement, December 8, 2026"
+      ],
+      "status": "agency announcement of early mission results, read directly; IMAP filament structure at the heliosphere's scalloped edge, first evidence of a predicted vortex, origin unconfirmed; interpretive Cloud-9 reading included",
+      "title": "IMAP's filament: a scalloped edge on the Sun's shield",
+      "topics": [
+        "heliosphere",
+        "IMAP",
+        "solar wind",
+        "boundary structures",
+        "cosmic rays",
+        "resolution"
+      ]
     }
   ],
-  "updated": "2026-12-11"
+  "updated": "2026-12-12"
 }
