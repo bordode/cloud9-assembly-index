@@ -547,7 +547,7 @@
       "date": "2026-12-03",
       "file": "docs/radio-head-attention-synchronization-signal.md",
       "sources": [
-        "Arola-Fern\u00e1ndez et al., arXiv:2611.13146"
+        "Arola-Fernández et al., arXiv:2611.13146"
       ],
       "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
       "title": "Attention as synchronization: the radio head",
@@ -792,7 +792,47 @@
         "cosmic rays",
         "resolution"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "file": "docs/laplace-resonance-moons-signal.md",
+      "sources": [
+        "JUICE ephemerides paper, Aerotecnica Missili & Spazio 2021",
+        "Nature Communications Galilean moons resonance piece, 2026",
+        "Heliocodex moons-in-step (JPL Horizons periods)",
+        "@ordomirabilis sonification reel"
+      ],
+      "status": "established orbital mechanics (L1); Laplace resonance 4:2:1 of Io, Europa, Ganymede, exact mean-motion relation, tidal heating; sonification is illustration, moons make no sound; interpretive Cloud-9 reading included",
+      "title": "Three moons, one note: the Laplace resonance of Io, Europa, and Ganymede",
+      "topics": [
+        "Laplace resonance",
+        "Galilean moons",
+        "orbital mechanics",
+        "tidal heating",
+        "sonification",
+        "proportion"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "file": "docs/warp-bubble-analogue-signal.md",
+      "sources": [
+        "Lawrence AI Solutions LAS-Q1 project page",
+        "@lawrence_ai_solutions reel",
+        "Alcubierre 1994",
+        "Clark & Larson arXiv:gr-qc/9907019"
+      ],
+      "status": "creator-reported analogue simulation (L2), no peer-reviewed paper; 15-qubit circuit model of Alcubierre bubble transport, escape 74%/42%/5.9%, original 17.7% prediction miss kept on face; interpretive Cloud-9 reading included",
+      "title": "A warp bubble in fifteen qubits: analogue transport and a trapped signal",
+      "topics": [
+        "Alcubierre metric",
+        "warp bubble",
+        "analogue simulation",
+        "quantum circuit",
+        "horizons",
+        "prediction records"
+      ]
     }
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-14"
 }
