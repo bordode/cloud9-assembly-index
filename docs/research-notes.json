@@ -832,6 +832,28 @@
         "horizons",
         "prediction records"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "file": "docs/attention-filter-frequency-illusion-signal.md",
+      "sources": [
+        "Zimmermann 1989",
+        "Norretranders The User Illusion 1998",
+        "Zheng & Meister Neuron 2025",
+        "Moruzzi & Magoun 1949 via OpenStax",
+        "Zwicky 2005 frequency illusion",
+        "@metacognic reel"
+      ],
+      "status": "textbook-established attention science (L1); 11M vs ~50 bits estimates qualified as order-of-magnitude, RAS arousal vs distributed content selection, frequency illusion; interpretive Cloud-9 reading included",
+      "title": "The filter before the world: selective attention, the RAS, and the frequency illusion",
+      "topics": [
+        "selective attention",
+        "reticular activating system",
+        "frequency illusion",
+        "conscious bandwidth",
+        "filtering",
+        "record grain"
+      ]
     }
   ],
   "updated": "2026-12-14"
