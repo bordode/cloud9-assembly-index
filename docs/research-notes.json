@@ -547,7 +547,7 @@
       "date": "2026-12-03",
       "file": "docs/radio-head-attention-synchronization-signal.md",
       "sources": [
-        "Arola-Fern\u00e1ndez et al., arXiv:2611.13146"
+        "Arola-Fernández et al., arXiv:2611.13146"
       ],
       "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
       "title": "Attention as synchronization: the radio head",
@@ -758,7 +758,123 @@
         "AI safety",
         "history dependence"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "file": "docs/egohome-hand-action-gap-signal.md",
+      "sources": [
+        "Dohmann et al., arXiv:2612.08218 (2026)"
+      ],
+      "status": "unrefereed preprint v1, abstract read directly; EgoHome benchmark of fine-grained egocentric hand annotations; no model above 50 on hand actions; interpretive Cloud-9 reading included",
+      "title": "EgoHome: the hand-action gap in learning from human video",
+      "topics": [
+        "egocentric video",
+        "hand actions",
+        "robot learning",
+        "benchmarks",
+        "VLA models",
+        "granularity"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "file": "docs/imap-heliosphere-filament-signal.md",
+      "sources": [
+        "NASA IMAP announcement, December 8, 2026"
+      ],
+      "status": "agency announcement of early mission results, read directly; IMAP filament structure at the heliosphere's scalloped edge, first evidence of a predicted vortex, origin unconfirmed; interpretive Cloud-9 reading included",
+      "title": "IMAP's filament: a scalloped edge on the Sun's shield",
+      "topics": [
+        "heliosphere",
+        "IMAP",
+        "solar wind",
+        "boundary structures",
+        "cosmic rays",
+        "resolution"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "file": "docs/laplace-resonance-moons-signal.md",
+      "sources": [
+        "JUICE ephemerides paper, Aerotecnica Missili & Spazio 2021",
+        "Nature Communications Galilean moons resonance piece, 2026",
+        "Heliocodex moons-in-step (JPL Horizons periods)",
+        "@ordomirabilis sonification reel"
+      ],
+      "status": "established orbital mechanics (L1); Laplace resonance 4:2:1 of Io, Europa, Ganymede, exact mean-motion relation, tidal heating; sonification is illustration, moons make no sound; interpretive Cloud-9 reading included",
+      "title": "Three moons, one note: the Laplace resonance of Io, Europa, and Ganymede",
+      "topics": [
+        "Laplace resonance",
+        "Galilean moons",
+        "orbital mechanics",
+        "tidal heating",
+        "sonification",
+        "proportion"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "file": "docs/warp-bubble-analogue-signal.md",
+      "sources": [
+        "Lawrence AI Solutions LAS-Q1 project page",
+        "@lawrence_ai_solutions reel",
+        "Alcubierre 1994",
+        "Clark & Larson arXiv:gr-qc/9907019"
+      ],
+      "status": "creator-reported analogue simulation (L2), no peer-reviewed paper; 15-qubit circuit model of Alcubierre bubble transport, escape 74%/42%/5.9%, original 17.7% prediction miss kept on face; interpretive Cloud-9 reading included",
+      "title": "A warp bubble in fifteen qubits: analogue transport and a trapped signal",
+      "topics": [
+        "Alcubierre metric",
+        "warp bubble",
+        "analogue simulation",
+        "quantum circuit",
+        "horizons",
+        "prediction records"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "file": "docs/attention-filter-frequency-illusion-signal.md",
+      "sources": [
+        "Zimmermann 1989",
+        "Norretranders The User Illusion 1998",
+        "Zheng & Meister Neuron 2025",
+        "Moruzzi & Magoun 1949 via OpenStax",
+        "Zwicky 2005 frequency illusion",
+        "@metacognic reel"
+      ],
+      "status": "textbook-established attention science (L1); 11M vs ~50 bits estimates qualified as order-of-magnitude, RAS arousal vs distributed content selection, frequency illusion; interpretive Cloud-9 reading included",
+      "title": "The filter before the world: selective attention, the RAS, and the frequency illusion",
+      "topics": [
+        "selective attention",
+        "reticular activating system",
+        "frequency illusion",
+        "conscious bandwidth",
+        "filtering",
+        "record grain"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "file": "docs/neptune-pluto-fifth-signal.md",
+      "sources": [
+        "Malhotra & Ito, PNAS 2022",
+        "Yu & Tremaine, Astronomical Journal 1999",
+        "Wasserman, Astronomy (Lowell Observatory)",
+        "@ordomirabilis sonification reel"
+      ],
+      "status": "established orbital mechanics (L1); Neptune-Pluto 3:2 mean-motion resonance, resonant angle librating about 180 degrees, minimum separation about 16-17 AU despite crossing orbits; period ratio approximately not exactly 3:2, sonification is illustration, planets make no sound; interpretive Cloud-9 reading included",
+      "title": "Two planets, a fifth: the Neptune–Pluto 3:2 resonance",
+      "topics": [
+        "Neptune-Pluto resonance",
+        "mean-motion resonance",
+        "plutinos",
+        "orbital mechanics",
+        "sonification",
+        "proportion"
+      ]
     }
   ],
-  "updated": "2026-12-10"
+  "updated": "2026-12-15"
 }
