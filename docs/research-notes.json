@@ -854,7 +854,27 @@
         "filtering",
         "record grain"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "file": "docs/neptune-pluto-fifth-signal.md",
+      "sources": [
+        "Malhotra & Ito, PNAS 2022",
+        "Yu & Tremaine, Astronomical Journal 1999",
+        "Wasserman, Astronomy (Lowell Observatory)",
+        "@ordomirabilis sonification reel"
+      ],
+      "status": "established orbital mechanics (L1); Neptune-Pluto 3:2 mean-motion resonance, resonant angle librating about 180 degrees, minimum separation about 16-17 AU despite crossing orbits; period ratio approximately not exactly 3:2, sonification is illustration, planets make no sound; interpretive Cloud-9 reading included",
+      "title": "Two planets, a fifth: the Neptune–Pluto 3:2 resonance",
+      "topics": [
+        "Neptune-Pluto resonance",
+        "mean-motion resonance",
+        "plutinos",
+        "orbital mechanics",
+        "sonification",
+        "proportion"
+      ]
     }
   ],
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }
