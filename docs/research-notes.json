@@ -942,6 +942,23 @@
         "Standard Model",
         "evidence thresholds"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "file": "docs/fake-universes-discoverphysics-signal.md",
+      "sources": [
+        "Simons Foundation report, 16 Dec 2026 (read firsthand); DiscoverPhysics preprint not read in full",
+        "SmartNews share from Dean"
+      ],
+      "status": "reported benchmark results from a preprint presented at NeurIPS 2026 (L2); not peer reviewed beyond that presentation, no assembly index measured; interpretive Cloud-9 reading included",
+      "title": "Fake universes, real humility: DiscoverPhysics tests whether AI can discover laws",
+      "topics": [
+        "AI scientific discovery",
+        "simulated universes",
+        "confirmation bias",
+        "hypothesis refutation",
+        "benchmarks"
+      ]
     }
   ],
   "updated": "2026-12-16"
