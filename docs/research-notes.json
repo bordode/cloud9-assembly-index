@@ -909,7 +909,40 @@
         "development",
         "precautionary ethics"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "file": "docs/vesuvius-scroll-signal.md",
+      "sources": [
+        "Vesuvius Challenge first-scroll announcement, 25 June 2026 (read); preprint not read firsthand",
+        "@olelehmann reel"
+      ],
+      "status": "team-reported preprint (L2); PHerc. 1667 read end to end sealed, ~22 partial columns of Greek Stoic ethics, fragmentary; interpretive Cloud-9 reading included",
+      "title": "Read without opening: the first Herculaneum scroll read end to end",
+      "topics": [
+        "Herculaneum scrolls",
+        "virtual unwrapping",
+        "Stoic ethics",
+        "information recovery"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "file": "docs/cern-rare-decay-signal.md",
+      "sources": [
+        "LHCb announcement 3 Nov 2026 and arXiv:2611.00230 (coverage read); full paper not read firsthand",
+        "@taylotech reel"
+      ],
+      "status": "unrefereed preprint (L2); 3.2-sigma evidence for B0 to two muons, rate matching Standard Model, evidence not discovery; interpretive Cloud-9 reading included",
+      "title": "Once in ten billion: a decay chased since 1984 finally seen",
+      "topics": [
+        "particle physics",
+        "rare decays",
+        "LHCb",
+        "Standard Model",
+        "evidence thresholds"
+      ]
     }
   ],
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }
