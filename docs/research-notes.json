@@ -874,6 +874,41 @@
         "sonification",
         "proportion"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "file": "docs/universal-brain-model-signal.md",
+      "sources": [
+        "Banville et al., Meta FAIR Universal Brain Model paper (summaries read)",
+        "@creativelyange reel"
+      ],
+      "status": "laboratory paper with released code and smaller weights (L2); one model for five brain-recording devices, authors' own benchmark, largest model unreleased, not for clinical diagnosis; interpretive Cloud-9 reading included",
+      "title": "One model, five ways of listening to a brain: the Universal Brain Model",
+      "topics": [
+        "brain foundation model",
+        "EEG",
+        "MEG",
+        "fMRI",
+        "masked autoencoder",
+        "unification"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "file": "docs/machine-play-island-signal.md",
+      "sources": [
+        "Cloos et al., arXiv:2610.07130 (abstract and summaries read)",
+        "@hsain.dev reel"
+      ],
+      "status": "unrefereed preprint (L2); thirteen agents, thirty-hour island runs, four behavioural play signatures, inner experience left open; interpretive Cloud-9 reading included",
+      "title": "Left alone on an island, the machine started to play",
+      "topics": [
+        "machine play",
+        "AI agents",
+        "exploration",
+        "development",
+        "precautionary ethics"
+      ]
     }
   ],
   "updated": "2026-12-15"
