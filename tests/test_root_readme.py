@@ -350,8 +350,12 @@ class RootReadmeTest(unittest.TestCase):
         # FLAG: CITATION.cff carries none of the README citation.
         self.assertNotIn("18335567", self.citation)
         self.assertNotIn("Bordode", self.citation)
-        self.assertIn("[your-username]", self.citation)
-        self.assertIn("license: MIT", self.citation)  # only match
+        self.assertNotIn("[your-username]", self.citation)
+        self.assertIn(
+            'repository-code: "https://github.com/bordode/cloud9-assembly-index"',
+            self.citation,
+        )
+        self.assertIn("license: MIT", self.citation)
 
     # --- flags: slips and unlinked names ------------------------------
     def test_flag3_malformed_table_row_and_mislabelled_readme(self):
