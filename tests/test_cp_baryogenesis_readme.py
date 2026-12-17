@@ -277,7 +277,7 @@ class TestEtaAndHaipArithmetic(unittest.TestCase):
         # downstream number (23.35%, the "heritage" chain) inherits
         # that dependence; nothing here pins it down.
         tex = load_source("main.tex")
-        self.assertEqual(tex.count("87.3"), 4)  # title, abstract, HAIP, Subhalo
+        self.assertEqual(tex.count("87.3"), 5)  # title, abstract, HAIP x2 (incl. caveat), Subhalo
         self.assertIn(r"A$_c = 87.3$ bits", tex)
         self.assertIn("87.3-bit heritage of IllustrisTNG Subhalo 5", tex)
         directory = source_dir()

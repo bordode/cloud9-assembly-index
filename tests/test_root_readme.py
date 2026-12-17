@@ -46,10 +46,9 @@ Flags found (asserted at their true values, not fudged):
   * FLAG 2 CITATION DIVERGES FROM CITATION.cff: README's BibTeX
     (author Dean Bordode, DOI 10.5281/zenodo.18335567, repo
     bordode/cloud9-assembly-index) matches nothing in
-    CITATION.cff, which has a different title/author, no DOI,
-    and a placeholder repository URL
-    (github.com/[your-username]/cloud-9-assembly).  A reader
-    using GitHub's "Cite this repository" gets the placeholder.
+    CITATION.cff, which has a different title/author and no DOI
+    (repository URL fixed 2026-12-17 to
+    github.com/bordode/cloud9-assembly-index).
   * FLAG 3 TABLE/MISLABEL SLIPS: the Causal Security table's
     Closure Module row has no closing pipe (renders as a
     malformed row); the Halo table's "TNG Spectral README"
@@ -350,7 +349,7 @@ class RootReadmeTest(unittest.TestCase):
         # FLAG: CITATION.cff carries none of the README citation.
         self.assertNotIn("18335567", self.citation)
         self.assertNotIn("Bordode", self.citation)
-        self.assertIn("[your-username]", self.citation)
+        self.assertIn("https://github.com/bordode/cloud9-assembly-index", self.citation)
         self.assertIn("license: MIT", self.citation)  # only match
 
     # --- flags: slips and unlinked names ------------------------------

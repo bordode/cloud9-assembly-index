@@ -35,9 +35,9 @@ Flags found (asserted at their true values, not fudged):
     manifest says so honestly (original_four_entry_mean...,
     j1935_pilot_included_in_original_mean: false); the README
     presents 0.575 as the collection mean without that caveat.
-  * FLAG 2 "VALIDATED" OVERSTATES THE MANIFEST: README calls
-    C9-2026-ASTRO-011 "VALIDATED" / "Real-Target Validation" /
-    "recovered real physics"; the manifest it links calls it
+  * FLAG 2 (fixed 2026-12-17): README now calls
+    C9-2026-ASTRO-011 "RECONSTRUCTED -- observational validation
+    pending", matching the manifest, which calls it
     "PILOT -- RECONSTRUCTED/SYNTHETIC TARGET REPRESENTATION;
     OBSERVATIONAL VALIDATION PENDING".  Same for ENG-009's
     "PASS + EMPIRICAL" vs manifest "SYNTHETIC SIGNAL-PROCESSING
@@ -222,10 +222,10 @@ class FermiVoidIndexTest(unittest.TestCase):
                 self.assertEqual(score, float(row[4] or row[3]), row[0])
 
     def test_flag2_validated_wording_vs_manifest_pilot_status(self):
-        self.assertIn("✅ VALIDATED", self.readme)
+        self.assertIn("⚠️ RECONSTRUCTED", self.readme)
         entry = next(e for e in self.manifest["entries"]
                      if e["entry_id"] == "C9-2026-ASTRO-011")
-        # FLAG: manifest says reconstructed/synthetic, validation pending.
+        # Manifest says reconstructed/synthetic, validation pending; README now agrees.
         self.assertIn("RECONSTRUCTED/SYNTHETIC", entry["status"])
         self.assertIn("OBSERVATIONAL VALIDATION PENDING", entry["status"])
         eng = next(e for e in self.manifest["entries"]
