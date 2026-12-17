@@ -48,8 +48,7 @@ from pathlib import Path
 _HERE = Path(__file__).resolve().parent
 # Repo layout first (test dropped into the repo), sandbox copy second.
 _SOURCE_DIRS = [
-    Path("papers/cp_baryogenesis"),
-    _HERE.parent.parent / "papers" / "cp_baryogenesis",
+    _HERE.parent / "papers" / "cp_baryogenesis",
     _HERE.parent / "sources" / "cp_baryogenesis",
 ]
 
@@ -277,7 +276,9 @@ class TestEtaAndHaipArithmetic(unittest.TestCase):
         # downstream number (23.35%, the "heritage" chain) inherits
         # that dependence; nothing here pins it down.
         tex = load_source("main.tex")
-        self.assertEqual(tex.count("87.3"), 4)  # title, abstract, HAIP, Subhalo
+        self.assertEqual(
+            tex.count("87.3"), 5
+        )  # title, abstract, HAIP paragraph (twice), Subhalo
         self.assertIn(r"A$_c = 87.3$ bits", tex)
         self.assertIn("87.3-bit heritage of IllustrisTNG Subhalo 5", tex)
         directory = source_dir()
