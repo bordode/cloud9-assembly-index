@@ -547,7 +547,7 @@
       "date": "2026-12-03",
       "file": "docs/radio-head-attention-synchronization-signal.md",
       "sources": [
-        "Arola-Fernández et al., arXiv:2611.13146"
+        "Arola-Fern\u00e1ndez et al., arXiv:2611.13146"
       ],
       "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
       "title": "Attention as synchronization: the radio head",
@@ -865,7 +865,7 @@
         "@ordomirabilis sonification reel"
       ],
       "status": "established orbital mechanics (L1); Neptune-Pluto 3:2 mean-motion resonance, resonant angle librating about 180 degrees, minimum separation about 16-17 AU despite crossing orbits; period ratio approximately not exactly 3:2, sonification is illustration, planets make no sound; interpretive Cloud-9 reading included",
-      "title": "Two planets, a fifth: the Neptune–Pluto 3:2 resonance",
+      "title": "Two planets, a fifth: the Neptune\u2013Pluto 3:2 resonance",
       "topics": [
         "Neptune-Pluto resonance",
         "mean-motion resonance",
@@ -958,6 +958,24 @@
         "confirmation bias",
         "hypothesis refutation",
         "benchmarks"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "file": "docs/practical-obscurity-assembly-cost-signal.md",
+      "sources": [
+        "Paleka, Lermen, Galun & Tram\u00e8r, \"AI Agents Enable Mass Profiling,\" arXiv:2612.02638 (preprint, read 2026-12-16)",
+        "@gigaqian Instagram reel, 2026-12-16 (provenance only; not shared further, per Dean)"
+      ],
+      "status": "reported results from an arXiv preprint (L2), ethics-approved study of consenting volunteers, not yet peer-reviewed; no assembly index measured; defensive note, no profiling method; interpretive Cloud-9 reading included",
+      "title": "When assembly gets cheap: practical obscurity and the cost of connecting fragments",
+      "topics": [
+        "practical obscurity",
+        "privacy",
+        "AI agents",
+        "mass profiling",
+        "assembly cost",
+        "precaution"
       ]
     }
   ],
