@@ -35,14 +35,12 @@ Flags found (asserted at their true values, not fudged):
     manifest says so honestly (original_four_entry_mean...,
     j1935_pilot_included_in_original_mean: false); the README
     presents 0.575 as the collection mean without that caveat.
-  * FLAG 2 "VALIDATED" OVERSTATES THE MANIFEST: README calls
-    C9-2026-ASTRO-011 "VALIDATED" / "Real-Target Validation" /
-    "recovered real physics"; the manifest it links calls it
-    "PILOT -- RECONSTRUCTED/SYNTHETIC TARGET REPRESENTATION;
-    OBSERVATIONAL VALIDATION PENDING".  Same for ENG-009's
-    "PASS + EMPIRICAL" vs manifest "SYNTHETIC SIGNAL-PROCESSING
-    VALIDATION".  The discriminating-test claim rests on a
-    reconstructed target, per the collection's own manifest.
+  * FLAG 2 STATUS WORDING IS CHECKED AGAINST THE MANIFEST:
+    ASTRO-011 must remain explicitly reconstructed/synthetic with
+    observational validation pending; the README must not label it
+    as validated or claim observational confirmation.  ENG-009's
+    empirical-sounding label is also checked against its synthetic
+    signal-processing status in the manifest.
   * FLAG 3 LAYERS DISAGREE: README puts ASTRO-006, ENG-009 and
     ASTRO-011 at L1; manifest and audit both put all three at
     layer 2.  (Fiction entries agree: L3.)
@@ -222,7 +220,9 @@ class FermiVoidIndexTest(unittest.TestCase):
                 self.assertEqual(score, float(row[4] or row[3]), row[0])
 
     def test_flag2_validated_wording_vs_manifest_pilot_status(self):
-        self.assertIn("✅ VALIDATED", self.readme)
+        self.assertNotIn("✅ VALIDATED", self.readme)
+        self.assertIn("RECONSTRUCTED", self.readme)
+        self.assertIn("observational validation pending", self.readme.lower())
         entry = next(e for e in self.manifest["entries"]
                      if e["entry_id"] == "C9-2026-ASTRO-011")
         # FLAG: manifest says reconstructed/synthetic, validation pending.
