@@ -1,6 +1,8 @@
 # Cloud-9 Assembly Index Simulation Suite
 
-Complete, reproducible Monte Carlo analysis of anthropic selection effects across stellar populations.
+Monte Carlo analysis of anthropic selection effects across stellar populations.
+
+> **Reproducibility notice (2026-12-17):** The results table below does not reproduce from the committed script at its own seeds/N (e.g. Exp1 yield 9.64 vs 65.25 here; Exp4 M-dwarf share is 0% by construction, not 33.4%). Treat the table as a historical claim, not a verified result, until Dean decides whether script or table is canonical.
 
 ## Files
 

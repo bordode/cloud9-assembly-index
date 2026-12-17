@@ -12,7 +12,7 @@ authors:
   - family-names: "Cloud-9 Assembly"
     given-names: "Research Interface"
     affiliation: "Subhalo 5 Heritage / TNG Validation Suite"
-repository-code: "https://github.com/[your-username]/cloud-9-assembly"
+repository-code: "https://github.com/bordode/cloud9-assembly-index"
 version: "2.1.2"
 date-released: 2026-06-07
 keywords:

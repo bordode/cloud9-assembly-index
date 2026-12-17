@@ -4,13 +4,13 @@
 **Curator:** Dean Bordode (Cloud-9 Research Collective)  
 **AI Collaborator:** Kimi (Moonshot AI)  
 **Last Updated:** 2026-08-21  
-**Status:** Closed — all tracks executed, validated, and sandbox-scored
+**Status:** Closed — all tracks executed and sandbox-scored; observational validation pending (target reconstructed/synthetic)
 
 ---
 
 ## Collection Overview
 
-This index covers the Fermi Paradox Toolkit collection — a SETI methodology framework using non-Indo-European linguistic logics as analytical filters, validated against real and simulated astrophysical targets. The collection was executed across 7 tracks (A–E + sandbox + meta-synthesis) with honest sandbox scoring against the Cloud-9 Assembly Index.
+This index covers the Fermi Paradox Toolkit collection — a SETI methodology framework using non-Indo-European linguistic logics as analytical filters, tested against reconstructed/synthetic and simulated astrophysical targets; observational validation pending. The collection was executed across 7 tracks (A–E + sandbox + meta-synthesis) with honest sandbox scoring against the Cloud-9 Assembly Index.
 
 **Collection mean A_c:** 0.575 — reflecting the honest split between validated and fiction-tagged entries.
 
@@ -22,7 +22,7 @@ This index covers the Fermi Paradox Toolkit collection — a SETI methodology fr
 |----------|------|--------|-----|-------|--------|
 | C9-2026-ASTRO-006 | Fermi Toolkit (Linguistic-SETI) | Methodological framework | 0.84 | L1 | ✅ PASS |
 | C9-2026-ENG-009 | Sonic Synthesis (H/T/D/A Pipeline) | Simulated void + ASKAP J1935+2148 | 0.67 → 0.83 | L1 | ✅ PASS + EMPIRICAL |
-| C9-2026-ASTRO-011 | J1935+2148 Real-Target Validation | ASKAP J1935+2148 (Caleb et al. 2024) | 0.83 | L1 | ✅ VALIDATED |
+| C9-2026-ASTRO-011 | J1935+2148 Real-Target Validation | ASKAP J1935+2148 (Caleb et al. 2024) | 0.83 | L1 | ⚠️ RECONSTRUCTED — observational validation pending |
 | C9-2026-MATH-008 | Cantonese Quantum Bridge | Riemann/Collatz tonal mapping | 0.48 | L3 | 🔒 FICTION-TAGGED |
 | C9-2026-ASTRO-007 | J1832-0911 "Final Warning" Decoding | ASKAP J1832-0911 | 0.31 | L3 | 🔒 FICTION-TAGGED |
 

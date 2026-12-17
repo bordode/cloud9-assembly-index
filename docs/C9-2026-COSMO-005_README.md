@@ -1,5 +1,7 @@
 # C9-2026-COSMO-005 â Persistent Homology of Cosmic Web Filaments
 
+> **Entry-ID collision notice (2026-12-17):** ID `C9-2026-COSMO-005` is shared by at least four distinct entries (this persistent-homology README; top5-collection JSON; research/cosmo-005 dark-star package; research/validation). Do not join records on this ID alone. Renaming is Dean's call; this notice only prevents silent merging.
+
 **Collection:** C9-COLLECTION-2026-0813-COSMOLOGY  
 **Layer:** L1/L2 (Composite)  
 **Assembly Index Score:** 0.81  
