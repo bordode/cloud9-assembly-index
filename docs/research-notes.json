@@ -994,6 +994,38 @@
         "assembly cost",
         "hypothesis testing"
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "file": "docs/brain-cosmic-web-signal.md",
+      "sources": [
+        "Vazza & Feletti, Frontiers in Physics 2020, DOI 10.3389/fphy.2020.525731 (search summary read; full paper not read firsthand)",
+        "Discovery reel @dr.starkid"
+      ],
+      "status": "peer-reviewed pilot study (L1 finding, L2 reading); proximity links not true connectivity; not evidence universe is a brain",
+      "title": "Same shape, different worlds: brain network and cosmic web",
+      "topics": [
+        "cosmic web",
+        "neuronal network",
+        "network convergence",
+        "self-organization"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "file": "docs/gold-nanotherapy-signal.md",
+      "sources": [
+        "Ora Lee Smith Cancer Research Foundation announcements (search summaries read 2026-12-18; primary papers not read firsthand)",
+        "Discovery reel @dana.thealien, discovery only"
+      ],
+      "status": "foundation-reported preclinical results (L2); FDA Breakthrough Device Designation reported, not approval; human trials not yet started",
+      "title": "Gold that heats: laser-activated nanotherapy",
+      "topics": [
+        "gold nanoparticles",
+        "photothermal therapy",
+        "cancer",
+        "assembly effect"
+      ]
     }
   ],
   "updated": "2026-12-18"
