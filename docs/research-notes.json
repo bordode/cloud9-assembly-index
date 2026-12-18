@@ -977,7 +977,24 @@
         "assembly cost",
         "precaution"
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "file": "docs/claude-conjectures-biology-catalog.md",
+      "sources": [
+        "Dealroom, Times of Innovation, The News (PK) coverage of Anthropic Claude Conjectures, 17 Dec 2026 (read); Anthropic catalog/technical paper not read firsthand",
+        "SmartNews share from Dean"
+      ],
+      "status": "company announcement with independent coverage (L2); conjectures unconfirmed, none peer-reviewed, preliminary lab evidence for 4, catalog size reported inconsistently (270 vs several hundred); interpretive Cloud-9 reading included",
+      "title": "Cheap to conjecture, expensive to know: Claude Conjectures and the validation bottleneck",
+      "topics": [
+        "AI scientific discovery",
+        "molecular biology",
+        "validation bottleneck",
+        "assembly cost",
+        "hypothesis testing"
+      ]
     }
   ],
-  "updated": "2026-12-16"
+  "updated": "2026-12-18"
 }
