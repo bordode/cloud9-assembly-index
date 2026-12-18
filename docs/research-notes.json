@@ -1026,6 +1026,23 @@
         "cancer",
         "assembly effect"
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "file": "docs/gravitational-wave-engine-fell.md",
+      "sources": [
+        "Fell, arXiv:2612.13617 (preprint, not peer-reviewed; paper not read firsthand)",
+        "ScienceAlert coverage, Dec 2026",
+        "Phys.org coverage, 2026-12-14"
+      ],
+      "status": "theoretical preprint (L2); neutron-star-scale, unbuildable as proposed; technosignature purpose; interpretive Cloud-9 reading included",
+      "title": "A rocket made of spacetime ripples: Fell's gravitational engine and the technosignature it would leave",
+      "topics": [
+        "gravitational waves",
+        "propulsion limits",
+        "technosignatures",
+        "photon rocket"
+      ]
     }
   ],
   "updated": "2026-12-18"
