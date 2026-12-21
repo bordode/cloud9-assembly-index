@@ -111,10 +111,14 @@
   "test_plan": {
     "json_validation": "python -m json.tool results/*.json",
     "smoke_tests": [
-      "python main.py",
-      "python cloud9_assembly_v2.2.py"
+      "python main.py"
     ],
-    "test_command": "python -m pytest -q"
+    "test_command": "python -m pytest -q",
+    "non_executable_legacy_artifacts": [
+      "archive/non_executable_legacy/cloud9_assembly_v2.2.txt",
+      "archive/non_executable_legacy/cloud9_full.py.disabled",
+      "archive/non_executable_legacy/verify_research.py.disabled"
+    ]
   },
   "version": "1.0.0"
 }
