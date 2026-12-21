@@ -1075,6 +1075,36 @@
         "protein interactions",
         "validation bottleneck"
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "file": "docs/thiomargarita-magnifica-signal.md",
+      "sources": [
+        "Volland et al., Science 2022, DOI 10.1126/science.abb3634",
+        "Discovery reel @pukin.dog"
+      ],
+      "status": "peer-reviewed (L1); reel Anthropic framing unverified and excluded",
+      "title": "One cell, many rooms: Thiomargarita magnifica",
+      "topics": [
+        "giant bacterium",
+        "compartmentalization",
+        "complexity"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "file": "docs/protein-music-signal.md",
+      "sources": [
+        "Buehler announcement 2026-12-19, read firsthand",
+        "Discovery reel @creativelyange"
+      ],
+      "status": "announcement, not peer-reviewed here (L2); 256,000 sequences, no lab test yet",
+      "title": "A protein you can recover from the melody: Buehler's protein-music translation",
+      "topics": [
+        "protein design",
+        "music",
+        "formal verification"
+      ]
     }
   ],
   "updated": "2026-12-21"
