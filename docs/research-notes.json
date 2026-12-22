@@ -1121,6 +1121,38 @@
     "practical obscurity",
     "privacy"
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "file": "docs/tensor-perturbations-rule-of-thumb-signal.md",
+   "sources": [
+    "Schmitz, Sobol & Wissing, arXiv:2612.31199v1, abstract read firsthand 2026-12-21",
+    "Cloud-9 discovery scan 2026-12-21, KEEP"
+   ],
+   "status": "arXiv preprint, abstract only (L2); rule P_h ~ 96<beta alpha>^2, accuracy authors' characterization, no error figure in abstract",
+   "title": "One rule for many sources: tensor perturbations during inflation",
+   "topics": [
+    "inflation",
+    "gravitational waves",
+    "anisotropic stress",
+    "phase transition"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "file": "docs/bubble-wall-velocity-entropy-signal.md",
+   "sources": [
+    "Carena et al., arXiv:2612.31337v1, abstract read firsthand 2026-12-21",
+    "Cloud-9 discovery scan 2026-12-21, KEEP"
+   ],
+   "status": "arXiv preprint, abstract only (L2); 2% median vs WallGo in one model, near-LTE with interpolation",
+   "title": "The wall speed is in the entropy: bubble walls in a first-order phase transition",
+   "topics": [
+    "first-order phase transition",
+    "bubble wall velocity",
+    "entropy production",
+    "cosmology"
+   ]
   }
  ],
  "updated": "2026-12-21"
