@@ -13,12 +13,12 @@ def power(beta_alpha):
 
 class SignalTests(unittest.TestCase):
 
-    def test_same_product_same_spectrum(self, ):
+    def test_same_product_same_spectrum(self):
         # alpha=0.1, beta=0.2 and alpha=0.2, beta=0.1: different sources,
         # same integrated product, same P_h under the rule.
         assert power(0.1 * 0.2) == power(0.2 * 0.1)
 
-    def test_doubling_product_quadruples_power(self, ):
+    def test_doubling_product_quadruples_power(self):
         assert power(0.04) == 4 * power(0.02)
 
 
