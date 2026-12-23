@@ -20,11 +20,11 @@ def recover(lead_line):
 
 class SignalTests(unittest.TestCase):
 
-    def test_exact_recovery_from_lead_line(self, ):
+    def test_exact_recovery_from_lead_line(self):
         seq = "MKTAYIAKQRQISFVKSHFSRQDILDLWIYHTQGYFP"
         assert recover(encode_lead(seq)) == seq
 
-    def test_other_voices_vary_without_losing_the_sequence(self, ):
+    def test_other_voices_vary_without_losing_the_sequence(self):
         seq = "ACDEFGHIK"
         lead = encode_lead(seq)
         scores = [(tuple(lead), voicing) for voicing in range(5)]
