@@ -11,7 +11,7 @@ import random
 
 class SignalTests(unittest.TestCase):
 
-    def test_shared_latent_recovery_beats_shuffled(self, ):
+    def test_shared_latent_recovery_beats_shuffled(self):
         rng = random.Random(7)
         n = 400
         latent = [rng.gauss(0, 1) for _ in range(n)]
@@ -34,7 +34,7 @@ class SignalTests(unittest.TestCase):
         assert abs(corr(est, shuffled)) < 0.2
 
 
-    def test_exploration_memory_helps_goal(self, ):
+    def test_exploration_memory_helps_goal(self):
         # 8x8 grid, goal at (7,7); exploring agent learns passable cells by
         # wandering first (its "play"), fresh agent guesses blindly.
         rng = random.Random(11)
