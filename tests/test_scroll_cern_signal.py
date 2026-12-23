@@ -6,7 +6,7 @@ import random
 
 class SignalTests(unittest.TestCase):
 
-    def test_joining_layers_recovers_text(self, ):
+    def test_joining_layers_recovers_text(self):
         rng = random.Random(3)
         text = [rng.choice([0, 1]) for _ in range(200)]
         # each of 5 layers alone is mostly noise; averaging recovers signal
@@ -18,7 +18,7 @@ class SignalTests(unittest.TestCase):
         assert acc_joined > 0.8
 
 
-    def test_rare_decay_arithmetic(self, ):
+    def test_rare_decay_arithmetic(self):
         branching = 1.14e-10
         for trials in (10**9, 10**10, 10**11):
             expected = trials * branching
