@@ -6,19 +6,21 @@ product give the same spectrum (the trace forgets which parts made it),
 and doubling the product quadruples the power. It tests the arithmetic of
 the stated rule, not the cosmology.
 """
+import unittest
 
 def power(beta_alpha):
     return 96 * beta_alpha ** 2
 
-def test_same_product_same_spectrum():
-    # alpha=0.1, beta=0.2 and alpha=0.2, beta=0.1: different sources,
-    # same integrated product, same P_h under the rule.
-    assert power(0.1 * 0.2) == power(0.2 * 0.1)
+class SignalTests(unittest.TestCase):
 
-def test_doubling_product_quadruples_power():
-    assert power(0.04) == 4 * power(0.02)
+    def test_same_product_same_spectrum(self, ):
+        # alpha=0.1, beta=0.2 and alpha=0.2, beta=0.1: different sources,
+        # same integrated product, same P_h under the rule.
+        assert power(0.1 * 0.2) == power(0.2 * 0.1)
+
+    def test_doubling_product_quadruples_power(self, ):
+        assert power(0.04) == 4 * power(0.02)
+
 
 if __name__ == "__main__":
-    test_same_product_same_spectrum()
-    test_doubling_product_quadruples_power()
-    print("tensor rule-of-thumb toy test: 2/2 passed")
+    unittest.main()
