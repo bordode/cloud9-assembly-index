@@ -16,11 +16,11 @@ def entropy_production(fraction_from_lte, ballistic_max=1.0):
 
 class SignalTests(unittest.TestCase):
 
-    def test_lte_is_the_zero_production_endpoint(self, ):
+    def test_lte_is_the_zero_production_endpoint(self):
         assert entropy_production(0.0) == 0.0
         assert entropy_production(1.0) == 1.0
 
-    def test_interpolation_is_monotonic_between_limits(self, ):
+    def test_interpolation_is_monotonic_between_limits(self):
         values = [entropy_production(f / 10) for f in range(11)]
         assert values == sorted(values)
         assert 0.0 < entropy_production(0.5) < 1.0
