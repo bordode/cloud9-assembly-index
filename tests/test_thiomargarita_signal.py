@@ -15,10 +15,10 @@ def max_distance_um(copies_along_cell):
 
 class SignalTests(unittest.TestCase):
 
-    def test_single_centre_leaves_ends_far(self, ):
+    def test_single_centre_leaves_ends_far(self):
         assert max_distance_um(1) == 4500
 
-    def test_distribution_cuts_the_distance(self, ):
+    def test_distribution_cuts_the_distance(self):
         assert max_distance_um(100) < max_distance_um(10) < max_distance_um(1)
         assert max_distance_um(100) == 45
 
