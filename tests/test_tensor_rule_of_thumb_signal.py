@@ -14,9 +14,10 @@ def power(beta_alpha):
 class SignalTests(unittest.TestCase):
 
     def test_same_product_same_spectrum(self):
-        # alpha=0.1, beta=0.2 and alpha=0.2, beta=0.1: different sources,
-        # same integrated product, same P_h under the rule.
-        assert power(0.1 * 0.2) == power(0.2 * 0.1)
+        # alpha=0.1, beta=0.2 and alpha=0.05, beta=0.4: distinct
+        # factor pairs with the same product, hence the same P_h.
+        assert (0.1, 0.2) != (0.05, 0.4)
+        assert power(0.1 * 0.2) == power(0.05 * 0.4)
 
     def test_doubling_product_quadruples_power(self):
         assert power(0.04) == 4 * power(0.02)
