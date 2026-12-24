@@ -547,7 +547,7 @@
    "date": "2026-12-03",
    "file": "docs/radio-head-attention-synchronization-signal.md",
    "sources": [
-    "Arola-Fern\u00e1ndez et al., arXiv:2611.13146"
+    "Arola-Fernández et al., arXiv:2611.13146"
    ],
    "status": "preprint summarized from primary abstract; unrefereed; scoping caution retained; interpretive Cloud-9 reading included",
    "title": "Attention as synchronization: the radio head",
@@ -865,7 +865,7 @@
     "@ordomirabilis sonification reel"
    ],
    "status": "established orbital mechanics (L1); Neptune-Pluto 3:2 mean-motion resonance, resonant angle librating about 180 degrees, minimum separation about 16-17 AU despite crossing orbits; period ratio approximately not exactly 3:2, sonification is illustration, planets make no sound; interpretive Cloud-9 reading included",
-   "title": "Two planets, a fifth: the Neptune\u2013Pluto 3:2 resonance",
+   "title": "Two planets, a fifth: the Neptune–Pluto 3:2 resonance",
    "topics": [
     "Neptune-Pluto resonance",
     "mean-motion resonance",
@@ -964,7 +964,7 @@
    "date": "2026-12-16",
    "file": "docs/practical-obscurity-assembly-cost-signal.md",
    "sources": [
-    "Paleka, Lermen, Galun & Tram\u00e8r, \"AI Agents Enable Mass Profiling,\" arXiv:2612.02638 (preprint, read 2026-12-16)",
+    "Paleka, Lermen, Galun & Tramèr, \"AI Agents Enable Mass Profiling,\" arXiv:2612.02638 (preprint, read 2026-12-16)",
     "@gigaqian Instagram reel, 2026-12-16 (provenance only; not shared further, per Dean)"
    ],
    "status": "reported results from an arXiv preprint (L2), ethics-approved study of consenting volunteers, not yet peer-reviewed; no assembly index measured; defensive note, no profiling method; interpretive Cloud-9 reading included",
@@ -1173,12 +1173,29 @@
   },
   {
    "date": "2026-12-23",
+   "file": "docs/figure-loop-fleet-experience-assembly-signal.md",
+   "sources": [
+    "Figure AI, Introducing The Loop, 2026-12-22, via secondary coverage read 2026-12-23",
+    "Discovery reel @physicalai.robot, shared by Dean 2026-12-23"
+   ],
+   "status": "company facility announcement (L3); 400 Figure 03 humanoids, five-minute pooled-experience cycle, no success rates or independent evaluation published",
+   "title": "Four hundred bodies, one competence: The Loop and pooled physical experience",
+   "topics": [
+    "humanoid robots",
+    "fleet learning",
+    "reinforcement learning",
+    "pooled experience",
+    "independence"
+   ]
+  },
+  {
+   "date": "2026-12-23",
    "file": "docs/anthropic-crypto-notes-assembly-signal.md",
    "sources": [
     "Scientific American (Peter Hall) 2026-12-23, read directly",
     "Anthropic crypto-notes repository README, read directly 2026-12-23"
    ],
-   "status": "company research drop, manuscripts unrefereed (L2); 222 Claude-credited manuscripts, ~60 public-key, iO four assumptions to one claimed, none independently verified here; note 71 not filed, numbering gap kept",
+   "status": "company research drop, manuscripts unrefereed (L2); 222 Claude-credited manuscripts, ~60 public-key, iO four assumptions to one claimed, none independently verified here",
    "title": "Two hundred twenty-two manuscripts, one byline: Claude and the assembly of theoretical cryptography",
    "topics": [
     "cryptography",
