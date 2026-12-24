@@ -49,7 +49,7 @@ _HERE = Path(__file__).resolve().parent
 # Repo layout first (test dropped into the repo), sandbox copy second.
 _SOURCE_DIRS = [
     Path("papers/cp_baryogenesis"),
-    _HERE.parent.parent / "papers" / "cp_baryogenesis",
+    _HERE.parent / "papers" / "cp_baryogenesis",
     _HERE.parent / "sources" / "cp_baryogenesis",
 ]
 
