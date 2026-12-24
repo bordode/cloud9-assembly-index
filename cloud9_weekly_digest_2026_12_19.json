@@ -1,0 +1,542 @@
+{
+  "manifest_metadata": {
+    "schema_version": "1.3.0",
+    "target_repository": "bordode/cloud9-assembly-index",
+    "handoff_pipeline": "Cloud9_Subhalo_Weekly_Sync",
+    "window_start_date": "2026-12-12",
+    "window_end_date": "2026-12-19",
+    "status": "ready_for_subhalo_commit",
+    "finalized_utc": "2026-12-19T16:21:21.883400+00:00"
+  },
+  "cumulative_tracking": {
+    "tracking_mode": "cumulative_new_github_additions",
+    "prior_committed_entries_through_dec_12_rollup": 101,
+    "entries_in_current_weekly_window": 44,
+    "cumulative_verified_science_entries_total": 145,
+    "domain_breakdown_current_window": {
+      "quantum_computing": 28,
+      "quantum_error_mitigation": 15,
+      "assembly_theory": 1
+    },
+    "prior_committed_github_additions": 9,
+    "new_github_additions_in_dec_19_handoff": 3,
+    "cumulative_new_github_additions_total": 12,
+    "new_github_additions": [
+      {
+        "filename": "cloud9_weekly_digest_2026_12_19.json",
+        "artifact_type": "structured_json_manifest",
+        "status": "ready_for_commit"
+      },
+      {
+        "filename": "README_weekly_update_2026_12_19.md",
+        "artifact_type": "evidence_bounded_markdown_documentation",
+        "status": "ready_for_commit"
+      },
+      {
+        "filename": "verify_weekly_sandbox_2026_12_19.py",
+        "artifact_type": "self_contained_python_verification_sandbox",
+        "status": "locally_verified"
+      }
+    ]
+  },
+  "evidence_boundary": {
+    "sandbox_execution_mode": "simulated",
+    "sandbox_hardware_backend": null,
+    "sandbox_live_qpu_shots": 0,
+    "sandbox_verified_locally": true,
+    "literature_entries_boundary": "Strictly labeled per entry (hardware_verified, institutional_hardware_program, simulated_benchmark, simulated_and_resource_estimation, simulated_and_hardware_audit, simulated_and_hardware_calibration, software_architecture_verified, theoretical_and_compiler_framework, theoretical_and_simulated, theoretical); zero unverified claims merged into canonical baselines."
+  },
+  "verified_sandbox_telemetry": {
+    "schema_version": "1.3.0",
+    "generated_utc": "2026-12-19T16:21:21.819804+00:00",
+    "evidence_boundary": {
+      "execution_mode": "simulated",
+      "hardware_backend": null,
+      "live_qpu_shots": 0,
+      "verified_locally": true
+    },
+    "checks": {
+      "ksg_tie_policy_separation": {
+        "fixture_type": "deterministic_tie_boundary_simulated",
+        "sample_size": 5,
+        "k": 2,
+        "nx_type1_strict": [
+          2,
+          2,
+          2,
+          0,
+          1
+        ],
+        "nx_type2_inclusive": [
+          3,
+          3,
+          3,
+          4,
+          4
+        ],
+        "policies_strictly_separated": true,
+        "mi_type1_nats": 0.883333,
+        "mi_type2_nats": -0.683333
+      },
+      "simplex_projection": {
+        "raw_has_unphysical_negatives": true,
+        "projected_non_negative": true,
+        "projected_trace_sum": 1.0,
+        "tvd_before": 0.02116,
+        "tvd_after": 0.01968,
+        "tvd_reduced": true
+      },
+      "dimensionless_assembly_and_cojas": {
+        "target_object_length": 8,
+        "minimal_assembly_steps": 3,
+        "invariant_under_clock_rescaling": true,
+        "cojas_ensemble_size_m": 4,
+        "cojas_reduced_value": 6,
+        "cojas_formula_verified": true
+      }
+    },
+    "all_checks_passed": true
+  },
+  "accumulated_science_entries": [
+    {
+      "id": "2026-12-13-102",
+      "date_logged": "2026-12-13",
+      "domain": "quantum_computing",
+      "title": "Superconducting Qubit Readout Reaches 99.4% Fidelity in 68 ns with 98.4% QND Fidelity",
+      "source": "University of Sherbrooke collaboration / SciTechDaily (Reported Dec 12, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "Protective coupling architecture suppresses state-mixing overlap under high-power microwave readout drives, achieving 99.4% assignment fidelity in 68 ns and 98.4% QND fidelity.",
+      "layman_blurb": "Physicists redesigned how a superconducting qubit connects to its readout resonator, identifying the qubit state 99.4% of the time in 68 nanoseconds while leaving it intact 98.4% of the time."
+    },
+    {
+      "id": "2026-12-13-103",
+      "date_logged": "2026-12-13",
+      "domain": "quantum_computing",
+      "title": "Double-Bracket Algorithmic Cooling Extends Entropy Removal to Quantum Coherence",
+      "source": "NTU Singapore / Communications Physics (DOI: 10.1038/s42005-026-02952-6; Reported Dec 13, 2026)",
+      "provenance": "theoretical_and_simulated",
+      "technical_blurb": "Dynamic double-bracket quantum flows extend algorithmic cooling beyond diagonal population purification to actively concentrate and preserve off-diagonal quantum coherence.",
+      "layman_blurb": "A dynamic double-bracket quantum algorithm goes beyond resetting qubits by actively protecting and sharpening fragile quantum coherence."
+    },
+    {
+      "id": "2026-12-13-104",
+      "date_logged": "2026-12-13",
+      "domain": "quantum_computing",
+      "title": "Project TINTO Launches Silicon-Grown GeSn Platform for Scalable Infrared Quantum Photonics",
+      "source": "CEA / PHELIQS (2026 ERC Consolidator Grant; Reported Dec 13, 2026)",
+      "provenance": "institutional_hardware_program",
+      "technical_blurb": "Engineers defect-free Germanium-Tin (GeSn) direct-bandgap semiconductors monolithically grown on silicon wafers for scalable infrared quantum photonics.",
+      "layman_blurb": "Backed by an ERC Consolidator Grant, Project TINTO grows defect-free Germanium-Tin crystals on standard silicon wafers to build scalable infrared photonic chips."
+    },
+    {
+      "id": "2026-12-13-105",
+      "date_logged": "2026-12-13",
+      "domain": "quantum_error_mitigation",
+      "title": "Parallel Embedding of Small Codes Cuts qLDPC Logical Error Rates by Up to 40x",
+      "source": "Friederike Butt, Mikhail D. Lukin et al., Harvard (arXiv:2612.17243v1; Reported Dec 13, 2026)",
+      "provenance": "simulated_benchmark",
+      "technical_blurb": "Aligning logical operators and detectors to embed compact magic-state cultivation codes inside high-rate qLDPC blocks implements T, CS, and CCZ gates with up to 8x lower spacetime volume and 40x lower logical error rate.",
+      "layman_blurb": "Harvard researchers embedded small magic-state codes directly inside high-efficiency qLDPC memory blocks, cutting logical error rates up to 40x and spacetime overhead up to 8x."
+    },
+    {
+      "id": "2026-12-13-106",
+      "date_logged": "2026-12-13",
+      "domain": "quantum_error_mitigation",
+      "title": "qSHIFT+ Density-Matrix Simulation Algorithm Scales with Inverse Bias Tolerance",
+      "source": "KAIST (arXiv:2612.16733v1; Reported Dec 12, 2026)",
+      "provenance": "theoretical",
+      "technical_blurb": "Auxiliary-gate signed-ensemble construction simulates open-system density-matrix dynamics with per-circuit gate complexity independent of both qubit count and number of Hamiltonian terms.",
+      "layman_blurb": "qSHIFT+ simulates noisy open quantum systems whose circuit cost depends on desired error tolerance rather than qubit count."
+    },
+    {
+      "id": "2026-12-13-107",
+      "date_logged": "2026-12-13",
+      "domain": "quantum_error_mitigation",
+      "title": "Sufficient Stability Conditions for Low-Temperature Stabilizer Phases Under Local Perturbations",
+      "source": "Budapest University of Technology and Economics (arXiv:2612.17294v1; Reported Dec 12, 2026)",
+      "provenance": "theoretical",
+      "technical_blurb": "f-factorization and removable-excitation criteria prove Gibbs-state Hilbert-space fragmentation that lower-bounds thermal memory lifetime exponentially in system size without macroscopic energy barriers.",
+      "layman_blurb": "Physicists proved conditions showing how certain qLDPC and 4D toric codes can act as self-correcting quantum memories resisting heat and local errors."
+    },
+    {
+      "id": "2026-12-14-108",
+      "date_logged": "2026-12-14",
+      "domain": "quantum_computing",
+      "title": "Convex Optimization Cuts Atom Heating During Optical-Tweezer Transport",
+      "source": "arXiv:2612.18225v1 / Quantum Zeitgeist (Published Dec 14, 2026)",
+      "provenance": "simulated_benchmark",
+      "technical_blurb": "Modeling AOD lensing and focus shifts in astigmatic optical-tweezer potentials, convex trajectory optimization builds smooth two-lobe velocity profiles outperforming shortcuts to adiabaticity.",
+      "layman_blurb": "Convex optimization designs smooth two-lobe laser-tweezer trajectories that prevent neutral-atom qubits from heating up when shuttled across a processor."
+    },
+    {
+      "id": "2026-12-14-109",
+      "date_logged": "2026-12-14",
+      "domain": "quantum_computing",
+      "title": "High-Resistance Granular Aluminum Films Exhibit Tenfold Deviation from Standard Superconductivity",
+      "source": "arXiv:2612.17653v1 / Quantum Zeitgeist (Published Dec 14, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "Microwave transmission spectroscopy at 12-16 mK across granular aluminum resonators up to 2.4e4 uOhm*cm revealed a tenfold departure from Mattis-Bardeen kinetic-inductance predictions.",
+      "layman_blurb": "Cryogenic tests on ultra-high-resistance granular aluminum resonators uncovered a tenfold departure from textbook superconductivity formulas."
+    },
+    {
+      "id": "2026-12-14-110",
+      "date_logged": "2026-12-14",
+      "domain": "quantum_computing",
+      "title": "PyQuantumKit Standardizes Cross-Platform Execution Across 14 Quantum Processors",
+      "source": "arXiv:2612.18730v1 / Quantum Zeitgeist (Published Dec 14, 2026)",
+      "provenance": "software_architecture_verified",
+      "technical_blurb": "Decouples circuit specification from vendor SDKs via extensible backend adapters and normalized RunResult schemas across 14 heterogeneous hardware and simulator backends.",
+      "layman_blurb": "PyQuantumKit provides a unified Python interface to run the same quantum program across 14 different processors and simulators without rewriting code."
+    },
+    {
+      "id": "2026-12-14-111",
+      "date_logged": "2026-12-14",
+      "domain": "quantum_computing",
+      "title": "Microwave Admittance Links Atomic Josephson Junctions to Superconducting Phase Geometry",
+      "source": "Princeton University & UCLA (arXiv:2612.18622; Reported Dec 14, 2026)",
+      "provenance": "theoretical",
+      "technical_blurb": "Deriving quantum Fisher information from microwave admittance establishes that physical phase variations modulate tunneling coupling to generate Josephson current.",
+      "layman_blurb": "Physicists showed how measuring microwave admittance in atomic-scale Josephson junctions directly probes superconducting quantum phase geometry."
+    },
+    {
+      "id": "2026-12-14-112",
+      "date_logged": "2026-12-14",
+      "domain": "quantum_computing",
+      "title": "ICFO Establishes Measurable Lower Bounds on Certified Work Output for Quantum Batteries",
+      "source": "Egle Pagliaro et al., ICFO (Reported Dec 14, 2026)",
+      "provenance": "theoretical",
+      "technical_blurb": "Operational certification framework computes tight lower bounds on extractable ergotropy from partial tomographic data without full state reconstruction.",
+      "layman_blurb": "ICFO researchers developed a method certifying the minimum usable energy stored in a quantum battery from incomplete measurements."
+    },
+    {
+      "id": "2026-12-14-113",
+      "date_logged": "2026-12-14",
+      "domain": "quantum_error_mitigation",
+      "title": "PanDEMonium Perturbed Parallel Detector Error Models Cut Belief-Propagation Logical Errors to 3%",
+      "source": "Rice University & ORNL (arXiv:2612.17800; Reported Dec 14, 2026)",
+      "provenance": "simulated_benchmark",
+      "technical_blurb": "Running parallel belief-propagation decoders with perturbed DEM priors breaks trapping-set symmetry, lowering error rates to 3% and cutting GARI iterations by 16%.",
+      "layman_blurb": "Giving parallel error-correction decoders slightly varied starting guesses avoids deadlocks, cuts logical errors to 3%, and speeds up convergence by 16%."
+    },
+    {
+      "id": "2026-12-14-114",
+      "date_logged": "2026-12-14",
+      "domain": "quantum_error_mitigation",
+      "title": "Alice & Bob Cat-Qubit Architecture Estimates 6,808 Physical Qubits for FeMoco Simulation",
+      "source": "Alice & Bob / Quantum Zeitgeist (Published Dec 14, 2026)",
+      "provenance": "simulated_and_resource_estimation",
+      "technical_blurb": "Exponential bit-flip suppression in bosonic cat qubits (1e-11 bit-flip rate) reduces FeMoco resource estimates to 6,808 physical qubits (8x-22x below surface-code baselines).",
+      "layman_blurb": "Using noise-biased cat qubits, Alice & Bob calculated simulating the FeMoco enzyme needs 6,808 physical qubits\u20148 to 22 times fewer than standard surface codes."
+    },
+    {
+      "id": "2026-12-15-115",
+      "date_logged": "2026-12-15",
+      "domain": "quantum_computing",
+      "title": "C12 Reports Carbon Nanotube Spin-Qubit Milestones Meeting qLDPC Charge-Noise Thresholds",
+      "source": "C12 / UCL / Quantum Computing Report (Published Dec 14, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "UCL measured charge noise of 0.026 +/- 0.002 ueV^2/Hz alongside a suspended carbon nanotube charge-qubit mediator with ~10x higher coherence than comparable silicon cavity qubits.",
+      "layman_blurb": "C12 demonstrated ultra-low charge noise in suspended carbon nanotube qubits meeting qLDPC simulation thresholds with roughly ten times longer coherence."
+    },
+    {
+      "id": "2026-12-15-116",
+      "date_logged": "2026-12-15",
+      "domain": "quantum_computing",
+      "title": "Atomically Thin hBN Flakes Preserve Microsecond Spin Coherence",
+      "source": "T. Clua-Provost, V. Jacques et al., CNRS (arXiv:2612.20563v1; Reported Dec 15, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "ODMR on boron-vacancy defects in atomically thin hBN preserves microsecond coherence and suppresses electron-spin-bath decoherence in thinner flakes.",
+      "layman_blurb": "Ultra-thin hexagonal boron nitride flakes keep quantum spin defects coherent for a full microsecond, enabling flexible 2D quantum sensors."
+    },
+    {
+      "id": "2026-12-15-117",
+      "date_logged": "2026-12-15",
+      "domain": "quantum_computing",
+      "title": "DLR Benchmarks SAXON Q SXQ8 Diamond NV-Center Quantum Computer Across Cryogenic-to-Room Temperatures",
+      "source": "DLR / SAXON Q / Quantum Zeitgeist (Published Dec 15, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "Full-temperature-range benchmarking on an 8-qubit electron-and-nuclear spin register built from two coupled NV centers.",
+      "layman_blurb": "German Aerospace Center scientists are benchmarking an 8-qubit diamond quantum processor operating from cryogenic up to room temperatures."
+    },
+    {
+      "id": "2026-12-15-118",
+      "date_logged": "2026-12-15",
+      "domain": "quantum_computing",
+      "title": "All-Optical Diamond NV-Center Magnetometry Maps 50 Hz Magnetic Fields Inside a Power Transformer",
+      "source": "F. Hidalgo, J. Casanova et al. (arXiv:2612.19333v1; Reported Dec 15, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "Wire-free all-optical NV sensing head mapped 50 Hz fields adjacent to high-voltage transformer windings to detect early insulation wear.",
+      "layman_blurb": "An all-optical diamond quantum magnetometer mapped 50 Hz fields inside a live laboratory transformer to spot insulation wear early."
+    },
+    {
+      "id": "2026-12-15-119",
+      "date_logged": "2026-12-15",
+      "domain": "quantum_computing",
+      "title": "UK ProQure and New Mexico Quantum Initiatives Commit GBP 14M and $42.5M to Fault-Tolerant Testbeds",
+      "source": "IQM / UKRI / New Mexico & Microsoft (Published Dec 14-15, 2026)",
+      "provenance": "institutional_hardware_program",
+      "technical_blurb": "GBP 14M IQM-led Edinburgh qLDPC testbed plus $42.5M New Mexico Quantum Applications Center targeting 50-to-100 logical qubits with Microsoft.",
+      "layman_blurb": "Major public-private testbeds launched in Edinburgh (GBP 14M) and Albuquerque ($42.5M) focused on fault-tolerant error correction."
+    },
+    {
+      "id": "2026-12-15-120",
+      "date_logged": "2026-12-15",
+      "domain": "quantum_error_mitigation",
+      "title": "Quantum Art Compresses Arbitrary n-Qubit Clifford Circuits to <=4 Native Multiqubit Gates",
+      "source": "Quantum Art / Quantum Computing Report (Published Dec 14, 2026)",
+      "provenance": "theoretical_and_compiler_framework",
+      "technical_blurb": "Reduces worst-case Clifford entangling gate scaling to <=4 native multiqubit gates (compressing ~1,500 two-qubit gates on 100 qubits to <=4 global gates).",
+      "layman_blurb": "Quantum Art's compiler collapses 100-qubit Clifford routines from ~1,500 gates into four or fewer simultaneous multiqubit operations."
+    },
+    {
+      "id": "2026-12-15-121",
+      "date_logged": "2026-12-15",
+      "domain": "quantum_error_mitigation",
+      "title": "Anchored Block Gibbs Denoising Cleans Utility-Scale IQP Circuit Samples Without Training",
+      "source": "Gennaro De Luca (arXiv:2612.17940v1; Reported Dec 15, 2026)",
+      "provenance": "simulated_benchmark",
+      "technical_blurb": "Training-free classical Markov-chain post-processing filter suppresses hardware sampling noise in utility-scale IQP bitstring outputs.",
+      "layman_blurb": "A fast, training-free statistical filter cleans up noisy bitstring samples from large IQP quantum circuits."
+    },
+    {
+      "id": "2026-12-15-122",
+      "date_logged": "2026-12-15",
+      "domain": "quantum_error_mitigation",
+      "title": "Rains' Bound Bounds Interconnect Multiplexing for High-Fidelity Modular Entanglement",
+      "source": "University of Toronto (arXiv:2612.19602v1; Reported Dec 15, 2026)",
+      "provenance": "theoretical_and_simulated",
+      "technical_blurb": "Memory-assisted entanglement protocols cut required physical optical interconnects between modular QPUs by >10x versus double-click protocols.",
+      "layman_blurb": "University of Toronto physicists showed memory-assisted entanglement can cut required optical links between modular quantum chips more than tenfold."
+    },
+    {
+      "id": "2026-12-15-123",
+      "date_logged": "2026-12-15",
+      "domain": "assembly_theory",
+      "title": "General Assembly Spaces Formalize Molecular Ensembles and Kekule Graph Minimization",
+      "source": "W. Bieniawski, S. Lukaszyk & P. Masierak (Preprints.org, DOI: 10.20944/preprints202612.1568.v1; Dec 15, 2026; non-peer-reviewed preprint)",
+      "provenance": "theoretical",
+      "technical_blurb": "Defines general assembly spaces minimizing MA over distinct molecular graphs (e.g., Kekule structures) and proves COJAS of an m-object ensemble equals composite assembly index minus 2(m-1).",
+      "layman_blurb": "A discrete-math preprint generalizes assembly spaces to molecules with multiple resonance structures and proves an exact collective assembly-index formula for multi-molecule ensembles."
+    },
+    {
+      "id": "2026-12-16-124",
+      "date_logged": "2026-12-16",
+      "domain": "quantum_computing",
+      "title": "Resonant X-Ray Reflectivity Resolves Buried Coordination Defects in Superconducting Josephson Junctions",
+      "source": "SLAC National Accelerator Laboratory / Physical Review Applied (DOI: 10.1103/lvjh-dxr8; Dec 15-16, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "Nondestructive SSRL resonant X-ray reflectivity mapped six-oxygen octahedral to four-oxygen tetrahedral coordination transitions across buried Al/AlOx/Al tunnel barriers.",
+      "layman_blurb": "SLAC scientists used tuned X-rays to peer inside buried superconducting qubit barriers and uncover atomic bonding shifts that limit lifetimes."
+    },
+    {
+      "id": "2026-12-16-125",
+      "date_logged": "2026-12-16",
+      "domain": "quantum_computing",
+      "title": "QuantumCT Acquires D-Wave's First Operational 17-Qubit Gate-Model Quantum Processor",
+      "source": "QuantumCT / D-Wave / The Quantum Insider (Published Dec 16, 2026)",
+      "provenance": "institutional_hardware_program",
+      "technical_blurb": "$15M agreement deploying D-Wave's inaugural 17-qubit gate-model superconducting system in New Haven for error-detection/correction benchmarking.",
+      "layman_blurb": "QuantumCT became the first customer for D-Wave's new gate-model quantum computer in a $15M deal deploying a 17-qubit system in New Haven."
+    },
+    {
+      "id": "2026-12-16-126",
+      "date_logged": "2026-12-16",
+      "domain": "quantum_computing",
+      "title": "SemiQon Licenses VTT Chip-Scale Electrical Coolers to Shrink Cryogenic Quantum Infrastructure",
+      "source": "SemiQon / VTT / Quantum Zeitgeist (Published Dec 16, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "Solid-state chip-scale electrical cooling generates localized sub-Kelvin cooling directly on silicon dies, reducing reliance on bulky dilution refrigerators.",
+      "layman_blurb": "SemiQon licensed on-chip electrical coolers aiming to shrink quantum cryogenic hardware from sedan-sized to suitcase-sized."
+    },
+    {
+      "id": "2026-12-16-127",
+      "date_logged": "2026-12-16",
+      "domain": "quantum_computing",
+      "title": "Sparrow Quantum Launches OPTIC Photonic Quantum Testing Hub in Copenhagen",
+      "source": "Sparrow Quantum / Innovation Fund Denmark (Published Dec 16, 2026)",
+      "provenance": "institutional_hardware_program",
+      "technical_blurb": "EUR 10.7M consortium establishing an open photonic qualification facility linking single-photon sources, PICs, and SNSPDs.",
+      "layman_blurb": "Sparrow Quantum leads a EUR 10.7M Copenhagen testing center to qualify light sources, chips, and detectors across the photonic supply chain."
+    },
+    {
+      "id": "2026-12-16-128",
+      "date_logged": "2026-12-16",
+      "domain": "quantum_computing",
+      "title": "Researchers Map Quantum Arithmetic Directly to Tensor-Product Matrix Operations",
+      "source": "Miguel Hernandez University / Scientific Reports (DOI: 10.1038/s41598-026-83473-8; Dec 16, 2026)",
+      "provenance": "theoretical",
+      "technical_blurb": "Maps 2- and 3-qubit binary arithmetic directly as matrix multiplications and Kronecker tensor products for compact operator representations.",
+      "layman_blurb": "Researchers mapped basic quantum binary arithmetic directly onto clean tensor-product matrix operations."
+    },
+    {
+      "id": "2026-12-16-129",
+      "date_logged": "2026-12-16",
+      "domain": "quantum_error_mitigation",
+      "title": "Xanadu Releases PennyLane 2.0 Open Beta with Integrated Real-Time QEC Backline Interface",
+      "source": "Xanadu / GlobeNewswire (Published Dec 16, 2026)",
+      "provenance": "software_architecture_verified",
+      "technical_blurb": "Compresses compilation of a 51-qubit, 5M-gate fault-tolerant circuit to ~3 minutes on a laptop while integrating Backline for real-time GPU/FPGA error correction.",
+      "layman_blurb": "Xanadu's PennyLane 2.0 shrinks fault-tolerant compilation from hours to minutes on a laptop and adds a live link to GPUs/FPGAs for error correction."
+    },
+    {
+      "id": "2026-12-16-130",
+      "date_logged": "2026-12-16",
+      "domain": "quantum_error_mitigation",
+      "title": "Reduced Quantum Register Method Simulates 65-Qubit Quantum Scrambling Within Two Standard Deviations of Ion-Trap Hardware",
+      "source": "T. L. Patti, M. Coudron & G. Evenbly (arXiv:2612.25068; Reported Dec 16, 2026)",
+      "provenance": "simulated_and_hardware_audit",
+      "technical_blurb": "Reduced-register tensor-network simulation reproduces up to 65-qubit scrambling, placing BlueQubit's 64-qubit trapped-ion result within 2 sigma of classical simulation.",
+      "layman_blurb": "A streamlined tensor-network method reproduced 65-qubit scrambling classically, showing a 64-qubit ion-trap benchmark sits within classical uncertainty margins."
+    },
+    {
+      "id": "2026-12-16-131",
+      "date_logged": "2026-12-16",
+      "domain": "quantum_error_mitigation",
+      "title": "Universal Source Compression Tightens Finite-Dimensional QKD Security Proofs Under High Channel Noise",
+      "source": "RIKEN / UTokyo / Kyushu Univ. (DOI: 10.1103/rvrf-btb1; Dec 16, 2026)",
+      "provenance": "theoretical",
+      "technical_blurb": "Universal classical-quantum source compression and Renyi entropy bounds yield tighter secret key rates at high depolarizing error rates.",
+      "layman_blurb": "Japanese researchers tightened QKD security proofs to guarantee higher secret key rates even over very noisy optical channels."
+    },
+    {
+      "id": "2026-12-17-132",
+      "date_logged": "2026-12-17",
+      "domain": "quantum_computing",
+      "title": "Constant-Rate Good qLDPC Quantum Tanner Codes Achieve Optimal Logarithmic Encoding Depth",
+      "source": "Lin Zhu et al. (arXiv:2612.26879v1 / Quantum Zeitgeist; Dec 17, 2026)",
+      "provenance": "theoretical",
+      "technical_blurb": "Reduces encoding to linear systems over rows/columns achieving optimal logarithmic depth and N(log N)^(1/2+o(1)) gate scaling, plus exact Gibbs state prep.",
+      "layman_blurb": "Encodes constant-rate quantum error-correcting codes in optimal logarithmic depth rather than long sequential circuits."
+    },
+    {
+      "id": "2026-12-17-133",
+      "date_logged": "2026-12-17",
+      "domain": "quantum_computing",
+      "title": "Parallelizing Multicontrolled Unitaries Reduces 2D Qubit Cascades to O(n log c) Depth Without Ancillas",
+      "source": "A. Bene Watts, C. R. Chen & J. W. Helton (arXiv:2612.27007v1; Dec 17, 2026)",
+      "provenance": "theoretical",
+      "technical_blurb": "Parallelizes 2D n x c grids of multicontrolled single-qubit unitaries to O(n log c) depth with zero ancilla qubits.",
+      "layman_blurb": "Reorganizes wide 2D grids of multicontrolled quantum gates to run in parallel at logarithmic depth without extra helper qubits."
+    },
+    {
+      "id": "2026-12-17-134",
+      "date_logged": "2026-12-17",
+      "domain": "quantum_computing",
+      "title": "IISc Enhances Quantum Interference Visibility via Pixelated SNSPD Photon-Number Resolution",
+      "source": "Indian Institute of Science (arXiv:2612.23972v1; Dec 17, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "Pixelated SNSPD PNR post-selection on weak coherent pulses improves HOM visibility and boosts MDI-QKD secret key rates and distance.",
+      "layman_blurb": "Counting exact photon numbers with pixelated superconducting detectors sharpens quantum interference for longer-range secure communications."
+    },
+    {
+      "id": "2026-12-17-135",
+      "date_logged": "2026-12-17",
+      "domain": "quantum_computing",
+      "title": "Moth Benchmarks Hybrid Quantum-AI Go Strategy Against Exact Classical Solvers",
+      "source": "Moth / The Quantum Insider (Published Dec 17, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "Pairs quantum hardware simulating magnetic-system board interactions with a classical AI move-selection agent in a verifiable solvable regime.",
+      "layman_blurb": "Moth turned the board game Go into a verifiable testbed combining quantum hardware with classical AI move selection."
+    },
+    {
+      "id": "2026-12-17-136",
+      "date_logged": "2026-12-17",
+      "domain": "quantum_computing",
+      "title": "Google Commits $11M to Seven Quantum Biology & Medicine Projects",
+      "source": "Google.org / The Quantum Insider (Published Dec 17, 2026)",
+      "provenance": "institutional_hardware_program",
+      "technical_blurb": "$10M across seven university projects plus $1M fellowships spanning quantum imaging, brain scanners, antibiotic resistance, and nuclear-spin anesthesia effects.",
+      "layman_blurb": "Google launched an $11M initiative funding seven university projects applying quantum sensors and computers to medicine and biology."
+    },
+    {
+      "id": "2026-12-17-137",
+      "date_logged": "2026-12-17",
+      "domain": "quantum_error_mitigation",
+      "title": "Google Quantum AI and Collaborators Propose Large-Scale Quantum Contextuality as a Hardware Benchmark",
+      "source": "Google Quantum AI & Rice Univ. / Quantum Zeitgeist (Published Dec 17, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "Uses large-scale nonlocal contextuality games as a rigorous hardware verification benchmark for nonclassical performance and error resilience.",
+      "layman_blurb": "Introduces large-scale contextuality games as a practical benchmark for verifying genuine quantum behavior on real chips."
+    },
+    {
+      "id": "2026-12-17-138",
+      "date_logged": "2026-12-17",
+      "domain": "quantum_error_mitigation",
+      "title": "Quantum Gate Control Protocol Pushes Measurements Near Decoherence Limits",
+      "source": "arXiv:2612.26147 / Quantum Zeitgeist (Published Dec 17, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "General gate control and characterization scheme boosts gate accuracy across architectures toward intrinsic hardware decoherence limits.",
+      "layman_blurb": "A broadly applicable control scheme tightens quantum gate accuracy right up against fundamental decoherence limits."
+    },
+    {
+      "id": "2026-12-18-139",
+      "date_logged": "2026-12-18",
+      "domain": "quantum_computing",
+      "title": "Superconducting Qubits Demonstrate Unbiased Quantum Dynamics Algorithm via Dyson Expansion & Random Sampling",
+      "source": "Xiao-Ming Zhang et al. / Quantum Zeitgeist (Reported Dec 18, 2026)",
+      "provenance": "hardware_verified",
+      "technical_blurb": "Combines Dyson expansion, leading-order rotation, and random circuit sampling on superconducting qubits with cost scaling in Hamiltonian strength rather than full simulation complexity.",
+      "layman_blurb": "Tests an unbiased quantum dynamics simulation method on superconducting qubits that lowers gate counts and avoids approximation bias."
+    },
+    {
+      "id": "2026-12-18-140",
+      "date_logged": "2026-12-18",
+      "domain": "quantum_computing",
+      "title": "PhiWorks Raises $2M Pre-Seed to Build Hardware-Agnostic Rottnest Quantum Kernel",
+      "source": "PhiWorks / Ground State Ventures / Quantum Zeitgeist (Published Dec 18, 2026)",
+      "provenance": "institutional_hardware_program",
+      "technical_blurb": "$2M pre-seed expands the Rottnest compilation and runtime kernel targeting cross-platform compatibility across fault-tolerant hardware.",
+      "layman_blurb": "Australian spin-out PhiWorks raised $2M to build a unified software kernel layer across different quantum hardware platforms."
+    },
+    {
+      "id": "2026-12-18-141",
+      "date_logged": "2026-12-18",
+      "domain": "quantum_computing",
+      "title": "Munich Quantum Valley Appoints ICFO Founder Lluis Torner as CEO Ahead of 2027 Industrial Push",
+      "source": "Munich Quantum Valley / Quantum Zeitgeist (Effective Dec 17; reported Dec 18, 2026)",
+      "provenance": "institutional_hardware_program",
+      "technical_blurb": "Leadership transition steering Munich Quantum Valley from fundamental lab research toward industrial quantum deployment starting in 2027.",
+      "layman_blurb": "Photonics pioneer Lluis Torner takes over Munich Quantum Valley to guide its 2027 industrial transition."
+    },
+    {
+      "id": "2026-12-18-142",
+      "date_logged": "2026-12-18",
+      "domain": "quantum_error_mitigation",
+      "title": "Two-Qubit Graybox Machine Learning Modeling Targets Device Error Reduction",
+      "source": "Quantum Zeitgeist (Published Dec 18, 2026)",
+      "provenance": "simulated_and_hardware_calibration",
+      "technical_blurb": "Combines physics-informed analytical system models with data-driven machine learning to characterize and suppress residual errors in two-qubit devices.",
+      "layman_blurb": "Pairs physics equations with machine learning to pinpoint and reduce stubborn errors inside two-qubit processors."
+    },
+    {
+      "id": "2026-12-19-143",
+      "date_logged": "2026-12-19",
+      "domain": "quantum_computing",
+      "title": "New Metric Shows Entanglement Reduces Lattice-Based Cryptographic Complexity",
+      "source": "Quantum Zeitgeist (Published Dec 19, 2026)",
+      "provenance": "simulated_benchmark",
+      "technical_blurb": "Entanglement-assisted decryption reduces lattice-based complexity to O(n log q), showing ~40% computational overhead reduction and increasing decryption success probability from 0.87 to 0.95 under moderate noise.",
+      "layman_blurb": "A new metric shows entanglement assistance cuts computational overhead by ~40% and lifts decryption success from 87% to 95% under moderate noise without weakening post-quantum assumptions."
+    },
+    {
+      "id": "2026-12-19-144",
+      "date_logged": "2026-12-19",
+      "domain": "quantum_error_mitigation",
+      "title": "EigenOrbit Reruns Quantum Resource Estimates for RSA-2048 and Lattice Attacks",
+      "source": "The Quantum Insider (Published Dec 18, 2026)",
+      "provenance": "simulated_and_resource_estimation",
+      "technical_blurb": "Scans 534,240 parameter choices confirming 1,399 logical qubits and 6.5B Toffoli gates for RSA-2048 (~2.4M physical qubits at 0.1% error rate; 1% error ceiling prevents scaling); no confirmed attacks on RSA-2048, ML-KEM, or ML-DSA.",
+      "layman_blurb": "Independent reruns confirm RSA-2048 remains uncracked and requires millions of physical qubits at 0.1% error rates\u2014with error rates at or above 1% preventing any scaling gain."
+    },
+    {
+      "id": "2026-12-19-145",
+      "date_logged": "2026-12-19",
+      "domain": "quantum_computing",
+      "title": "Istituto Officina dei Materiali Demonstrates Entanglement-Based Distributed Wavefunction Representation",
+      "source": "Quantum Zeitgeist (DOI: 10.1103/tc41-p8th; Published Dec 19, 2026)",
+      "provenance": "theoretical",
+      "technical_blurb": "Uses k-local Hamiltonians and symmetry-resolved Hilbert space structure so applying the Hamiltonian reduces to efficient local operations, identifying entanglement spectrum fragmentation as the key cost factor.",
+      "layman_blurb": "Shows how breaking complex many-body quantum simulations along entanglement boundaries lets multiple processors run them with minimal communication overhead."
+    }
+  ]
+}
