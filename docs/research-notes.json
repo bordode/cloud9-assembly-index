@@ -1153,7 +1153,41 @@
     "entropy production",
     "cosmology"
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "file": "docs/cyberwarbench-attack-assembly-cost-signal.md",
+   "sources": [
+    "Thoughtful Lab CyberWarBench report 2026-12-21, via secondary coverage read 2026-12-23; report not read firsthand",
+    "Discovery reel @gigaqian, shared by Dean 2026-12-23"
+   ],
+   "status": "startup benchmark, not peer-reviewed (L3); defensive note, no attack method; headline intrusion chain US$0.23, refusals make leaderboard not like-for-like",
+   "title": "When the intrusion chain costs a quarter: CyberWarBench and the price of assembling an attack",
+   "topics": [
+    "AI agents",
+    "cybersecurity benchmark",
+    "assembly cost",
+    "practical obscurity",
+    "defence"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "file": "docs/anthropic-crypto-notes-assembly-signal.md",
+   "sources": [
+    "Scientific American (Peter Hall) 2026-12-23, read directly",
+    "Anthropic crypto-notes repository README, read directly 2026-12-23"
+   ],
+   "status": "company research drop, manuscripts unrefereed (L2); 222 Claude-credited manuscripts, ~60 public-key, iO four assumptions to one claimed, none independently verified here; note 71 not filed, numbering gap kept",
+   "title": "Two hundred twenty-two manuscripts, one byline: Claude and the assembly of theoretical cryptography",
+   "topics": [
+    "cryptography",
+    "theoretical computer science",
+    "Lean proofs",
+    "AI authorship credit",
+    "validation bottleneck"
+   ]
   }
  ],
- "updated": "2026-12-21"
+ "updated": "2026-12-23"
 }
