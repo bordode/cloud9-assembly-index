@@ -100,9 +100,10 @@ class TestStatedInputs(unittest.TestCase):
                   "Published 2026-10-09",
                   "Research note — 2026-12-05"]:
             self.assertIn(s, t)
-        # Counts repeat identically in the Sources line.
-        self.assertEqual(t.count("111 children"), 2)
-        self.assertEqual(t.count("163 datasets"), 2)
+        # Counts repeat in the repeat-structure caveat and
+        # identically in the Sources line.
+        self.assertEqual(t.count("111 children"), 3)
+        self.assertEqual(t.count("163 datasets"), 3)
 
     def test_datasets_per_child_and_excess(self):
         self.assertEqual(N_DATASETS - N_CHILDREN, 52)

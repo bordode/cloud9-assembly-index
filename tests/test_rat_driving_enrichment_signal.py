@@ -124,7 +124,8 @@ class TestStatedInputs(unittest.TestCase):
         self.assertEqual(10 / 5, 2.0)
         self.assertEqual(10 / 50, 0.2)
         t = note_text()
-        self.assertNotIn("effect size", t)
+        self.assertIn("no group sizes, means, spreads, effect "
+                      "sizes, or p-values are given here", t)
         self.assertNotIn("%", t)
         self.assertNotRegex(t, r"p\s*[<=>]")
 

@@ -121,12 +121,12 @@ class TestStatedInputs(unittest.TestCase):
             self.assertIn(s, t)
 
     def test_date_and_only_numerals(self):
-        # 9 Nov -> 16 Dec 2026 is 37 days.  FLAG 1: the only
-        # numerals in the note are the publication date and
-        # Cloud-9's 9 (twice) -- no sigma, radius, or magnitude.
+        # 9 Nov -> 16 Dec 2026 is 37 days.  The only numerals
+        # are the publication date, Cloud-9's 9 (twice), and
+        # the L1 lane -- no sigma, radius, or magnitude.
         self.assertEqual((FETCHED - PUBLISHED).days, 37)
         self.assertEqual(re.findall(r"\d+", note_text()),
-                         ["9", "2026", "9", "9"])
+                         ["9", "2026", "9", "1", "9", "9"])
 
     def test_sign_demands_are_disjoint(self):
         # The checkable core: tension is negative pressure, the
@@ -310,16 +310,13 @@ class TestFramingGuards(unittest.TestCase):
         self.assertNotRegex(t, r"assembly index[^.]*\d")
 
     def test_lane_interpretive_and_attribution(self):
-        # FLAG 3 asserted at its true state: no lane marking
-        # and no "(interpretive)" tag, unlike house style --
-        # but attribution (authors, journal, date, quoted
-        # title) and a separate Cloud-9 reading heading are
-        # present.
+        # Lane marking and "(interpretive)" tag now present,
+        # with attribution (authors, journal, date, quoted
+        # title) and a separate Cloud-9 reading heading.
         t = note_text()
-        self.assertNotIn("Lane:", t)
-        self.assertNotRegex(t, r"\bL[123]\b")
-        self.assertIn("## Cloud-9 reading\n", t)
-        self.assertNotIn("(interpretive)", t)
+        self.assertIn("Lane: L1 for the published-paper result", t)
+        self.assertIn("## Cloud-9 reading (interpretive)\n", t)
+        self.assertIn("(interpretive)", t)
         self.assertIn("# A narrow wormhole no-go result in one "
                       "gravity model", t)
         self.assertIn("Source: Batic, Dutykh and Sukaiti", t)

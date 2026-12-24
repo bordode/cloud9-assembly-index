@@ -152,7 +152,11 @@ class TestStatedInputs(unittest.TestCase):
             self.assertAlmostEqual(
                 baseline * FOLD_FLOOR - baseline, gain, places=10)
         t = note_text()
-        self.assertNotRegex(t, r"baseline[^.]*\d")
+        self.assertIn("come without their denominators and "
+                      "baselines", t)
+        self.assertIn("are not stated here, and no uncertainty "
+                      "is quoted", t)
+        self.assertNotRegex(t, r"baseline (?:of|is|=)\s*\d")
         for s in ["mean fluorescence", "MFI", "percentage of "
                   "marker-positive", "flow cytometry"]:
             self.assertNotIn(s, t)
@@ -258,10 +262,10 @@ class TestAbsences(unittest.TestCase):
         t = note_text()
         self.assertEqual(set(re.findall(r"\d+(?:\.\d+)?%", t)),
                          {"30%"})
-        # FLAG 3 (restatement): reading drops the inequality.
+        # Restatement keeps the inequality.
         self.assertIn("greater than 50-fold", t)
-        self.assertIn("The 50-fold figure is a marker-expression "
-                      "ratio in vitro", t)
+        self.assertIn("The greater-than-50-fold figure is a "
+                      "marker-expression ratio in vitro", t)
 
 
 class TestFramingGuards(unittest.TestCase):

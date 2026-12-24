@@ -140,8 +140,11 @@ class TestStatedInputs(unittest.TestCase):
                                0.675)
         self.assertAlmostEqual(baseline + GAIN_RETENTION, 0.85)
         t = note_text()
-        for s in ["percentage points", "relative", "baseline",
-                  "accuracy", "chance"]:
+        self.assertIn("do not say whether they are relative gains "
+                      "or percentage-point gains", t)
+        self.assertIn("no baseline recall rate is given", t)
+        self.assertNotRegex(t, r"baseline[^.]*\d")
+        for s in ["accuracy", "chance"]:
             self.assertNotIn(s, t)
 
     def test_gain_ceiling_bounds_on_baseline(self):
