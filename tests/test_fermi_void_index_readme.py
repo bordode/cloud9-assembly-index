@@ -222,7 +222,9 @@ class FermiVoidIndexTest(unittest.TestCase):
                 self.assertEqual(score, float(row[4] or row[3]), row[0])
 
     def test_flag2_validated_wording_vs_manifest_pilot_status(self):
-        self.assertIn("⚠️ RECONSTRUCTED", self.readme)
+        self.assertNotIn("✅ VALIDATED", self.readme)
+        self.assertIn("RECONSTRUCTED", self.readme)
+        self.assertIn("observational validation pending", self.readme.lower())
         entry = next(e for e in self.manifest["entries"]
                      if e["entry_id"] == "C9-2026-ASTRO-011")
         # Manifest says reconstructed/synthetic, validation pending; README now agrees.
