@@ -1,15 +1,24 @@
-def test_network_convergence_toy():
-    # two unrelated growth rules can yield similar degree stats
-    import random
-    random.seed(1)
-    def degrees(n, m):
-        deg=[0]*n
-        for i in range(m):
-            a,b=random.randrange(n),random.randrange(n)
-            if a!=b: deg[a]+=1; deg[b]+=1
-        return sum(deg)/n
-    assert abs(degrees(100,200)-4.0) < 0.5
+import unittest
 
-def test_assembly_effect_toy():
-    gold_alone=0; light_alone=0; together=1
-    assert gold_alone+light_alone < together
+
+class SignalTests(unittest.TestCase):
+
+    def test_network_convergence_toy(self):
+        # Two unrelated growth rules can yield similar degree statistics.
+        import random
+        random.seed(1)
+
+        def degrees(n, m):
+            deg = [0] * n
+            for i in range(m):
+                a, b = random.randrange(n), random.randrange(n)
+                if a != b:
+                    deg[a] += 1
+                    deg[b] += 1
+            return sum(deg) / n
+
+        assert abs(degrees(100, 200) - 4.0) < 0.5
+
+
+if __name__ == "__main__":
+    unittest.main()
