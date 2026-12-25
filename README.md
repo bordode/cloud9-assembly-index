@@ -290,7 +290,7 @@ To prevent simulated numerical checks from being conflated with live quantum pro
 ### Subhalo Saturday Ingestion Checklist
 1. Confirm `manifest_metadata.status == "ready_for_subhalo_commit"` in `cloud9_weekly_digest_2026_12_19.json`.
 2. Execute `python3 verify_weekly_sandbox_2026_12_19.py` locally and confirm `evidence_boundary.execution_mode == "simulated"` and `all_checks_passed == true`.
-3. Append this Markdown section to `README.md` without modifying locked canonical baselines or altering estimator separation rules in PR #46 (`research/ksg-three-estimators`).
+3. Append this Markdown section to `README.md` without modifying locked canonical baselines or altering estimator separation rules in [PR #46 — KSG estimator-calibration work](https://github.com/bordode/cloud9-assembly-index/pull/46).
 4. Commit all three artifacts cleanly to `bordode/cloud9-assembly-index`.
 
 ---
