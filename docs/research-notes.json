@@ -1242,6 +1242,25 @@
     "circularity",
     "energy transfer"
    ]
+  },
+  {
+   "date": "2026-12-30",
+   "file": "docs/anonymous-langlands-lean-assembly-signal.md",
+   "sources": [
+    "constantterm/gln repository and README, read 2026-12-30",
+    "Andrew V. Sutherland, MIT verification page for constantterm/gln, updated 2026-12-30 15:40 UTC",
+    "Discovery reel @gigaqian, shared by Dean 2026-12-30"
+   ],
+   "status": "extraordinary anonymous Lean claim; 129,496 files and 18,164,373 lines verified from primary sources, Sutherland checks 6 of 8 passed with 2 con-ron no-verdicts and nothing rejected, statement-meaning audit of 37,779-line Challenge.lean open, no Langlands result claimed proved",
+   "title": "Eighteen million lines, one trusted surface: the anonymous Langlands Lean claim",
+   "topics": [
+    "Langlands program",
+    "Lean formalization",
+    "kernel verification",
+    "statement fidelity",
+    "validation assembly",
+    "anonymous proof claim"
+   ]
   }
  ],
  "updated": "2026-12-30"

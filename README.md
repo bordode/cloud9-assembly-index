@@ -297,6 +297,7 @@ To prevent simulated numerical checks from being conflated with live quantum pro
 
 ## Latest research note
 
+- **Note 75 (2026-12-30):** [Eighteen million lines, one trusted surface: the anonymous Langlands Lean claim](docs/anonymous-langlands-lean-assembly-signal.md) — primary-source audit of `constantterm/gln` (129,496 Lean files, 18,164,373 lines) and Andrew Sutherland's checks (6 of 8 passed, 2 no verdict, nothing rejected), with a worked audit toy in [`experiments/langlands_claim_audit.py`](experiments/langlands_claim_audit.py). Formal checks are strong; whether the author's 37,779-line statement surface means what its theorem names suggest remains open, so no Langlands result is claimed proved.
 - **Note 74 (2026-12-30):** [A loop the model forbids: causal sets, assembly, and postselected time travel](docs/causal-set-assembly-pctc-circularity-signal.md) — a circularity audit of assembly-weighted chronology protection, with a worked toy check in [`experiments/causal_assembly_circularity.py`](experiments/causal_assembly_circularity.py). Speculative synthesis is labelled; no time-travel evidence or measured CTC assembly index is claimed.
 
 ## Acknowledgments
