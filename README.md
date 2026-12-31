@@ -306,3 +306,47 @@ The Cloud-9 project was inspired by the work of Sara Walker and Lee Cronin on As
 ## License
 
 MIT — See [LICENSE](LICENSE) for details.
+
+---
+
+## C9 Assembly Index toy (`c9_assembly.py`)
+
+A small, testable Python toy for measuring the "assembly index" of token sequences
+(for example quantum circuit gate lists) and for generating simple causal sets.
+
+### What it is
+
+Assembly index here = the minimum number of join steps needed to build a sequence
+from its single-token units, where every intermediate product can be reused for free.
+
+- `assembly_index_exact(tokens)`: exact search, small inputs only (14 tokens or fewer).
+- `assembly_index_upper(tokens)`: greedy upper bound for longer inputs.
+- `circuit_tokens(gates)`: turns `[(name, qubits), ...]` into tokens.
+- `transitive_percolation(n, p, seed)`: random causal set (acyclic by construction).
+- `is_acyclic`, `n_relations`, `longest_chain`: basic poset checks.
+
+### What it is not
+
+- Not the molecular assembly index from Cronin and Walker's assembly theory.
+- Not evidence for time travel, chronology protection, or quantum gravity.
+- Causal sets are partial orders, so they cannot contain closed timelike curves.
+
+### Quick start
+
+```bash
+pip install pytest
+pytest -q
+```
+
+```python
+from c9_assembly import *
+print(assembly_index_exact("abababab"))   # 3
+gates = [("h", (1,)), ("cx", (1, 2)), ("cx", (0, 1)), ("h", (0,))]
+print(assembly_index_upper(circuit_tokens(gates)))
+```
+
+### Testing ideas
+
+1. Compare circuits (teleportation vs post-selected teleportation) over many seeds.
+2. Compare causal sets against random baselines with error bars, not single runs.
+3. Do not build the metric into the generator, or the result is circular.
