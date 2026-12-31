@@ -295,6 +295,10 @@ To prevent simulated numerical checks from being conflated with live quantum pro
 
 ---
 
+## Latest research note
+
+- **Note 74 (2026-12-30):** [A loop the model forbids: causal sets, assembly, and postselected time travel](docs/causal-set-assembly-pctc-circularity-signal.md) — a circularity audit of assembly-weighted chronology protection, with a worked toy check in [`experiments/causal_assembly_circularity.py`](experiments/causal_assembly_circularity.py). Speculative synthesis is labelled; no time-travel evidence or measured CTC assembly index is claimed.
+
 ## Acknowledgments
 
 The Cloud-9 project was inspired by the work of Sara Walker and Lee Cronin on Assembly Theory. AI contributors assist with simulation design, cross-domain analysis, theoretical framing, documentation, and research exploration. Dean leads the research program.
