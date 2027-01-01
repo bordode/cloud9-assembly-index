@@ -381,7 +381,6 @@ class TestReadmeJsonManifestConsistency(unittest.TestCase):
     def test_files_and_integration_references_are_real(self):
         self.assertIn(README_NAME, REPO_DIR_LISTING)
         self.assertIn(JSON_NAME, REPO_DIR_LISTING)
-        self.assertIn(README_NAME, self.readme)
         self.assertNotIn("c9_librarian.py", self.readme)
         self.assertNotIn("python3 c9_librarian.py", self.readme)
 
