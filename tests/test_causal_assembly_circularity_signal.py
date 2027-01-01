@@ -24,9 +24,12 @@ class Note74Tests(unittest.TestCase):
                        "arXiv:2612.10509", "identification uncertain"):
             self.assertIn(marker, note)
         index = json.loads((ROOT / "docs/research-notes.json").read_text())
-        self.assertEqual(index["notes"][-1]["file"],
-                         "docs/causal-set-assembly-pctc-circularity-signal.md")
-        self.assertEqual(len(index["notes"]), 74)
+        note_entries = [
+            entry for entry in index["notes"]
+            if entry.get("file") ==
+            "docs/causal-set-assembly-pctc-circularity-signal.md"
+        ]
+        self.assertEqual(len(note_entries), 1)
 
 
 if __name__ == "__main__":

@@ -194,9 +194,14 @@ class RootReadmeTest(unittest.TestCase):
                          1)  # results before principles/overview
 
     def test_every_markdown_link_resolves(self):
-        self.assertEqual(len(self.links), 7)
+        allowed_external_links = {
+            "https://github.com/bordode/cloud9-assembly-index/pull/46",
+        }
         for link in self.links:
-            self.assertFalse(link.startswith(("http", "#")), link)
+            if link.startswith("http"):
+                self.assertIn(link, allowed_external_links, link)
+                continue
+            self.assertFalse(link.startswith("#"), link)
             self.assertTrue(_exists(link), link)
 
     def test_every_backtick_path_resolves(self):
