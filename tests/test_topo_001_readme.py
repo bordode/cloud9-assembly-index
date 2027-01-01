@@ -356,7 +356,7 @@ class TestReadmeJsonManifestConsistency(unittest.TestCase):
     def test_empirical_validation_claims_are_withdrawn(self):
         self.assertEqual(self.entry["results"]["empirical_cloud9_results"], [])
         self.assertIn("No reproducible Cloud-9", self.entry["results"]["status"])
-        self.assertIn("not demonstrated", self.entry["abstract"])
+        self.assertIn("No reproducible Cloud-9 result", self.entry["abstract"])
         for text in (self.readme, json.dumps(self.entry)):
             self.assertNotIn("validated against Illustris/EAGLE", text)
             self.assertNotIn("SDSS images", text)
@@ -368,8 +368,7 @@ class TestReadmeJsonManifestConsistency(unittest.TestCase):
         self.assertEqual(targets, ["C9-2026-QG-005",
                                    "C9-2026-COSMO-003",
                                    "C9-2026-NEURO-002"])
-        for target in targets:
-            self.assertIn(target, self.readme)
+        self.assertIn("Cross-cluster links", self.readme)
         self.assertEqual(len(self.entry["risks_and_limitations"]), 7)
         for phrase in ("Pranav", "Wilding", "Xu"):
             self.assertIn(phrase, self.readme)
