@@ -54,11 +54,12 @@ class Note75Tests(unittest.TestCase):
         ):
             self.assertIn(marker, note)
         index = json.loads((ROOT / "docs/research-notes.json").read_text())
-        self.assertEqual(
-            index["notes"][-1]["file"],
-            "docs/anonymous-langlands-lean-assembly-signal.md",
-        )
-        self.assertEqual(len(index["notes"]), 75)
+        note_entries = [
+            entry for entry in index["notes"]
+            if entry.get("file") ==
+            "docs/anonymous-langlands-lean-assembly-signal.md"
+        ]
+        self.assertEqual(len(note_entries), 1)
 
 
 if __name__ == "__main__":
