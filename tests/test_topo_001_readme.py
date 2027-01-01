@@ -294,162 +294,96 @@ class TestReadmeJsonManifestConsistency(unittest.TestCase):
         cls.entry = json.loads(load_source(JSON_NAME))
         cls.manifest = json.loads(load_source(MANIFEST_NAME))
 
-    def test_header_score_confidence_layer_clusters(self):
-        self.assertIn("Layer 1 | Assembly Score: 0.89 | Confidence: 0.92",
-                      self.readme)
+    def test_header_scores_are_explicitly_historical(self):
+        self.assertIn("C9-2026-TOPO-001", self.readme)
+        self.assertIn("hypothesis / proposed validation", self.readme)
         self.assertEqual(self.entry["entry_id"], "C9-2026-TOPO-001")
-        self.assertEqual(self.entry["layer"], 1)
+        self.assertEqual(self.entry["research_status"],
+                         "hypothesis_proposed_validation")
         self.assertEqual(self.entry["assembly_score"], 0.89)
         self.assertEqual(self.entry["confidence"], 0.92)
+        self.assertIn("not calibrated probabilities", 
+                      self.entry["score_interpretation"])
+        self.assertIn("historical internal heuristic values", self.readme)
         self.assertEqual(self.entry["clusters"], [1, 3, 5, 6])
-        for cluster in (1, 3, 5, 6):
-            self.assertIn("**Cluster %d" % cluster, self.readme)
-        # Audit trail repeats the same two numbers in both files.
-        self.assertEqual(self.entry["audit_trail"]["score"], 0.89)
-        self.assertEqual(self.entry["audit_trail"]["confidence"], 0.92)
-        self.assertIn("**Score**: 0.89", self.readme)
-        self.assertIn("**Confidence**: 0.92", self.readme)
-        self.assertAlmostEqual(0.92 - 0.89, 0.03, places=12)
-        # FLAG: neither 0.89 nor 0.92 has stated components, weights or
-        # a formula in README, JSON or manifest -- they cannot be
-        # reproduced, only checked for cross-file agreement (above).
-        for text in (self.readme, json.dumps(self.entry)):
-            self.assertNotIn("0.89 =", text)
-            self.assertNotIn("weighted", text.lower())
 
-    def test_cycles_and_dates(self):
-        self.assertIn("**669 independent research cycles**", self.readme)
-        self.assertIn("Formalized 2026-08-23 from 669 AutoBaby research "
-                      "cycles", self.readme)
+    def test_cycle_count_is_not_misrepresented_as_replication(self):
         self.assertEqual(self.entry["source"]["cycles"], 669)
-        self.assertEqual(self.entry["date_discovered"], "2026-08-23")
+        self.assertIn("automated research cycles",
+                      self.entry["source"]["interpretation"])
+        self.assertIn("not a count of independent experiments",
+                      self.entry["source"]["interpretation"])
+        self.assertIn("not constitute 669 independent experiments",
+                      self.readme)
         self.assertEqual(self.entry["date_formalized"], "2026-08-23")
         self.assertEqual(self.entry["source"]["corpus_span"],
                          "2026-06-15 to 2026-08-23")
-        span = (date(2026, 8, 23) - date(2026, 6, 15)).days
-        self.assertEqual(span, 69)          # 70 days inclusive
-        self.assertAlmostEqual(669 / 70, 9.557143, places=6)
-        # FLAG: "independent" is unverifiable from the package -- no
-        # cycle log is in the directory, and the stated backend is a
-        # single small model plus fallback.  Asserted as transcribed.
-        self.assertEqual(self.entry["source"]["backend"],
-                         "llama3.2:1b + nemicron-550 fallback")
-        self.assertNotIn("cycle_log", " ".join(REPO_DIR_LISTING))
 
-    def test_pipeline_step_count(self):
-        # FLAG (count mismatch): heading says "5 Steps" but the diagram
-        # has 6 stages joined by 5 arrows, and the JSON methodology
-        # pipeline lists 6 items.  True counts asserted, not "fixed".
-        self.assertIn("### The Pipeline (5 Steps)", self.readme)
-        section = self.readme.split("### The Pipeline")[1].split("---")[0]
-        self.assertEqual(section.count("↓"), 5)
-        stages = [line.strip() for line in section.splitlines()
-                  if line.strip() and line.strip() not in ("```", "↓")
-                  and not line.startswith(" (5 Steps)")]
-        self.assertEqual(len(stages), 6)
-        self.assertEqual(len(self.entry["methodology"]["pipeline"]), 6)
-        self.assertIn("Persistent homology (H₀ + H₁ computation)", section)
-        # FLAG: H2 (voids) is never computed in either file, although
-        # the overview lists voids as part of the cosmic web.
-        self.assertIn("clusters, filaments, sheets, voids", self.readme)
-        self.assertNotIn("H₂", self.readme)
-        self.assertNotIn("H2", json.dumps(self.entry))
+    def test_pipeline_distinguishes_density_and_point_cloud_routes(self):
+        alternatives = self.entry["methodology"]["alternatives"]
+        self.assertEqual(len(alternatives), 2)
+        self.assertEqual(alternatives[0]["route"],
+                         "gridded_scalar_density_field")
+        self.assertIn("Cubical complex", alternatives[0]["construction"])
+        self.assertEqual(alternatives[1]["route"],
+                         "discrete_particle_or_galaxy_sample")
+        self.assertIn("Vietoris-Rips", alternatives[1]["construction"])
+        self.assertIn("not interchangeable",
+                      alternatives[1]["filtration"])
+        self.assertIn("Two distinct computational routes", self.readme)
+        self.assertIn("cubical complex", self.readme.lower())
 
-    def test_validation_plan_and_grid_arithmetic(self):
-        rows = re.findall(r"^\| [1-4] \|", self.readme, re.M)
-        self.assertEqual(len(rows), 4)
-        self.assertIn("TNG100-1 snapshot 99, 512³ density grid", self.readme)
-        self.assertIn("Expected correlation: **r > 0.75**", self.readme)
-        val = self.entry["cloud9_integration"]["validation_against_tng"]
-        self.assertEqual(val["snapshot"], "TNG100-1, snapshot 99 (z=0)")
-        self.assertEqual(val["expected_correlation"], "> 0.75 (Pearson)")
-        # 512^3 grid: voxel count and raw memory footprint.
-        self.assertEqual(512 ** 3, 134_217_728)
-        self.assertEqual(512 ** 3 * 4, 536_870_912)        # float32 bytes
-        self.assertEqual(512 ** 3 * 4 // 1024 ** 2, 512)   # = 512 MiB
-        self.assertEqual(512 ** 3 * 8 // 1024 ** 3, 1)     # float64 = 1 GiB
-        # r > 0.75 means r^2 > 0.5625 of variance, if it were measured.
-        self.assertAlmostEqual(0.75 ** 2, 0.5625, places=12)
-        # 2R_vir neighbourhood: 4x the area, 8x the volume of R_vir.
-        self.assertIn("2R_vir", self.readme)
-        self.assertEqual(2 ** 2, 4)
-        self.assertEqual(2 ** 3, 8)
-        self.assertIn("10^10 M_sun", val["halos"])
-        self.assertEqual(10 ** 10, 10_000_000_000)
+    def test_validation_protocol_is_pre_registered_and_reproducible(self):
+        plan = self.entry["validation_plan"]
+        self.assertEqual(len(plan), 7)
+        self.assertIn("Freeze simulation release", plan[0])
+        self.assertIn("density contrast", plan[1])
+        self.assertIn("Pre-register one primary", plan[2])
+        self.assertIn("matched Lambda-CDM controls", plan[4])
+        self.assertIn("held-out halos", plan[5])
+        self.assertIn("Only then test machine-learning", plan[6])
+        self.assertIn("r > 0.75", self.readme)
+        self.assertIn("planning target only", self.readme)
+        self.assertNotIn("Expected correlation:", self.readme)
 
-    def test_halo_count_discrepancy(self):
-        # FLAG (scope mismatch): validation block says "2000+ quiescent
-        # halos", but next_experiments[0] -- the actual first run --
-        # says 50 quiescent halos, a factor of >=40 smaller.  Neither
-        # number is derived anywhere; both asserted as printed.
-        val = self.entry["cloud9_integration"]["validation_against_tng"]
-        self.assertIn("2000+ quiescent halos", val["halos"])
-        self.assertIn("for 50 quiescent halos",
-                      self.entry["next_experiments"][0])
-        self.assertGreaterEqual(2000 / 50, 40)
-        self.assertEqual(len(self.entry["next_experiments"]), 4)
+    def test_unverified_halo_counts_are_not_asserted_as_results(self):
+        self.assertNotIn("validation_against_tng",
+                         self.entry["cloud9_integration"])
+        self.assertNotIn("2000+ quiescent halos", self.readme)
+        self.assertNotIn("for 50 quiescent halos", json.dumps(self.entry))
+        self.assertEqual(len(self.entry["validation_plan"]), 7)
 
-    def test_results_claimed_but_validation_still_planned(self):
-        # FLAG (internal tension, the entry's biggest): the abstract
-        # and results state validation/correlation as accomplished --
-        # "validated against Illustris/EAGLE simulations and SDSS
-        # observational catalogs", "Filament persistence correlates
-        # with halo assembly history in IllustrisTNG", SDSS images
-        # "recover known supercluster topology" -- while the README
-        # validation plan, the "> 0.75" *expected* correlation, the
-        # next_experiments list and "Next review: upon completion of
-        # TNG100-1 persistence correlation experiment" all put the
-        # test in the future.  No measured r value appears anywhere.
-        self.assertIn("validated against Illustris/EAGLE",
-                      self.entry["abstract"])
-        self.assertIn("correlates with halo assembly history",
-                      self.entry["results"]["simulation_validation"])
-        self.assertIn("recover known supercluster topology",
-                      self.entry["results"]["observational_agreement"])
-        self.assertIn("Next review: upon completion of TNG100-1 "
-                      "persistence correlation experiment", self.readme)
-        self.assertIn("Hypothesis:", self.readme)
+    def test_empirical_validation_claims_are_withdrawn(self):
+        self.assertEqual(self.entry["results"]["empirical_cloud9_results"], [])
+        self.assertIn("No reproducible Cloud-9", self.entry["results"]["status"])
+        self.assertIn("not demonstrated", self.entry["abstract"])
         for text in (self.readme, json.dumps(self.entry)):
-            self.assertIsNone(re.search(r"r\s*=\s*0\.\d", text))
-            self.assertIsNone(re.search(r"Pearson r of 0\.\d", text))
+            self.assertNotIn("validated against Illustris/EAGLE", text)
+            self.assertNotIn("SDSS images", text)
+            self.assertNotRegex(text, r"Pearson r of 0\.\d")
 
-    def test_cross_links_risks_references(self):
+    def test_cross_links_risks_and_references_are_consistent(self):
         links = self.entry["cross_cluster_links"]
-        self.assertEqual([x["target"] for x in links],
-                         ["C9-2026-QG-005", "C9-2026-COSMO-003",
-                          "C9-2026-NEURO-002"])
-        for link in links:
-            self.assertIn(link["target"], self.readme)
-        risks_section = self.readme.split("### Risks")[1].split("---")[0]
-        self.assertEqual(len(re.findall(r"^[1-4]\. \*\*", risks_section,
-                                        re.M)), 4)
-        self.assertEqual(len(self.entry["risks_and_limitations"]), 4)
-        self.assertIn("O(n³)", self.readme)
-        self.assertIn("O(n^3)", self.entry["risks_and_limitations"][0])
-        refs = self.entry["references"]
-        self.assertEqual(len(refs), 4)
-        years = [int(re.search(r"\((\d{4})\)", r).group(1)) for r in refs]
-        self.assertEqual(years, [2011, 2019, 2017, 2017])
-        # FLAG: the README has no references section at all, although
-        # its audit rationale leans on "peer-reviewed precedent" --
-        # the four citations exist only in the JSON.
-        self.assertIn("peer-reviewed precedent", self.readme)
-        self.assertNotIn("DisPerSE", self.readme)
-        self.assertNotIn("Pranav", self.readme)
+        targets = [x["target"] for x in links]
+        self.assertEqual(targets, ["C9-2026-QG-005",
+                                   "C9-2026-COSMO-003",
+                                   "C9-2026-NEURO-002"])
+        for target in targets:
+            self.assertIn(target, self.readme)
+        self.assertEqual(len(self.entry["risks_and_limitations"]), 7)
+        for phrase in ("Pranav", "Wilding", "Xu"):
+            self.assertIn(phrase, self.readme)
+        self.assertEqual(len(self.entry["references"]), 3)
+        for reference in self.entry["references"]:
+            self.assertIn("doi", reference)
+            self.assertTrue(reference["doi"])
 
-    def test_files_and_integration_references(self):
-        # FLAG: Files table lists `README.md`, but the actual file is
-        # C9-2026-TOPO-001_README.md; and "How to Integrate" invokes
-        # c9_librarian.py, which is not in the repo directory (no code
-        # files there at all beyond a startup shell script).
-        self.assertIn("| `README.md` | This document |", self.readme)
+    def test_files_and_integration_references_are_real(self):
         self.assertIn(README_NAME, REPO_DIR_LISTING)
-        self.assertNotIn("README.md", REPO_DIR_LISTING)
-        self.assertIn("python3 c9_librarian.py --index "
-                      "C9-2026-TOPO-001.json", self.readme)
-        self.assertNotIn("c9_librarian.py", REPO_DIR_LISTING)
         self.assertIn(JSON_NAME, REPO_DIR_LISTING)
-        self.assertEqual(len(REPO_DIR_LISTING), 8)
+        self.assertIn(README_NAME, self.readme)
+        self.assertNotIn("c9_librarian.py", self.readme)
+        self.assertNotIn("python3 c9_librarian.py", self.readme)
 
     def test_manifest_arithmetic_and_rank(self):
         entries = self.manifest["entries"]
@@ -473,7 +407,6 @@ class TestReadmeJsonManifestConsistency(unittest.TestCase):
         self.assertEqual((topo["score"], topo["cycles"], topo["layer"],
                           topo["clusters"], topo["file"]),
                          (0.89, 669, 1, [1, 3, 5, 6], JSON_NAME))
-        # TOPO-001 is 3rd of 5 by score, 1st by cycles.
         scores = sorted((e["score"] for e in entries), reverse=True)
         self.assertEqual(scores, [0.93, 0.91, 0.89, 0.84, 0.71])
         self.assertEqual(scores.index(0.89), 2)
@@ -704,17 +637,12 @@ class TestDensityFiltrationDirection(unittest.TestCase):
         self.assertEqual(bars, [(2.0, -math.inf)])
         readme = load_source(README_NAME)
         entry = json.loads(load_source(JSON_NAME))
-        self.assertIn("Filtration (sublevel sets of density field)", readme)
-        self.assertIn("Sublevel sets of density field via Vietoris-Rips "
-                      "or alpha-complexes",
-                      entry["methodology"]["pipeline"][1])
-        # FLAG (construction conflation): sublevel sets belong to a
-        # cubical complex on a grid; Vietoris-Rips/alpha complexes
-        # belong to a point cloud.  The pipeline step offers them as
-        # interchangeable alternatives for the same filtration, and
-        # the validation plan then names CubicalRipser -- the two
-        # constructions give different diagrams (cf. chain test).
-        self.assertIn("Ripser / CubicalRipser", readme)
+        self.assertIn("decreasing superlevel filtration of density contrast", readme)
+        self.assertIn("gridded_scalar_density_field",
+                      json.dumps(entry["methodology"]))
+        self.assertIn("discrete_particle_or_galaxy_sample",
+                      json.dumps(entry["methodology"]))
+        self.assertNotIn("pipeline", entry["methodology"])
 
     def test_smoothing_reduces_peak_saddle_contrast(self):
         # Kernel-bias risk in miniature: one pass of neighbour
