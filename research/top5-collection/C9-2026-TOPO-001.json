@@ -1,10 +1,14 @@
 {
   "entry_id": "C9-2026-TOPO-001",
   "collection": "C9-COLLECTION-2026-TOPOLOGY",
-  "title": "Topological Data Analysis of Cosmic Web Filaments via Persistent Homology",
+  "title": "Topological Data Analysis of Cosmic Web Structure via Persistent Homology",
   "layer": 1,
   "assembly_score": 0.89,
   "confidence": 0.92,
+  "score_interpretation": "Historical internal heuristic values only; not calibrated probabilities, empirical confidence intervals, or measures of evidence for the Cloud-9 A_c hypothesis.",
+  "research_status": "hypothesis_proposed_validation",
+  "audit_date": "2027-01-01",
+  "audit_summary": "Persistent homology has peer-reviewed applications to cosmological density fields and cosmic-web structure. The proposed association between a topological descriptor and the Cloud-9 Cosmological Assembly Index (A_c) is not demonstrated by the evidence recorded in this entry.",
   "clusters": [
     1,
     3,
@@ -17,78 +21,114 @@
     "type": "autobaby_synthesis",
     "cycles": 669,
     "backend": "llama3.2:1b + nemicron-550 fallback",
-    "corpus_span": "2026-06-15 to 2026-08-23"
+    "corpus_span": "2026-06-15 to 2026-08-23",
+    "interpretation": "The cycle count describes automated synthesis activity; it is not a count of independent experiments, peer-reviewed replications, or empirical validations."
   },
-  "abstract": "We synthesize 669 independent research cycles into a formal Cloud-9 entry demonstrating that persistent homology applied to cosmological density fields yields a robust, multi-scale topological descriptor of cosmic web filaments. Birth-death persistence pairs (b,d) in H1 encode filament longevity and connectivity, providing a natural bridge between geometric large-scale structure and the Cosmological Assembly Index (A_c). Persistence images offer machine-learning-ready representations validated against Illustris/EAGLE simulations and SDSS observational catalogs.",
+  "abstract": "This entry proposes testing whether persistent-homology descriptors of a cosmological density field add explanatory or predictive information about the Cloud-9 Cosmological Assembly Index (A_c). Persistent homology is an established mathematical method with peer-reviewed cosmological applications. No reproducible Cloud-9 result establishing an A_c correlation, an expected correlation magnitude, or an observational validation is supplied in this entry.",
+  "evidence_status": {
+    "established": "Persistent homology can characterize multiscale topology in specified cosmological density fields and simulations.",
+    "hypothesis": "A pre-registered topological descriptor measured around halos may be associated with A_c.",
+    "not_demonstrated": [
+      "A_c is proportional to summed H1 persistence within 2 R_vir.",
+      "High-A_c or pre-transition halos preferentially occupy high-persistence filament junctions.",
+      "The Pearson correlation between persistence and A_c exceeds 0.75.",
+      "The proposed descriptor has been validated against Illustris/EAGLE and SDSS in this project.",
+      "Persistence images improve SNN or other classifier performance for halo-state classification."
+    ]
+  },
   "methodology": {
-    "pipeline": [
-      "Density estimation: Gaussian/adaptive kernel smoothing of N-body particle distributions or galaxy redshift surveys",
-      "Filtration construction: Sublevel sets of density field via Vietoris-Rips or alpha-complexes",
-      "Persistent homology computation: Track H0 (connected components) and H1 (1-cycles / filament loops) across scales",
-      "Persistence diagram extraction: Each (b,d) pair quantifies a topological feature's lifespan",
-      "Persistence image generation: Kernel density estimate on diagram for noise-robust ML input",
-      "Cross-validation: Compare topological signatures against IllustrisTNG halo merger trees and geometric filament finders (DisPerSE, Nexus)"
+    "alternatives": [
+      {
+        "route": "gridded_scalar_density_field",
+        "construction": "Cubical complex on a documented density or density-contrast grid.",
+        "filtration": "Specify superlevel or sublevel convention, sign, threshold parameter and boundary conditions before analysis."
+      },
+      {
+        "route": "discrete_particle_or_galaxy_sample",
+        "construction": "Explicit point-cloud filtration, such as distance-to-measure, alpha-complex or Vietoris-Rips.",
+        "filtration": "Specify sampling, metric, scale parameter and statistical treatment. Do not treat this as interchangeable with a cubical density-field filtration."
+      }
     ],
-    "key_metrics": {
-      "persistence": "d - b (filament robustness)",
-      "total_persistence": "Sum over all H1 features per halo/volume",
-      "bottleneck_distance": "Stability measure between persistence diagrams",
-      "Wasserstein_distance": "Finer-grained diagram comparison"
-    }
+    "interpretation": {
+      "beta0": "Connected components.",
+      "beta1": "Loops/tunnels; not automatically individual filaments or a direct measure of filament length or dynamical importance.",
+      "beta2": "Enclosed cavities."
+    },
+    "metrics_to_pre_register": [
+      "Exact persistence summary and homology dimension",
+      "Density estimator and density-contrast convention",
+      "Smoothing kernel and scale",
+      "Grid resolution or point-cloud sampling",
+      "Halo-centred aperture and boundary conditions",
+      "Units, normalization and treatment of low-density regions"
+    ]
   },
   "results": {
-    "simulation_validation": "Filament persistence correlates with halo assembly history in IllustrisTNG; high-persistence filaments trace major merger channels",
-    "observational_agreement": "SDSS-based persistence images recover known supercluster topology (e.g., Sloan Great Wall, Laniakea boundary)",
-    "novel_insight": "Filament persistence serves as a proxy for A_c in large-scale structure — the more persistent a filament, the higher the assembly complexity of the halos it connects"
+    "empirical_cloud9_results": [],
+    "status": "No reproducible Cloud-9 persistence-versus-A_c result is recorded in this entry.",
+    "historical_target": "Pearson r > 0.75 (planning target only; not an observed result or evidence-based forecast)."
   },
   "cloud9_integration": {
-    "ac_relevance": "Topological persistence provides a geometric-complexity measure complementary to A_c. We hypothesize A_c(halo) ∝ Σ_persistence(H1 in 2R_vir neighborhood). Pre-transition halos (quiescent, high A_c) sit at junctions of high-persistence filaments.",
-    "snn_implementation": "Persistence images can be fed into the Lava-based SNN as spike-encoded 2D feature maps, with each pixel's intensity mapped to firing rate. This bridges Cluster 5 (TDA) and Cluster 6 (neuromorphic).",
-    "validation_against_tng": {
-      "snapshot": "TNG100-1, snapshot 99 (z=0)",
-      "halos": "2000+ quiescent halos with stellar mass > 10^10 M_sun",
-      "test": "Bootstrap correlation between total H1 persistence within 2R_vir and A_c score",
-      "expected_correlation": "> 0.75 (Pearson)"
-    }
+    "ac_relevance": "Potential complementary descriptor; association with A_c remains untested.",
+    "proposed_hypothesis": "Test whether a pre-specified topological summary measured in a defined halo-centred region is associated with A_c and adds out-of-sample value beyond halo mass, concentration, environment and merger history.",
+    "snn_implementation": "Persistence-image/SNN processing is a future experiment only. Require leakage-safe splits, transparent baselines, ablations and held-out evaluation before claiming benefit or integrating it."
   },
+  "validation_plan": [
+    "Freeze simulation release, snapshot, cosmology, halo selection, A_c version, aperture and inclusion criteria.",
+    "Specify density estimator, density contrast, smoothing, resolution, boundary conditions and filtration.",
+    "Pre-register one primary persistence descriptor and explain its physical interpretation.",
+    "Test numerical stability against resolution, smoothing, mass assignment, sample size and aperture.",
+    "Use matched Lambda-CDM controls or appropriate phase-randomized realizations; account for relevant halo and environmental covariates.",
+    "Evaluate incremental value on held-out halos or independent realizations; report effect sizes, uncertainty, calibration and multiple-testing corrections.",
+    "Only then test machine-learning or SNN classifiers against simpler baselines."
+  ],
+  "risks_and_limitations": [
+    "H1 classes represent loops/tunnels in the chosen filtration and are not automatically equivalent to individual cosmic filaments.",
+    "Different density-field and point-cloud filtrations answer different questions and must not be conflated.",
+    "Density estimation, smoothing, resolution, sampling and boundary conditions can alter persistence measurements.",
+    "Simulation periodic boundaries must not be assumed for isolated halo cutouts without justification.",
+    "A correlation may be confounded by halo mass, concentration, environment, merger history or shared underlying variables.",
+    "Exploration of many apertures, thresholds and metrics creates multiple-testing and selection-bias risks.",
+    "No causal direction is established by correlation."
+  ],
   "cross_cluster_links": [
     {
       "target": "C9-2026-QG-005",
-      "relation": "Barontini entropic-time experiment provides discrete-order substrate for filtration construction"
+      "relation": "Analogy/proposed mathematical connection only; no validated physical equivalence established."
     },
     {
       "target": "C9-2026-COSMO-003",
-      "relation": "Sgr A* wind cavity topology can be characterized by persistent H1 in MHD simulations"
+      "relation": "Possible application of TDA to MHD simulation fields; requires a separately specified observable and validation."
     },
     {
       "target": "C9-2026-NEURO-002",
-      "relation": "Frontal aslant tract white-matter connectivity maps share persistent-homology structure with cosmic web"
+      "relation": "Cross-domain methodological analogy; not evidence of a shared physical mechanism."
     }
   ],
-  "risks_and_limitations": [
-    "Computational cost of persistent homology scales as O(n^3) for naive implementations; Ripser/CubicalRipser required for cosmological volumes",
-    "Density estimation kernel choice introduces bias in persistence diagrams",
-    "Observational redshift-space distortions can artificially inflate/depress persistence",
-    "Causal direction unclear: do high-persistence filaments cause high A_c, or vice versa?"
-  ],
-  "next_experiments": [
-    "Run Ripser on TNG100-1 density grid (512^3) for 50 quiescent halos; correlate total persistence with A_c",
-    "Compare DisPerSE geometric filaments vs persistent-homology filaments for same volume — quantify overlap",
-    "Train SNN on persistence images of quiescent vs star-forming halos; measure classification accuracy",
-    "Apply to DESI DR1 data when available; test predictive power for halo mass given filament topology"
-  ],
   "references": [
-    "Sousbie, T. et al. — DisPerSE: robust structure identification (2011)",
-    "Xu et al. — Probing the Cosmic Web with Persistent Homology (2019)",
-    "Pranav et al. — Topology of the Cosmic Web (2017)",
-    "Otter et al. — A roadmap for the computation of persistent homology (2017)"
+    {
+      "citation": "Pranav et al. (2017), The topology of the cosmic web in terms of persistent Betti numbers, MNRAS.",
+      "doi": "10.1093/mnras/stw2862",
+      "supports": "Density-field filtrations and persistent Betti-number methods in cosmology."
+    },
+    {
+      "citation": "Wilding et al. (2021), Persistent homology of the cosmic web – I. Hierarchical topology in Lambda-CDM cosmologies, MNRAS 507, 2968–2990.",
+      "doi": "10.1093/mnras/stab2326",
+      "supports": "TDA applied to evolving cosmic-web structure in Lambda-CDM simulations."
+    },
+    {
+      "citation": "Xu et al. (2019), Finding cosmic voids and filament loops using topological data analysis, Astronomy and Computing 27, 34–52.",
+      "doi": "10.1016/j.ascom.2019.02.003",
+      "supports": "TDA method for voids and filament loops in simulated and observational datasets."
+    }
   ],
   "audit_trail": {
-    "auditor": "c9_hypothesis_debate_module",
-    "score": 0.89,
-    "layer_assignment": "Layer 1 (established physics + mathematical framework)",
-    "key_risk": "Computational scaling limits for full-box TNG runs",
-    "confidence": 0.92,
-    "rationale": "Persistent homology is a mature mathematical field with well-defined stability theorems. Application to cosmology has peer-reviewed precedent. The A_c bridge is speculative but testable. 669 independent research cycles provide strong synthetic coverage."
+    "auditor": "repository research audit",
+    "original_score": 0.89,
+    "original_confidence": 0.92,
+    "score_status": "Historical heuristic; calibration and empirical meaning not established.",
+    "original_rationale_status": "The original rationale relied on mature mathematics and cosmological precedent but overextended those facts to imply support for the speculative A_c bridge.",
+    "audit_outcome": "Retain as a testable hypothesis; remove unsupported claims of completed validation and predictive results.",
+    "next_review": "After a reproducible TNG analysis with code, dataset identifiers, outputs and independent checks."
   }
 }
