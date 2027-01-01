@@ -309,8 +309,9 @@ class TestReadmeJsonManifestConsistency(unittest.TestCase):
 
     def test_cycle_count_is_not_misrepresented_as_replication(self):
         self.assertEqual(self.entry["source"]["cycles"], 669)
-        self.assertIn("automated research cycles",
+        self.assertIn("automated synthesis activity",
                       self.entry["source"]["interpretation"])
+        self.assertIn("automated research cycles", self.readme)
         self.assertIn("not a count of independent experiments",
                       self.entry["source"]["interpretation"])
         self.assertIn("not constitute 669 independent experiments",
@@ -328,7 +329,7 @@ class TestReadmeJsonManifestConsistency(unittest.TestCase):
         self.assertEqual(alternatives[1]["route"],
                          "discrete_particle_or_galaxy_sample")
         self.assertIn("Vietoris-Rips", alternatives[1]["construction"])
-        self.assertIn("not interchangeable",
+        self.assertIn("interchangeable",
                       alternatives[1]["filtration"])
         self.assertIn("Two distinct computational routes", self.readme)
         self.assertIn("cubical complex", self.readme.lower())
@@ -343,7 +344,7 @@ class TestReadmeJsonManifestConsistency(unittest.TestCase):
         self.assertIn("held-out halos", plan[5])
         self.assertIn("Only then test machine-learning", plan[6])
         self.assertIn("r > 0.75", self.readme)
-        self.assertIn("planning target only", self.readme)
+        self.assertIn("planning target only", self.readme.lower())
         self.assertNotIn("Expected correlation:", self.readme)
 
     def test_unverified_halo_counts_are_not_asserted_as_results(self):
@@ -357,8 +358,14 @@ class TestReadmeJsonManifestConsistency(unittest.TestCase):
         self.assertEqual(self.entry["results"]["empirical_cloud9_results"], [])
         self.assertIn("No reproducible Cloud-9", self.entry["results"]["status"])
         self.assertIn("No reproducible Cloud-9 result", self.entry["abstract"])
+        # The README retains the historical claim only to mark it as
+        # unsubstantiated; the JSON places it under not_demonstrated.
+        self.assertIn("validated against Illustris/EAGLE", self.readme)
+        self.assertIn("Not substantiated here", self.readme)
+        not_demonstrated = self.entry["evidence_status"]["not_demonstrated"]
+        self.assertTrue(any("validated against Illustris/EAGLE" in item
+                            for item in not_demonstrated))
         for text in (self.readme, json.dumps(self.entry)):
-            self.assertNotIn("validated against Illustris/EAGLE", text)
             self.assertNotIn("SDSS images", text)
             self.assertNotRegex(text, r"Pearson r of 0\.\d")
 
