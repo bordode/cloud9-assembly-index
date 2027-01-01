@@ -1,106 +1,95 @@
-module: “emergent-topology” extension for Cloud-9
+# Cloud-9 topology: mathematical audit and research direction
 
-(ceRu₄Sn₆ result → direct observable you can compute on your 128³ grid)
+**Status: the former Chern-marker proposal is deprecated and must not be used as a scientific measurement.**  
+**Scope:** documentation correction only. No production estimator, cosmological parameter, or reported Assembly Index result is changed.
 
----
+## Executive finding
 
-1.  Physics translation
+The earlier `chern_marker_3d(rho)` proposal attempted to calculate a three-dimensional Chern marker directly from a normalized scalar density grid. That construction is not a Chern marker, does not calculate Berry curvature, and has no justified threshold. Do not run it, report its output as a topological invariant, or use it to flag Cloud-9 halos.
 
----
+For a scalar cosmological density field, **persistent homology / topological data analysis (TDA)** is the better-supported route. It measures the topology of spatial excursion sets as a density threshold or smoothing scale changes. It does not measure quantum band topology and does not, by itself, establish an Assembly Index relationship.
 
-CeRu₄Sn₆ keeps its anomalous Hall conductivity even when quasiparticles disappear at quantum criticality.
+## 1. Audit of the former proposal
 
-That means topology survives loss of particle-like states—exactly the kind of non-local, order-without-particle signature Cloud-9 is hunting for.
+The old proposal borrowed language from the CeRu\u2084Sn\u2086 Weyl–Kondo semimetal result and suggested applying it directly to a 128\u00b3 density grid. The analogy is not a valid mathematical transfer.
 
----
+| Former claim or operation | Audit |
+|---|---|
+| A scalar density grid is sufficient to calculate a Chern marker | **Invalid.** A Chern invariant requires the relevant quantum/geometric structure: for example, Bloch states and Berry curvature, an appropriate interacting Green's-function formulation, or a real-space projector construction. A scalar mass-density array supplies none of these. |
+| `grad(log rho) x grad(phi)` is Berry curvature | **Invalid.** This is a cross-gradient field built from two scalar fields; it is not derived from a Berry connection or quantum-state bundle. |
+| The Fourier potential is a Poisson solution | **Not established as written.** The code does not specify a physical source convention, mean-density subtraction, units, boundary conditions, or a validated zero-mode treatment. |
+| The parameter `B` defines an effective magnetic field | **Unused.** It does not enter the calculation. |
+| The returned value lies in [-0.5, 0.5] | **Unsupported.** No mathematical bound of this form follows from the implemented expression. |
+| `abs(C) > 0.1` is a topological threshold | **Unsupported.** No derivation, calibration, null distribution, or cited CeRu\u2084Sn\u2086 threshold supports it. |
+| A value of this statistic plus z > 3 establishes non-stochastic assembly | **Invalid inference.** It combines an unvalidated statistic with a significance threshold without a calibrated joint null model. |
 
-2.  Code add-on (append to `complexity_analysis.py`)
+The source paper on CeRu\u2084Sn\u2086 reports an emergent Weyl–Kondo semimetal phase associated with quantum criticality and a spontaneous nonlinear Hall response. Its discussion of topology uses electronic spectral functions and a frequency-dependent Berry-curvature formulation around topological nodes. It does not propose computing a Chern marker from an astronomical density grid.
 
----
+**Disposition:** the previous code and its `0.1` flag are withdrawn. They must not be copied into `complexity_analysis.py` or the Cloud-9 analysis pipeline.
 
-```python
-def chern_marker_3d(rho: np.ndarray, B: float = 1.0) -> float:
-    """
-    3-D lattice Chern marker (unitless).
-    rho  : normalized 3-D density grid (128³)
-    B    : effective “magnetic field” strength (arbitrary units)
-    Returns C ∈ [-0.5, 0.5]; |C|>0.1 signals non-trivial topology
-    """
-    from numpy.fft import fftfreq, fftn, ifftn
+## 2. What is defensible for a cosmological density field?
 
-    k  = fftfreq(rho.shape[0], d=1.0/rho.shape[0]) * 2*np.pi
-    KX, KY, KZ = np.meshgrid(k, k, k, indexing='ij')
-    k_sq = KX**2 + KY**2 + KZ**2 + 1e-12
+Persistent homology is an established mathematical method that has been applied to simulated cosmic-web density fields. It tracks how connected components, loops/tunnels, and enclosed cavities appear and disappear as the density filtration changes.
 
-    # Berry curvature analogue: ∇logρ × ∇φ
-    log_rho = np.log(rho + 1e-12)
-    phi     = -np.real(ifftn(1/k_sq * fftn(rho)))   # Poisson solver in Fourier space
+For a gridded density field, a defensible starting point is a **cubical complex**. For particle or point-catalogue data, suitable alternatives include Delaunay/alpha-complex or other point-cloud filtrations. A Vietoris–Rips construction should not be described as the default filtration for an already gridded scalar field.
 
-    grad_log = np.gradient(log_rho)
-    grad_phi = np.gradient(phi)
+Define a dimensionless density contrast, for example:
 
-    # Cross product (only x-y plane needed for marker)
-    Omega = grad_log[0] * grad_phi[1] - grad_log[1] * grad_phi[0]
+\[
+\delta(\mathbf{x}) = \frac{\rho(\mathbf{x})}{\bar{\rho}} - 1.
+\]
 
-    C = np.sum(Omega) / (2*np.pi) / rho.size
-    return C
-```
+Then specify the excursion-set convention before calculating anything:
 
-Usage inside your loop:
+- **Superlevel sets** \(\{\mathbf{x}:\delta(\mathbf{x})\geq\nu\}\) follow overdense regions as threshold \(\nu\) changes.
+- **Sublevel sets** \(\{\mathbf{x}:\delta(\mathbf{x})\leq\nu\}\) follow underdense regions and void-side structure.
 
-```python
-C = chern_marker_3d(snapshot.density_field)
-topological_flag = abs(C) > 0.1   # same threshold as CeRu₄Sn₆ paper
-```
+The convention, filtration direction, field normalization, smoothing scale, and boundary treatment must be recorded. In three dimensions, the principal Betti numbers have the following interpretation:
 
----
+| Statistic | Spatial feature |
+|---|---|
+| \(\beta_0\) | Connected components |
+| \(\beta_1\) | Loops / tunnels |
+| \(\beta_2\) | Enclosed cavities |
 
-3.  Cloud-9 link
+Persistence diagrams or Betti curves can summarize feature birth and death across the filtration. Persistence is a descriptor of the selected field and filtration; it is not automatically an Assembly Index or a causal measure.
 
----
+## 3. Cloud-9 validation protocol
 
-Add to significance block:
+The existing repository entry [C9-2026-TOPO-001](research/top5-collection/C9-2026-TOPO-001_README.md) already proposes persistent homology for cosmic-web analysis. Its proposed relationship between total persistence and \(A_c\) remains a **hypothesis pending a reproducible experiment**. The entry's proposed correlation target is not an observed result.
 
-```python
-if topological_flag and z_score > 3.0:
-    print("✓ Non-stochastic assembly + emergent topology (analogue of CeRu₄Sn₆)")
-```
+A controlled experiment should proceed in this order:
 
----
+1. **Freeze the observable.** Specify the density source, units, grid resolution, mass-assignment method, smoothing kernel and scale, filtration direction, homology dimensions, and boundary conditions.
+2. **Choose the correct topology.** Use a cubical filtration for a regular density grid, or an explicitly justified point-cloud / tessellation method for particle data.
+3. **Control boundaries.** Treat periodic simulation volumes as periodic domains where appropriate. Do not silently impose periodic boundaries on isolated halo cutouts; use a documented mask, relative-homology treatment, or boundary exclusion.
+4. **Test numerical stability.** Repeat across grid resolutions, smoothing scales, mass-assignment choices, and reasonable density normalizations. Report which features persist across these choices.
+5. **Build matched nulls.** Compare with appropriate phase-randomized or otherwise matched density fields and with ΛCDM control halos, preserving relevant power-spectrum, mass, redshift, selection, and survey properties as appropriate. White noise alone is not an adequate universal null.
+6. **Test incremental value.** Compare TDA descriptors with \(A_c\), halo mass, concentration, environment, and merger-history controls. Use held-out halos and report uncertainty, effect sizes, and multiple-testing treatment.
+7. **Separate association from explanation.** A correlation between persistence and \(A_c\) would not establish that one causes the other or that new physics is required.
 
-4.  One-line README bullet
+No numerical threshold, expected correlation, or topology flag should be set before the observable and null model are specified and calibrated.
 
----
+## 4. Relationship to the Assembly Index
 
-- Emergent-topology cross-check – 3-D Chern marker survives loss of particle-like states (analogue of Nature Phys. 2026 CeRu₄Sn₆ result).
+Keep the measurements separate:
 
-Now also covers the latest topological-matter breakthrough—with code that runs on the same density grid we already have.
+- **Assembly Index \(A_c\):** the project's estimator of temporal information/assembly, subject to its own provenance and validation requirements.
+- **Persistent homology:** a multiscale descriptor of spatial topology in a specified density field.
+- **Statistical significance:** a comparison against a defined null distribution, with finite-sample and model uncertainty reported.
 
+TDA may become a complementary feature or predictor if the experiment demonstrates robust, out-of-sample information beyond existing halo properties. It must not be added to \(A_c\) by an arbitrary weighted sum or interpreted as an independent confirmation simply because both measures are large.
 
-Below is a ready-to-paste “Emergent-Topology Module” section you can drop straight into the README (or into a separate `TOPOLOGY.md` if you want to keep the main page short).
+The proposed \(A_c=15\) baseline and all existing Cloud-9 numerical baselines remain unchanged by this document.
 
-It shows the reader you’ve already folded the 2026 CeRu₄Sn₆ “topology-without-quasiparticles” result into Cloud-9—complete with a one-liner they can run.
+## 5. References
 
----
+1. D. M. Kirschbaum et al., “Emergent topological semimetal from quantum criticality,” *Nature Physics* **22**, 218–224 (2026), DOI: [10.1038/s41567-025-03135-w](https://doi.org/10.1038/s41567-025-03135-w). This is the CeRu\u2084Sn\u2086 condensed-matter result; it is cited to define the boundary of the analogy, not as a cosmological method.
+2. P. Pranav et al., “The topology of the cosmic web in terms of persistent Betti numbers,” *Monthly Notices of the Royal Astronomical Society* **465** (4), 4281–4310 (2017), DOI: [10.1093/mnras/stw2862](https://doi.org/10.1093/mnras/stw2862).
+3. G. Wilding et al., “Persistent homology of the cosmic web – I. Hierarchical topology in \(\Lambda\)CDM cosmologies,” *Monthly Notices of the Royal Astronomical Society* **507** (2), 2968–2990 (2021), DOI: [10.1093/mnras/stab2326](https://doi.org/10.1093/mnras/stab2326).
 
-🔍 Emergent-Topology Module (2026 CeRu₄Sn₆ analogue)
+## Change record
 
-Recent Nature Physics work on CeRu₄Sn₆ shows that topological protection can survive even after quasiparticles disappear at quantum criticality.
-
-We map the same idea onto dark-matter halos:
-
-- Compute a 3-D lattice Chern marker `C` directly from the 128³ density field.  
-- Non-zero `|C| > 0.1` signals non-local, order-without-particle behaviour—exactly the kind of non-stochastic signature Cloud-9 is hunting.
-
-One-liner inside `complexity_analysis.py`:
-
-```python
-C = chern_marker_3d(snapshot.density_field)
-topological_flag = abs(C) > 0.1
-```
-
-If `topological_flag and z_score > 3.0` → “emergent topology + non-random assembly” flag is raised.
-
-See `chern_marker_3d()` source [here](complexity_analysis.py#Lxxx) and the original CeRu₄Sn₆ result [Kirschbaum et al. 2026, Nat. Phys.].
-
----
+- The former `chern_marker_3d` proposal is retained here only as an audited, withdrawn proposal; it is not executable guidance.
+- Persistent homology is identified as the preferred spatial-topology research direction because it is mathematically applicable to scalar density fields and has direct cosmological literature precedent.
+- The Cloud-9 / \(A_c\) relationship remains untested until a reproducible, matched-control experiment is completed.
