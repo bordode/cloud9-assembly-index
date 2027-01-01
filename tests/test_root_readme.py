@@ -68,7 +68,7 @@ Flags found (asserted at their true values, not fudged):
     (trailing dot, so it is not an importable package init);
     cloud9_assembly/ ("Stellar broadening module") has no
     __init__.py at all (review_record.py + ssbm/).
-Clean: all 7 markdown links and all 33 backtick paths resolve;
+Clean: all 8 markdown links and all 33 backtick paths resolve;
 z=8.62, N=100, z=3.04, 87.3+/-3.2, 5.41, five configs, MIT and
 the endpoint list all match their in-repo sources; no badges
 and no placeholder URLs in the README itself; no notes/tests
@@ -194,9 +194,15 @@ class RootReadmeTest(unittest.TestCase):
                          1)  # results before principles/overview
 
     def test_every_markdown_link_resolves(self):
-        self.assertEqual(len(self.links), 7)
+        self.assertEqual(len(self.links), 8)
         for link in self.links:
-            self.assertFalse(link.startswith(("http", "#")), link)
+            if link.startswith("http"):
+                self.assertEqual(
+                    link,
+                    "https://github.com/bordode/cloud9-assembly-index/pull/46",
+                )
+                continue
+            self.assertFalse(link.startswith("#"), link)
             self.assertTrue(_exists(link), link)
 
     def test_every_backtick_path_resolves(self):
