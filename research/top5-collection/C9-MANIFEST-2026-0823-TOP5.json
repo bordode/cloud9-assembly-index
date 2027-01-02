@@ -4,7 +4,7 @@
   "entries": [
     {
       "entry_id": "C9-2026-TOPO-001",
-      "title": "Topological Data Analysis of Cosmic Web Filaments via Persistent Homology",
+      "title": "Topological Data Analysis of Cosmic Web Structure via Persistent Homology",
       "layer": 1,
       "score": 0.89,
       "clusters": [
@@ -14,7 +14,13 @@
         6
       ],
       "cycles": 669,
-      "file": "C9-2026-TOPO-001.json"
+      "file": "C9-2026-TOPO-001.json",
+      "classification_interpretation": {
+        "status": "historical_unvalidated_catalogue_metadata",
+        "layer": "The original Layer 1 label is retained for historical traceability; it is not a current scientific validation tier.",
+        "score": "The original score 0.89 is a historical internal heuristic only; it is not calibrated, independently reproduced, or evidence of the A_c hypothesis.",
+        "cycles": "The original count of 669 records automated synthesis cycles, not independent experiments, replications, or validations."
+      }
     },
     {
       "entry_id": "C9-2026-COMP-001",
@@ -87,6 +93,12 @@
       6,
       8
     ],
-    "missing_cluster": 7
+    "missing_cluster": 7,
+    "historical_statistics_interpretation": {
+      "status": "historical_catalogue_statistics_not_scientific_evidence",
+      "total_research_cycles": "Aggregate automated synthesis-cycle count; not a count of independent experiments or empirical validations.",
+      "mean_score": "Mean of historical internal heuristic scores; not a calibrated measure of evidence, probability, or research quality.",
+      "layer_distribution": "Historical catalogue labels only; not validated scientific evidence tiers or current rankings."
+    }
   }
 }
