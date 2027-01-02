@@ -1,53 +1,34 @@
-"""Worked experiment for research/top5-collection/C9-2026-TOPO-001_README.md.
+"""Worked experiment and audit checks for the C9-2026-TOPO-001 entry.
 
 What this computes
 ------------------
-Checks the README's quantitative claims for internal consistency against
-its structured entry (C9-2026-TOPO-001.json) and the top-5 manifest
-(C9-MANIFEST-2026-0823-TOP5.json), read from the fetched copies under
-../sources/topo-001/research/top5-collection/ (repo-layout path
-research/top5-collection/ tried first): Layer 1, assembly score 0.89,
-confidence 0.92, clusters 1/3/5/6, 669 AutoBaby cycles over
-2026-06-15..2026-08-23, the pipeline/validation/risk/cross-link counts,
-the TNG100-1 snapshot-99 512^3 grid arithmetic, the expected Pearson
-r > 0.75 target, the 2R_vir neighbourhood, and the manifest totals
-(2,860 cycles, mean score 0.856, layer split, cluster coverage).
+Checks the README, structured research entry, and top-5 manifest for
+consistency. It verifies the revised hypothesis/proposed-validation
+status; the distinction between established TDA methods and untested
+Cloud-9 claims; the historical, uncalibrated score and confidence;
+the interpretation of 669 automated synthesis cycles; the proposed
+validation protocol; references and cross-links; and the manifest's
+historical catalogue statistics and explicit qualifications.
 
 It also reimplements, in the standard library only (no NumPy, no
-Ripser, no network, no randomness), the persistent-homology method the
-README invokes:
-
-* Vietoris-Rips filtration of small point sets (square, filled
-  triangle, 8- and 12-point circles, two clusters, a filament-like
-  open chain, circle plus far outlier) with exact H0/H1 birth-death
-  pairs from a GF(2) boundary-matrix reduction over vertices, edges
-  and triangles.  H0 deaths are cross-checked against union-find /
-  minimum-spanning-tree edge lengths.
-* Derived quantities the entry names: persistence d-b, total H1
-  persistence, bottleneck distance between diagrams (stability under
-  a small deterministic perturbation), and a Gaussian persistence
-  image on a fixed grid.
-* A toy density-field filtration on a 3-node path showing what
-  superlevel sets (peaks/filaments) versus literal sublevel sets of
-  density actually record, and a scaled-square family showing the
-  Pearson-correlation arithmetic behind an "r > 0.75" target.
+Ripser, no network, no randomness), small illustrative persistence
+calculations: Vietoris-Rips filtrations for toy point sets, H0 checks
+against union-find/minimum-spanning-tree edge lengths, persistence
+summaries and images, bottleneck stability under a deterministic
+perturbation, and a toy density-field filtration showing the
+difference between superlevel and literal sublevel conventions.
 
 What this does NOT show
 -----------------------
-Anything about the real cosmic web.  The repo directory contains no
-code and no data: no TNG100-1 snapshot, no DESI DR1 or SDSS catalogue,
-no density grid, no persistence diagram, no A_c values, and no measured
-correlation.  Real survey/simulation data would be needed to test the
-entry's central hypothesis A_c(halo) ~ total H1 persistence in a
-2R_vir neighbourhood, the claimed Illustris/EAGLE/SDSS validation, or
-the Lava SNN classification; none of that is recomputed here.  The toy
-point sets demonstrate the mathematics of the method only -- an open
-filament-like chain in fact has *zero* H1 persistence (H1 records
-loops, not filaments as such; see FLAG in the chain test).  The 0.89
-score and 0.92 confidence have no stated components or formula in any
-of the three files, so they are checked only for agreement between
-files, not reproduced.  "669 independent research cycles" likewise
-has no cycle log in the directory to audit.
+Anything about the real cosmic web or the Cloud-9 A_c hypothesis.
+The toy point sets and density field demonstrate mathematical
+properties only; they are not cosmological simulation or observational
+results. No reproducible Cloud-9 persistence-versus-A_c correlation,
+independent validation, or classifier improvement is established by
+these tests. The original score, confidence, layer label, and synthesis
+cycle count are retained as historical catalogue metadata only; they
+are not calibrated probabilities, scientific evidence tiers,
+independent experiments, or empirical replications.
 """
 
 import itertools
@@ -390,28 +371,47 @@ class TestReadmeJsonManifestConsistency(unittest.TestCase):
         self.assertNotIn("c9_librarian.py", self.readme)
         self.assertNotIn("python3 c9_librarian.py", self.readme)
 
-    def test_manifest_arithmetic_and_rank(self):
+    def test_manifest_historical_catalogue_statistics_and_qualifications(self):
         entries = self.manifest["entries"]
         meta = self.manifest["meta"]
         self.assertEqual(len(entries), 5)
         self.assertEqual(meta["total_entries"], 5)
         self.assertEqual(sum(e["cycles"] for e in entries), 2860)
         self.assertEqual(meta["total_research_cycles"], 2860)
+        self.assertIn("not a count of independent experiments",
+                      meta["historical_statistics_interpretation"]
+                      ["total_research_cycles"])
         mean = sum(e["score"] for e in entries) / len(entries)
         self.assertAlmostEqual(mean, 0.856, places=12)
         self.assertEqual(meta["mean_score"], 0.856)
+        self.assertIn("historical internal heuristic scores",
+                      meta["historical_statistics_interpretation"]
+                      ["mean_score"])
         layers = [e["layer"] for e in entries]
         self.assertEqual((layers.count(1), layers.count(2)), (4, 1))
         self.assertEqual(meta["layer_distribution"], {"L1": 4, "L2": 1})
+        self.assertIn("Historical catalogue labels only",
+                      meta["historical_statistics_interpretation"]
+                      ["layer_distribution"])
         union = sorted(set().union(*[set(e["clusters"]) for e in entries]))
         self.assertEqual(union, [1, 2, 3, 4, 5, 6, 8])
         self.assertEqual(meta["cluster_coverage"], union)
         self.assertEqual(meta["missing_cluster"], 7)
         topo = next(e for e in entries
                     if e["entry_id"] == "C9-2026-TOPO-001")
+        self.assertEqual(topo["title"],
+                         "Topological Data Analysis of Cosmic Web Structure via Persistent Homology")
         self.assertEqual((topo["score"], topo["cycles"], topo["layer"],
                           topo["clusters"], topo["file"]),
                          (0.89, 669, 1, [1, 3, 5, 6], JSON_NAME))
+        qualification = topo["classification_interpretation"]
+        self.assertEqual(qualification["status"],
+                         "historical_unvalidated_catalogue_metadata")
+        self.assertIn("not a current scientific validation tier",
+                      qualification["layer"])
+        self.assertIn("not calibrated", qualification["score"])
+        self.assertIn("not independent experiments",
+                      qualification["cycles"])
         scores = sorted((e["score"] for e in entries), reverse=True)
         self.assertEqual(scores, [0.93, 0.91, 0.89, 0.84, 0.71])
         self.assertEqual(scores.index(0.89), 2)
