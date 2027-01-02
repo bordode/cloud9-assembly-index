@@ -408,7 +408,7 @@ class TestReadmeInternalConsistency(unittest.TestCase):
                     if e["entry_id"] == "C9-2026-TOPO-001")
         self.assertEqual(
             topo["title"],
-            "Topological Data Analysis of Cosmic Web Filaments via "
+            "Topological Data Analysis of Cosmic Web Structure via "
             "Persistent Homology")
         self.assertEqual((topo["score"], topo["clusters"]),
                          (0.89, [1, 3, 5, 6]))
